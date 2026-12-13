@@ -1,10 +1,10 @@
-import { useLang } from "@/hooks";
+import { useAccountLanguage } from "@/hooks";
 import { vectorImages } from "@/assets";
 import React from "react";
 import { Button } from "../ui";
 
 function ToggleLang() {
-  const { valueLang, setValueLang } = useLang();
+  const { language: valueLang, changeLanguage } = useAccountLanguage();
   const isLang = valueLang === "en" ? "pt" : "en";
   return (
     <React.Fragment>
@@ -12,7 +12,8 @@ function ToggleLang() {
         variant="outline"
         size="icon"
         className="relative size-11 md:size-10 rounded-full"
-        onClick={() => setValueLang(isLang)}>
+        aria-label={isLang === "en" ? "Switch to English" : "Mudar para português"}
+        onClick={() => changeLanguage(isLang)}>
         <img
           src={vectorImages.flags.GB_flag}
           className={`absolute h-[1.2rem] w-[1.2rem] transition-[transform,opacity] duration-(--dur-fast) ease-(--ease-out) ${

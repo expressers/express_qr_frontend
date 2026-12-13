@@ -19,6 +19,7 @@ import {
 } from "@/components";
 import { DeleteQrcodeDialog, QrEmptyState, QrStatusBadge, QrTypeBadge } from "@/components/cardQrcode";
 import { QrPreviewPanel } from "@/components/previewQRCode";
+import { Notice } from "@/components/notice";
 import { ContentFields, ContentTypePicker } from "@/components/qrContent";
 import { QrDesignPanel } from "@/components/qrDesign";
 import { FolderSelect } from "@/components/folders";
@@ -335,6 +336,24 @@ function QrcodeEdit() {
             </Button>
           }
         />
+      ) : data.type === "STATIC" ? (
+        <Notice
+          tone="warning"
+          className="max-w-2xl"
+          title={translations.components.CardQrcode.staticLocked.title}
+          action={
+            <div className="flex flex-wrap gap-2">
+              <Button asChild>
+                <Link to="/dashboard/qrcode-generator">{translations.components.CardQrcode.staticLocked.createDynamic}</Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link to="/dashboard/my-qrcodes">{translations.components.CardQrcode.staticLocked.pageBack}</Link>
+              </Button>
+            </div>
+          }>
+          <p>{translations.components.CardQrcode.staticLocked.why}</p>
+          <p className="mt-1">{translations.components.CardQrcode.staticLocked.howTo}</p>
+        </Notice>
       ) : (
         <QrcodeEditForm qrcode={data} />
       )}

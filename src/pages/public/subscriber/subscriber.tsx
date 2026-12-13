@@ -14,6 +14,7 @@ import {
 import { Segmented } from "@/components/qrContent/segmented";
 import { cn } from "@/lib/utils";
 import { buildUpgradeMailto, formatPrice, formattedDate, getErrorMessage } from "@/utils";
+import { Notice } from "@/components/notice";
 
 type Feature = { label: string; included: boolean };
 
@@ -223,9 +224,9 @@ function Subscriber() {
               ))}
             </div>
           ) : error ? (
-            <p role="alert" className="text-sm">
+            <Notice tone="error">
               {getErrorMessage(error, translations.errors, t.loadError)}
-            </p>
+            </Notice>
           ) : (
             <>
               <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-3">

@@ -23,6 +23,7 @@ import {
 import type { AnalyticsBreakdown, DailyPoint, FieldCount } from "@/service/api";
 import { cn } from "@/lib/utils";
 import { getErrorMessage } from "@/utils";
+import { Notice } from "@/components/notice";
 
 const ALL = "all";
 const RANGE_OPTIONS = [7, 30, 60, 90, 365];
@@ -297,9 +298,9 @@ function Statistic() {
         </div>
 
         {active.error ? (
-          <p role="alert" className="rounded-xl border bg-card p-4 text-sm">
+          <Notice tone="error">
             {getErrorMessage(active.error, translations.errors, t.loadError)}
-          </p>
+          </Notice>
         ) : (
           <>
             <StatTiles tiles={tiles} loading={active.isLoading} />
@@ -344,9 +345,9 @@ function Statistic() {
                 {heatmap.isLoading && !heatmap.data ? (
                   <Skeleton className="h-80 w-full sm:h-[26rem]" />
                 ) : heatmap.error ? (
-                  <p role="alert" className="text-sm">
+                  <Notice tone="error">
                     {getErrorMessage(heatmap.error, translations.errors, t.loadError)}
-                  </p>
+                  </Notice>
                 ) : heatmap.data && heatmap.data.points.length > 0 ? (
                   <>
                     <Suspense fallback={<Skeleton className="h-80 w-full sm:h-[26rem]" />}>

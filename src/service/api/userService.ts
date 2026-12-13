@@ -18,6 +18,8 @@ export interface UserMe {
   /** URL público e versionado da foto de perfil (WebP optimizado), ou null. */
   avatarUrl?: string | null;
   phone?: string;
+  /** Idioma da conta: interface e emails. */
+  locale?: "pt" | "en";
   role?: string;
   emailVerified?: boolean;
   /** Permissões do papel (ex.: `user:read:any` para STAFF/ADMIN). */
@@ -31,13 +33,23 @@ export interface UpdateProfileInput {
   firstName?: string;
   lastName?: string;
   phone?: string;
+  locale?: "pt" | "en";
 }
+
+/** Idioma escolhido no site (guardado pelo LangProvider). */
+export const currentLocale = (): "pt" | "en" => {
+  try {
+    return localStorage.getItem("lang") === "en" ? "en" : "pt";
+  } catch {
+    return "pt";
+  }
+};
 
 export const userService = {
   async register(userData: RegisterInput) {
     const response = await apiClient.post<ApiEnvelope<{ user: UserMe }>>(
       "/api/users",
-      { ...userData },
+      { ...userData, locale: currentLocale() },
     );
     return response.data.data;
   },

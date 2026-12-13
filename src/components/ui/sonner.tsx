@@ -8,8 +8,7 @@ import {
 import { useTheme } from "@/hooks/use_theme"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 
-// Black and white toasts. The only hue is the functional error red, applied to
-// error toasts (icon + text + border), never to success/info/warning.
+// Toasts neutros; a cor marca a gravidade: erro vermelho, aviso âmbar, ícone verde no sucesso.
 // `richColors` is forced off here so call sites that still pass it stay neutral.
 // Rendered once at the app root (App.tsx); follows the app's ThemeProvider.
 const Toaster = ({ ...props }: ToasterProps) => {
@@ -32,6 +31,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
         classNames: {
           toast: "!shadow-pop",
           error: "!border-destructive !text-destructive",
+          warning: "!border-warning !text-warning",
+          success: "[&_[data-icon]]:!text-success",
         },
       }}
       style={
