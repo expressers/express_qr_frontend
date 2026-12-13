@@ -1,6 +1,6 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { Suspense, lazy, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Info } from "lucide-react";
+import { Info, MapPinned } from "lucide-react";
 import {
   Button,
   Select,
@@ -17,13 +17,18 @@ import {
   useMyStats,
   useQrCodeStats,
   useQrcodeOptions,
+  useHeatmap,
+  useTheme,
 } from "@/hooks";
 import type { AnalyticsBreakdown, DailyPoint, FieldCount } from "@/service/api";
 import { cn } from "@/lib/utils";
 import { getErrorMessage } from "@/utils";
 
 const ALL = "all";
-const RANGE_OPTIONS = [7, 30, 90, 365];
+const RANGE_OPTIONS = [7, 30, 60, 90, 365];
+
+// Leaflet só é carregado por quem tem o mapa (Pro/Premium).
+const HeatmapMap = lazy(() => import("@/components/heatmap/heatmapMap"));
 
 type Tile = { label: string; value: number | undefined };
 
@@ -179,6 +184,12 @@ function Statistic() {
     : rangeOptions[rangeOptions.length - 1];
 
   const myStats = useMyStats(days);
+  const hasHeatmap = Boolean(myPlan?.plan.features.heatmap);
+  const heatmap = useHeatmap(hasHeatmap, days, qrId === ALL ? undefined : qrId);
+  const { theme } = useTheme();
+  const dark =
+    theme === "dark" ||
+    (theme === "system" && typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches);
   const qrStats = useQrCodeStats(qrId === ALL ? undefined : qrId, days);
 
   const isAll = qrId === ALL;
@@ -321,6 +332,76 @@ function Statistic() {
                 />
               )}
             </section>
+
+            {hasHeatmap ? (
+              <section className="space-y-4 rounded-xl border bg-card p-4 sm:p-5" aria-labelledby="stat-heatmap">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h2 id="stat-heatmap" className="text-sm font-semibold">
+                    {t.heatmapTitle}
+                  </h2>
+                  <p className="text-sm text-muted-foreground">{t.heatmapDesc}</p>
+                </div>
+                {heatmap.isLoading && !heatmap.data ? (
+                  <Skeleton className="h-80 w-full sm:h-[26rem]" />
+                ) : heatmap.error ? (
+                  <p role="alert" className="text-sm">
+                    {getErrorMessage(heatmap.error, translations.errors, t.loadError)}
+                  </p>
+                ) : heatmap.data && heatmap.data.points.length > 0 ? (
+                  <>
+                    <Suspense fallback={<Skeleton className="h-80 w-full sm:h-[26rem]" />}>
+                      <HeatmapMap
+                        points={heatmap.data.points}
+                        label={t.heatmapLabel}
+                        scansLabel={t.scans.toLowerCase()}
+                        dark={dark}
+                      />
+                    </Suspense>
+                    {heatmap.data.total > heatmap.data.located && (
+                      <p className="text-xs text-muted-foreground">
+                        {t.heatmapUnlocated.replace("{n}", String(heatmap.data.total - heatmap.data.located))}
+                      </p>
+                    )}
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                      {heatmap.data.byRegion.length > 0 && (
+                        <BreakdownList
+                          title={t.byRegion}
+                          items={heatmap.data.byRegion.map((r) => ({
+                            key: `${r.country}-${r.label}`,
+                            value: r.country ? `${r.label} · ${regionNames?.of(r.country) ?? r.country}` : r.label,
+                            count: r.count,
+                          }))}
+                        />
+                      )}
+                      {heatmap.data.byCity.length > 0 && (
+                        <BreakdownList
+                          title={t.byCity}
+                          items={heatmap.data.byCity.map((r) => ({
+                            key: `${r.country}-${r.label}`,
+                            value: r.label,
+                            count: r.count,
+                          }))}
+                        />
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <p className="mx-auto max-w-sm py-12 text-center text-sm text-muted-foreground">{t.heatmapEmpty}</p>
+                )}
+              </section>
+            ) : (
+              myPlan && (
+                <div className="flex items-start gap-3 rounded-xl border border-dashed border-input p-4 text-sm text-muted-foreground">
+                  <MapPinned className="mt-0.5 size-4 shrink-0" aria-hidden />
+                  <p className="max-w-prose">
+                    {t.heatmapLocked}{" "}
+                    <Link to="/subscriber" className="font-medium text-foreground underline underline-offset-4">
+                      {t.heatmapLockedCta}
+                    </Link>
+                  </p>
+                </div>
+              )
+            )}
 
             {hasLists && (
               <div

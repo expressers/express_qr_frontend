@@ -3,6 +3,7 @@ import {
   analyticsService,
   type MyStats,
   type QrCodeStats,
+  type Heatmap,
 } from "@/service/api";
 import { useLatestRequest } from "./use_latestRequest";
 
@@ -69,4 +70,37 @@ function useQrCodeStats(id: string | undefined, days: number) {
   return { data, isLoading, error, refetch: fetchStats };
 }
 
-export { useMyStats, useQrCodeStats };
+/** Mapa de calor (GET /api/analytics/heatmap). Desligado quando o plano não o inclui. */
+function useHeatmap(enabled: boolean, days: number, qrCodeId?: string) {
+  const [data, setData] = useState<Heatmap>();
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const { start, isCurrent } = useLatestRequest();
+
+  const fetchHeatmap = useCallback(async () => {
+    const requestId = start();
+    if (!enabled) {
+      setData(undefined);
+      setIsLoading(false);
+      return;
+    }
+    try {
+      setIsLoading(true);
+      setError(null);
+      const result = await analyticsService.getHeatmap(days, qrCodeId);
+      if (isCurrent(requestId)) setData(result);
+    } catch (err) {
+      if (isCurrent(requestId)) setError(err);
+    } finally {
+      if (isCurrent(requestId)) setIsLoading(false);
+    }
+  }, [enabled, days, qrCodeId, start, isCurrent]);
+
+  useEffect(() => {
+    fetchHeatmap();
+  }, [fetchHeatmap]);
+
+  return { data, isLoading, error };
+}
+
+export { useMyStats, useQrCodeStats, useHeatmap };
