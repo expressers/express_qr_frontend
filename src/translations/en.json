@@ -860,7 +860,7 @@
     },
     "Admin": {
       "title": "Administration",
-      "subtitle": "Users, plans and the audit log.",
+      "subtitle": "Users, plans, revenue and audit log.",
       "tabs": {
         "users": "Users",
         "audit": "Audit"
@@ -873,7 +873,7 @@
       "statuses": {
         "ACTIVE": "Active",
         "INACTIVE": "Inactive",
-        "SUSPENDED": "Suspended",
+        "SUSPENDED": "Suspended (banned)",
         "PENDING_VERIFICATION": "Unverified"
       },
       "plans": {
@@ -904,13 +904,21 @@
           "status": "Status",
           "plan": "Plan",
           "ends": "Ends",
-          "actions": "Actions"
+          "actions": "Actions",
+          "qr": "QR codes",
+          "scans": "Scans 30d",
+          "joined": "Joined"
         },
         "empty": "No user matches the filters.",
         "actionsFor": "Actions for {email}",
         "changePlan": "Change plan",
         "changeStatus": "Change status",
-        "internalPlan": "The internal team's plan is not changed here."
+        "internalPlan": "The internal team's plan is not changed here.",
+        "planFilter": "Plan",
+        "qrValue": "{static} S · {dynamic} D",
+        "deleteUser": "Delete account",
+        "lastLogin": "Last sign-in: {date}",
+        "neverLogged": "Never signed in"
       },
       "planDialog": {
         "title": "Change plan",
@@ -942,6 +950,27 @@
         },
         "empty": "No records yet.",
         "system": "System"
+      },
+      "overview": {
+        "users": "Users",
+        "newUsers": "+{n} in the last 30 days",
+        "paying": "Paying customers",
+        "payingDetail": "{pro} Pro · {premium} Premium",
+        "revenue": "Estimated monthly revenue",
+        "revenueDetail": "Active plans × monthly price",
+        "qrCodes": "QR codes",
+        "qrDetail": "{static} static · {dynamic} dynamic",
+        "scans": "Scans (7 days)",
+        "scansDetail": "{n} in total"
+      },
+      "deleteDialog": {
+        "title": "Delete {email}'s account?",
+        "description": "The account, its {n} QR codes and all statistics are permanently deleted. Printed dynamic QR codes stop working. This cannot be undone.",
+        "confirmLabel": "Type the email to confirm",
+        "confirm": "Delete permanently",
+        "cancel": "Cancel",
+        "success": "Account deleted.",
+        "error": "Could not delete the account."
       }
     },
     "About": {

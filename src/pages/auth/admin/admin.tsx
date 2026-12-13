@@ -1,5 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components";
 import { AuditPanel, UsersPanel } from "@/components/admin";
+import { OverviewTiles } from "@/components/admin/overviewTiles";
 import { useLang } from "@/hooks";
 
 /** Gestão mínima para a equipa: utilizadores (plano, estado) e auditoria. */
@@ -13,6 +14,8 @@ function Admin() {
         <h1 className="text-2xl font-semibold tracking-tight">{t.title}</h1>
         <p className="text-sm text-muted-foreground">{t.subtitle}</p>
       </header>
+
+      <OverviewTiles />
 
       <Tabs defaultValue="users" className="gap-6">
         <TabsList className="h-10 w-full sm:w-fit">

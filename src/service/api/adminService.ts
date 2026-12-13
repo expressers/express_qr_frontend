@@ -22,12 +22,25 @@ export interface AdminUser {
   plan: string | null;
   /** Fim da subscrição em ISO, ou `null`. */
   planEndsAt: string | null;
+  avatarUrl: string | null;
+  createdAt: string | null;
+  lastLoginAt: string | null;
+  counts: { static: number; dynamic: number; scans30d: number };
+}
+
+export interface AdminOverview {
+  users: { total: number; newLast7Days: number; newLast30Days: number; byStatus: Record<string, number> };
+  plans: { effective: Record<string, number> };
+  qrCodes: { total: number; byType: Record<string, number> };
+  scans: { total: number; last7Days: number };
+  revenue: { currency: string; monthlyEstimate: number };
 }
 
 export interface AdminUsersQuery {
   search?: string;
   role?: string;
   status?: string;
+  plan?: string;
   page?: number;
   limit?: number;
 }
@@ -94,6 +107,14 @@ function toAdminUser(raw: Raw): AdminUser {
     status: asString(raw.status) ?? "ACTIVE",
     plan,
     planEndsAt: endsAt,
+    avatarUrl: asString(raw.avatarUrl),
+    createdAt: asString(raw.createdAt),
+    lastLoginAt: asString(raw.lastLoginAt),
+    counts: {
+      static: Number(asRecord(raw.counts)?.static ?? 0),
+      dynamic: Number(asRecord(raw.counts)?.dynamic ?? 0),
+      scans30d: Number(asRecord(raw.counts)?.scans30d ?? 0),
+    },
   };
 }
 
@@ -130,6 +151,16 @@ export const adminService = {
     );
     const users = (response.data.data.users ?? []).map(toAdminUser);
     return { users, pagination: toPagination(response.data.data.pagination, limit, users.length) };
+  },
+
+  async overview(): Promise<AdminOverview> {
+    const response = await apiClient.get<ApiEnvelope<AdminOverview>>("/api/admin/stats");
+    return response.data.data;
+  },
+
+  /** Elimina a conta e todos os QR codes (o utilizador recebe um email de confirmação). */
+  async deleteUser(userId: string) {
+    await apiClient.delete(`/api/admin/users/${encodeURIComponent(userId)}`);
   },
 
   async changePlan(userId: string, data: { plan: ManagedPlan; periodDays?: PlanPeriodDays }) {
