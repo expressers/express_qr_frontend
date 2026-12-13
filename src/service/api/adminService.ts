@@ -22,6 +22,8 @@ export interface AdminUser {
   plan: string | null;
   /** Fim da subscrição em ISO, ou `null`. */
   planEndsAt: string | null;
+  /** Plano actual é um teste grátis. */
+  isTrial: boolean;
   avatarUrl: string | null;
   createdAt: string | null;
   lastLoginAt: string | null;
@@ -107,6 +109,7 @@ function toAdminUser(raw: Raw): AdminUser {
     status: asString(raw.status) ?? "ACTIVE",
     plan,
     planEndsAt: endsAt,
+    isTrial: asRecord(raw.subscription)?.isTrial === true,
     avatarUrl: asString(raw.avatarUrl),
     createdAt: asString(raw.createdAt),
     lastLoginAt: asString(raw.lastLoginAt),
@@ -167,7 +170,7 @@ export const adminService = {
     await apiClient.delete(`/api/admin/users/${encodeURIComponent(userId)}`);
   },
 
-  async changePlan(userId: string, data: { plan: ManagedPlan; periodDays?: PlanPeriodDays }) {
+  async changePlan(userId: string, data: { plan: ManagedPlan; periodDays?: PlanPeriodDays; trial?: boolean }) {
     const response = await apiClient.patch<ApiEnvelope<{ plan: string; currentPeriodEnd?: string | null }>>(
       `/api/admin/users/${encodeURIComponent(userId)}/plan`,
       { ...data },

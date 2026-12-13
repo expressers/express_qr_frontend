@@ -186,6 +186,14 @@
         "close": "Got it",
         "createDynamic": "Create dynamic QR",
         "pageBack": "Back to my QR codes"
+      },
+      "locked": {
+        "badge": "Locked",
+        "title": "QR code locked",
+        "why": "This QR code is over your current plan limit. It was not deleted: it is still saved, but it can’t be edited, downloaded or previewed. If it is dynamic, anyone who scans it sees a page saying it is disabled.",
+        "howTo": "To unlock it, subscribe to a plan with more QR codes or delete older QR codes to free up space.",
+        "close": "Close",
+        "plans": "See plans"
       }
     },
     "Search": {
@@ -890,7 +898,10 @@
         "loadingText": "Opening the QR code destination.",
         "errorTitle": "QR code not found",
         "errorText": "This QR code may have been removed or deactivated.",
-        "action": "Go to home"
+        "action": "Go to home",
+        "lockedTitle": "QR code disabled",
+        "lockedText": "This QR code is disabled because it is over its creator’s plan limit. If this QR code is yours, subscribe to a plan to turn it back on.",
+        "lockedAction": "See plans"
       }
     },
     "Home": {
@@ -978,7 +989,8 @@
         "lastLogin": "Last sign-in: {date}",
         "neverLogged": "Never signed in",
         "changeRole": "Change role",
-        "makeTeam": "Add to team"
+        "makeTeam": "Add to team",
+        "trial": "trial"
       },
       "planDialog": {
         "title": "Change plan",
@@ -989,7 +1001,12 @@
         "submit": "Apply plan",
         "cancel": "Cancel",
         "success": "Plan updated.",
-        "error": "Could not change the plan."
+        "error": "Could not change the plan.",
+        "trialTitle": "7 day free trial",
+        "trialHint": "The customer tries the chosen plan for 7 days and gets an email. Afterwards the account goes back to Free; QR codes over the limit are locked, not deleted. One trial per customer.",
+        "trialButton": "Give 7 days of {plan}",
+        "trialPickPlan": "Choose Pro or Premium",
+        "trialSuccess": "{plan} free trial active for 7 days."
       },
       "statusDialog": {
         "title": "Change the status to {status}?",
@@ -1210,6 +1227,9 @@
     "FOLDER_NOT_FOUND": "This folder no longer exists.",
     "FOLDER_NAME_TAKEN": "A folder with that name already exists.",
     "FOLDER_LIMIT_EXCEEDED": "You have reached the folder limit.",
-    "STATIC_QR_NOT_EDITABLE": "Static QR codes can’t be edited: their content is stored in the image."
+    "STATIC_QR_NOT_EDITABLE": "Static QR codes can’t be edited: their content is stored in the image.",
+    "TRIAL_NOT_AVAILABLE": "This customer already has an active paid plan.",
+    "TRIAL_ALREADY_USED": "This customer already had a free trial.",
+    "QR_LOCKED": "This QR code is locked: it is over your plan limit."
   }
 }

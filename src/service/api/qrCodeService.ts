@@ -32,6 +32,8 @@ export interface QrCode {
   contentData?: Record<string, unknown> | null;
   folderId?: string | null;
   scanCount: number;
+  /** Acima do limite do plano actual: guardado, mas bloqueado (sem imagem). */
+  locked?: boolean;
   createdAt: string;
   updatedAt: string;
 }

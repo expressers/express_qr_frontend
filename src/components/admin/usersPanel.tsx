@@ -120,7 +120,8 @@ function UsersPanel({ audience = "clients" }: { audience?: "clients" | "team" })
     );
   }
 
-  const planLabel = (user: AdminUser) => (user.plan ? (plans[user.plan] ?? user.plan) : "-");
+  const planLabel = (user: AdminUser) =>
+    user.plan ? `${plans[user.plan] ?? user.plan}${user.isTrial ? ` (${t.users.trial})` : ""}` : "-";
   const endLabel = (user: AdminUser) => formatDate(user.planEndsAt) ?? t.common.noDate;
   const qrLabel = (user: AdminUser) =>
     t.users.qrValue.replace("{static}", String(user.counts.static)).replace("{dynamic}", String(user.counts.dynamic));
