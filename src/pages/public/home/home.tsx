@@ -33,15 +33,15 @@ function Home() {
 
           <div className="w-full max-w-4xl space-y-4">
             <FormGeneratorQrc />
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-muted-foreground">
-              <span className="max-w-md text-pretty">{t.accountNote}</span>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+              <span>{t.accountNote}</span>
               <Link
                 to="/auth/signup"
-                className="home-signup-cta inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-brand-foreground shadow-[0_8px_24px_-8px_var(--brand)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand">
-                {t.accountCta}
+                className="home-signup-cta inline-flex items-center gap-1 rounded-sm font-semibold text-brand underline decoration-2 underline-offset-4">
+                <span className="home-signup-cta-text">{t.accountCta}</span>
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-            </div>
+            </p>
           </div>
         </div>
       </div>
