@@ -6,6 +6,8 @@ export type PlanName = "FREE" | "PRO" | "PREMIUM" | "INTERNAL";
 export interface PlanFeatures {
   customColors?: boolean;
   analytics?: "basic" | "full";
+  /** Mapa de calor das leituras (Pro e Premium). */
+  heatmap?: boolean;
   [feature: string]: unknown;
 }
 
@@ -17,7 +19,11 @@ export interface Plan {
   maxQrCodes: { STATIC: number; DYNAMIC: number };
   features: PlanFeatures;
   analyticsWindowDays: number;
+  /** Preços em kwanzas; o anual é 12 × o mensal. */
+  pricing?: { currency: "AOA"; monthly: number; annual: number };
 }
+
+export type BillingCycle = "monthly" | "annual";
 
 export interface PlanUsage {
   static: number;

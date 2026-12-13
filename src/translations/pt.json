@@ -471,7 +471,7 @@
     },
     "Subscriber": {
       "title": "Planos",
-      "description": "Escolha o plano que serve o seu uso. Todos os planos incluem transferência em PNG, SVG e PDF, sem marca de água.",
+      "description": "Escolha o plano que serve o seu uso. Todos os planos incluem transferência em PNG, SVG e PDF, sem marca de água. Preços em kwanzas.",
       "priceOnRequest": "Sob consulta",
       "manualNotice": "Os pagamentos online ainda não estão disponíveis. Peça o upgrade e a nossa equipa activa o plano manualmente.",
       "cta": "Pedir upgrade",
@@ -491,7 +491,16 @@
       "goToDashboard": "Ir para o painel",
       "recommended": "Recomendado",
       "notIncluded": "Não incluído",
-      "manualTitle": "Activação manual"
+      "manualTitle": "Activação manual",
+      "billingLabel": "Facturação",
+      "monthly": "Mensal",
+      "annual": "Anual",
+      "perMonth": "/mês",
+      "perYear": "/ano",
+      "annualNote": "Equivale a {monthly} por mês, cobrado uma vez por ano.",
+      "heatmap": "Mapa de calor: onde os seus QR são lidos",
+      "staticLimitOne": "{n} QR code estático",
+      "dynamicLimitOne": "{n} QR code dinâmico (destino editável)"
     },
     "MyProfile": {
       "title": "Meu perfil",
@@ -750,7 +759,16 @@
       "chartLabel": "Gráfico de leituras por dia",
       "loadingMore": "A carregar...",
       "byCountry": "Por país",
-      "noCountry": "Ainda sem leituras com país conhecido."
+      "noCountry": "Ainda sem leituras com país conhecido.",
+      "heatmapTitle": "Mapa de calor",
+      "heatmapDesc": "Onde os seus QR codes são lidos. A localização é aproximada, ao nível da cidade.",
+      "heatmapLabel": "Mapa de calor das leituras",
+      "heatmapEmpty": "Ainda não há leituras com localização neste período.",
+      "heatmapUnlocated": "{n} leituras antigas sem localização precisa (só o país).",
+      "byRegion": "Por região",
+      "byCity": "Por cidade",
+      "heatmapLocked": "O mapa de calor mostra onde os seus QR codes são lidos, por cidade e região. Está incluído nos planos Pro e Premium.",
+      "heatmapLockedCta": "Ver planos"
     },
     "Settings": {
       "profileDesc": "Os seus dados de conta.",

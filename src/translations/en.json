@@ -491,7 +491,16 @@
       "goToDashboard": "Go to dashboard",
       "recommended": "Recommended",
       "notIncluded": "Not included",
-      "manualTitle": "Manual activation"
+      "manualTitle": "Manual activation",
+      "billingLabel": "Billing",
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "perMonth": "/month",
+      "perYear": "/year",
+      "annualNote": "Same as {monthly} per month, billed once a year.",
+      "heatmap": "Heat map: where your QR codes are scanned",
+      "staticLimitOne": "{n} static QR code",
+      "dynamicLimitOne": "{n} dynamic QR code (editable destination)"
     },
     "MyProfile": {
       "title": "My Profile",
@@ -750,7 +759,16 @@
       "chartLabel": "Chart of scans per day",
       "loadingMore": "Loading...",
       "byCountry": "By country",
-      "noCountry": "No scans with a known country yet."
+      "noCountry": "No scans with a known country yet.",
+      "heatmapTitle": "Heat map",
+      "heatmapDesc": "Where your QR codes are scanned. Location is approximate, at city level.",
+      "heatmapLabel": "Heat map of scans",
+      "heatmapEmpty": "No scans with a location in this period yet.",
+      "heatmapUnlocated": "{n} older scans without a precise location (country only).",
+      "byRegion": "By region",
+      "byCity": "By city",
+      "heatmapLocked": "The heat map shows where your QR codes are scanned, by city and region. It is included in the Pro and Premium plans.",
+      "heatmapLockedCta": "See plans"
     },
     "Settings": {
       "profileDesc": "Your account details.",

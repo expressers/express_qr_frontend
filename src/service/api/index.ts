@@ -17,6 +17,7 @@ export {
   type PlanUsage,
   type MyPlan,
   type Subscription,
+  type BillingCycle,
 } from "./plansManagementService";
 export {
   qrCodeService,
@@ -42,6 +43,9 @@ export {
   type DailyPoint,
   type FieldCount,
   type AnalyticsBreakdown,
+  type Heatmap,
+  type HeatmapPoint,
+  type HeatmapRank,
 } from "./analyticsService";
 export {
   adminService,

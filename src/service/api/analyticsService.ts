@@ -75,7 +75,41 @@ export interface QrCodeStats {
   breakdown?: AnalyticsBreakdown;
 }
 
+export interface HeatmapPoint {
+  lat: number;
+  lng: number;
+  count: number;
+  city: string | null;
+  region: string | null;
+  country: string | null;
+}
+
+export interface HeatmapRank {
+  label: string;
+  country: string | null;
+  count: number;
+}
+
+export interface Heatmap {
+  window: AnalyticsWindow;
+  total: number;
+  /** Leituras com coordenadas (as antigas só têm o país). */
+  located: number;
+  points: HeatmapPoint[];
+  byRegion: HeatmapRank[];
+  byCity: HeatmapRank[];
+  byCountry: HeatmapRank[];
+}
+
 export const analyticsService = {
+  async getHeatmap(days?: number, qrCodeId?: string) {
+    const response = await apiClient.get<ApiEnvelope<Heatmap>>("/api/analytics/heatmap", {
+      days,
+      ...(qrCodeId ? { qrCodeId } : {}),
+    });
+    return response.data.data;
+  },
+
   async getMyStats(days?: number) {
     const response = await apiClient.get<ApiEnvelope<MyStats>>(
       "/api/analytics/my-stats",

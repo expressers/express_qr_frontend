@@ -21,7 +21,7 @@ export { useGetQrDownload } from "./use_getQrDownload"
 export { useGetMeplan } from "./use_getMeplan";
 export { useGetQrcode } from "./use_getQrcode";
 export { useDeleteQrcode } from "./use_deleteQrcode";
-export { useMyStats, useQrCodeStats } from "./use_analytics";
+export { useMyStats, useQrCodeStats, useHeatmap } from "./use_analytics";
 export { useResendVerification } from "./use_resendVerification";
 export { useQrcodeOptions } from "./use_qrcodeOptions";
 export { useChangeEmail } from "./use_changeEmail";
