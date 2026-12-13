@@ -26,6 +26,7 @@ import { Pager, RoleBadge, RowsSkeleton, UserStatusBadge } from "./adminShared";
 import { PlanDialog } from "./planDialog";
 import { StatusDialog, type StatusChange } from "./statusDialog";
 import { DeleteUserDialog } from "./deleteUserDialog";
+import { RoleDialog } from "./roleDialog";
 import { useAdminQuery, useDebouncedValue, useFormatDate, useLang } from "@/hooks";
 import { adminService, type AdminUser, type ManagedStatus } from "@/service/api";
 import { getErrorMessage } from "@/utils";
@@ -37,7 +38,9 @@ const PLANS = ["FREE", "PRO", "PREMIUM"];
 const MANAGED_STATUSES: ManagedStatus[] = ["ACTIVE", "INACTIVE", "SUSPENDED"];
 const PAGE_SIZE = 20;
 
-function UsersPanel() {
+/** `clients`: contas de clientes (planos, QR, leituras). `team`: equipa interna (papéis). */
+function UsersPanel({ audience = "clients" }: { audience?: "clients" | "team" }) {
+  const team = audience === "team";
   const { translations } = useLang();
   const t = translations.pages.Admin;
   const formatDate = useFormatDate();
@@ -45,7 +48,9 @@ function UsersPanel() {
   const statuses = t.statuses as Record<string, string>;
 
   const [search, setSearch] = useState("");
-  const [role, setRole] = useState(ALL);
+  const [roleFilter, setRole] = useState(ALL);
+  const role = team ? (roleFilter === ALL ? "TEAM" : roleFilter) : "USER";
+  const [roleTarget, setRoleTarget] = useState<AdminUser | null>(null);
   const [status, setStatus] = useState(ALL);
   const [plan, setPlan] = useState(ALL);
   const [deleteTarget, setDeleteTarget] = useState<AdminUser | null>(null);
@@ -56,9 +61,9 @@ function UsersPanel() {
 
   const query = {
     search: debouncedSearch || undefined,
-    role: role === ALL ? undefined : role,
+    role,
     status: status === ALL ? undefined : status,
-    plan: plan === ALL ? undefined : plan,
+    plan: team || plan === ALL ? undefined : plan,
     page,
     limit: PAGE_SIZE,
   };
@@ -87,12 +92,12 @@ function UsersPanel() {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-52">
-          <DropdownMenuItem disabled={isInternal} onSelect={() => setPlanTarget(user)}>
-            {t.users.changePlan}
-          </DropdownMenuItem>
-          {isInternal && (
-            <p className="px-2 pb-1.5 text-xs text-muted-foreground">{t.users.internalPlan}</p>
+          {!isInternal && (
+            <DropdownMenuItem onSelect={() => setPlanTarget(user)}>{t.users.changePlan}</DropdownMenuItem>
           )}
+          <DropdownMenuItem onSelect={() => setRoleTarget(user)}>
+            {isInternal ? t.users.changeRole : t.users.makeTeam}
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
             {t.users.changeStatus}
@@ -143,13 +148,15 @@ function UsersPanel() {
             className="pl-9"
           />
         </div>
-        <FilterSelect
-          label={t.users.roleFilter}
-          allLabel={t.users.all}
-          value={role}
-          onChange={resetPage(setRole)}
-          options={ROLES.map((value) => [value, (t.roles as Record<string, string>)[value]])}
-        />
+        {team && (
+          <FilterSelect
+            label={t.users.roleFilter}
+            allLabel={t.users.all}
+            value={roleFilter}
+            onChange={resetPage(setRole)}
+            options={ROLES.filter((r) => r !== "USER").map((value) => [value, (t.roles as Record<string, string>)[value]])}
+          />
+        )}
         <FilterSelect
           label={t.users.statusFilter}
           allLabel={t.users.all}
@@ -157,13 +164,15 @@ function UsersPanel() {
           onChange={resetPage(setStatus)}
           options={STATUSES.map((value) => [value, statuses[value]])}
         />
-        <FilterSelect
-          label={t.users.planFilter}
-          allLabel={t.users.all}
-          value={plan}
-          onChange={resetPage(setPlan)}
-          options={PLANS.map((value) => [value, plans[value]])}
-        />
+        {!team && (
+          <FilterSelect
+            label={t.users.planFilter}
+            allLabel={t.users.all}
+            value={plan}
+            onChange={resetPage(setPlan)}
+            options={PLANS.map((value) => [value, plans[value]])}
+          />
+        )}
       </div>
 
       {error && !data ? (
@@ -189,12 +198,17 @@ function UsersPanel() {
               <TableHeader>
                 <TableRow className="text-xs text-muted-foreground">
                   <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.user}</TableHead>
-                  <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.role}</TableHead>
+                  {team && <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.role}</TableHead>}
                   <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.status}</TableHead>
-                  <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.plan}</TableHead>
-                  <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.ends}</TableHead>
-                  <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.qr}</TableHead>
-                  <TableHead scope="col" className="text-right font-medium text-muted-foreground">{t.users.columns.scans}</TableHead>
+                  {!team && (
+                    <>
+                      <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.plan}</TableHead>
+                      <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.ends}</TableHead>
+                      <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.qr}</TableHead>
+                      <TableHead scope="col" className="text-right font-medium text-muted-foreground">{t.users.columns.scans}</TableHead>
+                    </>
+                  )}
+                  {team && <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.lastAccess}</TableHead>}
                   <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.joined}</TableHead>
                   <TableHead scope="col" className="w-12">
                     <span className="sr-only">{t.users.columns.actions}</span>
@@ -215,12 +229,21 @@ function UsersPanel() {
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell><RoleBadge role={user.role} /></TableCell>
+                    {team && <TableCell><RoleBadge role={user.role} /></TableCell>}
                     <TableCell><UserStatusBadge status={user.status} /></TableCell>
-                    <TableCell>{planLabel(user)}</TableCell>
-                    <TableCell className="text-muted-foreground tabular-nums">{endLabel(user)}</TableCell>
-                    <TableCell className="tabular-nums whitespace-nowrap">{qrLabel(user)}</TableCell>
-                    <TableCell className="text-right font-mono tabular-nums">{user.counts.scans30d}</TableCell>
+                    {!team && (
+                      <>
+                        <TableCell>{planLabel(user)}</TableCell>
+                        <TableCell className="text-muted-foreground tabular-nums">{endLabel(user)}</TableCell>
+                        <TableCell className="tabular-nums whitespace-nowrap">{qrLabel(user)}</TableCell>
+                        <TableCell className="text-right font-mono tabular-nums">{user.counts.scans30d}</TableCell>
+                      </>
+                    )}
+                    {team && (
+                      <TableCell className="text-muted-foreground tabular-nums whitespace-nowrap">
+                        {user.lastLoginAt ? (formatDate(user.lastLoginAt) ?? "-") : t.users.neverLogged}
+                      </TableCell>
+                    )}
                     <TableCell className="text-muted-foreground tabular-nums whitespace-nowrap">{formatDate(user.createdAt) ?? "-"}</TableCell>
                     <TableCell className="text-right">{rowActions(user)}</TableCell>
                   </TableRow>
@@ -238,15 +261,21 @@ function UsersPanel() {
                     {user.name && <p className="truncate text-xs text-muted-foreground">{user.name}</p>}
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <RoleBadge role={user.role} />
+                    {team && <RoleBadge role={user.role} />}
                     <UserStatusBadge status={user.status} />
                   </div>
-                  <p className="text-xs text-muted-foreground tabular-nums">
-                    {planLabel(user)} · {endLabel(user)}
-                  </p>
-                  <p className="text-xs text-muted-foreground tabular-nums">
-                    {qrLabel(user)} · {user.counts.scans30d} {t.users.columns.scans.toLowerCase()}
-                  </p>
+                  {team ? (
+                    <p className="text-xs text-muted-foreground tabular-nums">{lastLogin(user)}</p>
+                  ) : (
+                    <>
+                      <p className="text-xs text-muted-foreground tabular-nums">
+                        {planLabel(user)} · {endLabel(user)}
+                      </p>
+                      <p className="text-xs text-muted-foreground tabular-nums">
+                        {qrLabel(user)} · {user.counts.scans30d} {t.users.columns.scans.toLowerCase()}
+                      </p>
+                    </>
+                  )}
                 </div>
                 {rowActions(user)}
               </li>
@@ -263,6 +292,12 @@ function UsersPanel() {
         key={planTarget?.id ?? "plan-none"}
         user={planTarget}
         onClose={() => setPlanTarget(null)}
+        onDone={reload}
+      />
+      <RoleDialog
+        key={roleTarget?.id ?? "role-none"}
+        user={roleTarget}
+        onClose={() => setRoleTarget(null)}
         onDone={reload}
       />
       <StatusDialog change={statusChange} onClose={() => setStatusChange(null)} onDone={reload} />

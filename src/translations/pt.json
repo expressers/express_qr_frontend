@@ -523,7 +523,8 @@
       "subscribe": "Assinar {plan}",
       "signupToSubscribe": "Criar conta para assinar",
       "methodsAoa": "Pague com Multicaixa Express, referência Multicaixa, PayPay ou cartão Visa/Mastercard. Pagamento seguro com kursiPay.",
-      "methodsUsd": "Pague com cartão Visa ou Mastercard, em dólares. Pagamento seguro com kursiPay."
+      "methodsUsd": "Pague com cartão Visa ou Mastercard, em dólares. Pagamento seguro com kursiPay.",
+      "requestSent": "Pedido registado."
     },
     "MyProfile": {
       "title": "Meu perfil",
@@ -895,7 +896,10 @@
       "tabs": {
         "users": "Utilizadores",
         "audit": "Auditoria",
-        "catalog": "Planos e promoções"
+        "catalog": "Planos e promoções",
+        "clients": "Clientes",
+        "team": "Equipa",
+        "subscriptions": "Subscrições"
       },
       "roles": {
         "USER": "Utilizador",
@@ -939,7 +943,8 @@
           "actions": "Acções",
           "qr": "QR codes",
           "scans": "Leituras 30d",
-          "joined": "Registo"
+          "joined": "Registo",
+          "lastAccess": "Último acesso"
         },
         "empty": "Nenhum utilizador corresponde aos filtros.",
         "actionsFor": "Acções para {email}",
@@ -950,7 +955,9 @@
         "qrValue": "{static} E · {dynamic} D",
         "deleteUser": "Eliminar conta",
         "lastLogin": "Último acesso: {date}",
-        "neverLogged": "Nunca entrou"
+        "neverLogged": "Nunca entrou",
+        "changeRole": "Alterar papel",
+        "makeTeam": "Adicionar à equipa"
       },
       "planDialog": {
         "title": "Alterar plano",
@@ -1061,6 +1068,43 @@
           "ended": "Terminada",
           "paused": "Pausada"
         }
+      },
+      "roleDialog": {
+        "title": "Alterar papel",
+        "description": "{email}. Equipa e administradores entram no painel de gestão e não têm limites de plano. Administradores podem alterar preços e papéis.",
+        "submit": "Aplicar",
+        "cancel": "Cancelar",
+        "success": "Papel actualizado.",
+        "error": "Não foi possível alterar o papel."
+      },
+      "subscriptions": {
+        "title": "Pedidos de subscrição",
+        "hint": "Pedidos feitos na página de planos. O cliente recebe por email as coordenadas bancárias e a referência; quando o comprovativo chegar, active o plano aqui.",
+        "filter": "Mostrar",
+        "pending": "Pendentes",
+        "all": "Todos",
+        "emptyPending": "Não há pedidos pendentes.",
+        "empty": "Ainda não há pedidos.",
+        "loadError": "Não foi possível carregar os pedidos.",
+        "approve": "Activar plano",
+        "reject": "Recusar",
+        "confirmApprove": "Confirma que recebeu o pagamento de {email} ({reference})? O plano é activado e o cliente recebe um email.",
+        "confirmReject": "Recusar o pedido {reference} de {email}?",
+        "approved": "Plano activado.",
+        "rejected": "Pedido recusado.",
+        "saveError": "Não foi possível concluir a operação.",
+        "monthly": "mensal",
+        "annual": "anual",
+        "settingsTitle": "Coordenadas bancárias",
+        "settingsHint": "Seguem no email de instruções enviado ao cliente. Sem banco, titular e IBAN, os pedidos de subscrição ficam desligados.",
+        "bankName": "Banco",
+        "accountHolder": "Titular da conta",
+        "iban": "IBAN",
+        "proofEmail": "Email para o comprovativo",
+        "whatsapp": "WhatsApp para o comprovativo",
+        "extraNote": "Nota adicional no email (opcional)",
+        "saveSettings": "Guardar coordenadas",
+        "settingsSaved": "Coordenadas guardadas."
       }
     },
     "About": {

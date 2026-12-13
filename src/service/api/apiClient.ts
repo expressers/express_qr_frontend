@@ -223,7 +223,27 @@ class ApiClient {
     return response;
   }
 
-  private request<T>(
+  private async request<T>(
+    method: HttpMethod,
+    endpoint: string,
+    body?: JsonBody,
+  ): Promise<{ data: T; status: number }> {
+    // Leituras repetem uma vez após falha passageira (rede, 502/503/504 durante um deploy):
+    // o utilizador não deve ver um erro que um refresh resolveria.
+    if (method !== "GET") return this.requestOnce<T>(method, endpoint, body);
+    try {
+      return await this.requestOnce<T>(method, endpoint, body);
+    } catch (error) {
+      const transient =
+        error instanceof TypeError ||
+        (error instanceof ApiError && [502, 503, 504].includes(error.status));
+      if (!transient) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      return this.requestOnce<T>(method, endpoint, body);
+    }
+  }
+
+  private requestOnce<T>(
     method: HttpMethod,
     endpoint: string,
     body?: JsonBody,

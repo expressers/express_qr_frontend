@@ -100,6 +100,19 @@ function Subscriber() {
 
   async function subscribe(plan: Plan) {
     if (plan.name !== "PRO" && plan.name !== "PREMIUM") return;
+    // Transferência: só regista o pedido; as instruções seguem por email.
+    if (!catalog.onlinePayments) {
+      try {
+        setBusyPlan(plan.name);
+        await plansManagementService.startCheckout({ plan: plan.name, cycle, currency: "AOA" });
+        toast.success(t.requestSent);
+      } catch (err) {
+        toast.error(getErrorMessage(err, translations.errors, t.checkoutError));
+      } finally {
+        setBusyPlan(null);
+      }
+      return;
+    }
     // A janela abre já no clique (senão o browser bloqueia-a); o endereço chega a seguir.
     const tab = window.open("", "_blank");
     try {
@@ -109,6 +122,7 @@ function Subscriber() {
         cycle,
         currency,
       });
+      if (!checkoutUrl) throw new Error("checkout");
       try {
         sessionStorage.setItem(PENDING_PAYMENT_KEY, paymentId);
       } catch {
@@ -190,7 +204,7 @@ function Subscriber() {
             />
           </div>
 
-          {!catalog.onlinePayments && !isLoading && (
+          {!catalog.onlinePayments && !catalog.transferPayments && !isLoading && (
             <div
               role="note"
               className="flex max-w-3xl items-start gap-3 rounded-xl border border-input bg-card p-4 text-sm">
@@ -294,7 +308,7 @@ function Subscriber() {
                             {isAuthenticated ? t.goToDashboard : t.startFree}
                           </Link>
                         </Button>
-                      ) : catalog.onlinePayments ? (
+                      ) : catalog.onlinePayments || (catalog.transferPayments && currency === "AOA") ? (
                         isAuthenticated ? (
                           <Button
                             size="lg"
@@ -359,9 +373,11 @@ function Subscriber() {
                   );
                 })}
               </div>
-              <p className="text-sm text-muted-foreground">
-                {currency === "USD" ? t.methodsUsd : t.methodsAoa}
-              </p>
+              {catalog.onlinePayments && (
+                <p className="text-sm text-muted-foreground">
+                  {currency === "USD" ? t.methodsUsd : t.methodsAoa}
+                </p>
+              )}
             </>
           )}
         </div>
