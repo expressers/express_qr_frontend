@@ -1,4 +1,4 @@
-import { qrCodeService, type QrCode, type QrCodeList } from "@/service/api";
+import { qrCodeService, type QrCode, type QrCodeList, type QrListFilters } from "@/service/api";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { CACHE } from "@/utils";
 
@@ -7,11 +7,12 @@ const CACHE_PREFIX = "qrcodes";
 const CACHE_TTL = 5 * 60 * 1000;
 
 /**
- * Lista paginada dos QR do utilizador. `isActive` filtra no servidor
- * (`undefined` = todos; ao mudar o filtro, o chamador repõe a página 1).
+ * Lista paginada dos QR do utilizador. Os filtros (estado, pesquisa, tipo de conteúdo,
+ * pasta, tag) são aplicados no servidor; ao mudá-los, o chamador repõe a página 1.
  * Respostas de pedidos antigos (página ou filtro entretanto mudados) são ignoradas.
  */
-function useGetQrcodes(take = 6, isActive?: boolean) {
+function useGetQrcodes(take = 6, filters: QrListFilters = {}) {
+  const filterKey = JSON.stringify(filters);
   const [data, setData] = useState<QrCode[] | null>(null);
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
@@ -22,7 +23,6 @@ function useGetQrcodes(take = 6, isActive?: boolean) {
   const fetchQrcodes = useCallback(
     async (page = 1, force = false) => {
       const id = ++requestId.current;
-      const filterKey = isActive === undefined ? "all" : String(isActive);
       const cacheKey = `${CACHE_PREFIX}-${take}-${filterKey}-${page}`;
       if (!force) {
         const cached = CACHE.get<QrCodeList>(cacheKey, CACHE_TTL);
@@ -41,7 +41,7 @@ function useGetQrcodes(take = 6, isActive?: boolean) {
         const result = await qrCodeService.list({
           skip: (page - 1) * take,
           take,
-          isActive,
+          ...(JSON.parse(filterKey) as QrListFilters),
         });
         if (id !== requestId.current) return;
         setData(result.qrcodes);
@@ -55,7 +55,7 @@ function useGetQrcodes(take = 6, isActive?: boolean) {
         if (id === requestId.current) setIsLoading(false);
       }
     },
-    [take, isActive],
+    [take, filterKey],
   );
 
   useEffect(() => {

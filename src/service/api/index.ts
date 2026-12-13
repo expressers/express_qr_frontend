@@ -20,6 +20,11 @@ export {
 } from "./plansManagementService";
 export {
   qrCodeService,
+  folderService,
+  type Folder,
+  type QrListFilters,
+  type QrContentType,
+  type PublicQrInput,
   type ApiEnvelope,
   type QrCode,
   type QrCodeList,

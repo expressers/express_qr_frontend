@@ -203,6 +203,19 @@ function Statistic() {
   ];
 
   const devices = breakdown?.byDevice ?? [];
+  // Códigos ISO (GeoLite2) → nome do país na língua da interface.
+  const regionNames = (() => {
+    try {
+      return new Intl.DisplayNames([locale], { type: "region" });
+    } catch {
+      return null;
+    }
+  })();
+  const countries = (breakdown?.byCountry ?? []).map((item) => ({
+    ...item,
+    key: item.value || "unknown",
+    value: item.value ? (regionNames?.of(item.value.toUpperCase()) ?? item.value) : t.noCountry,
+  }));
   const referrers = (breakdown?.byReferrer ?? []).map((item) => ({
     ...item,
     value: item.value || t.direct,
@@ -214,7 +227,8 @@ function Statistic() {
         count: qr.scans,
       }))
     : [];
-  const hasLists = devices.length > 0 || referrers.length > 0 || topQr.length > 0;
+  const listCount = [countries.length, devices.length, referrers.length, topQr.length].filter(Boolean).length;
+  const hasLists = listCount > 0;
   const noScans = series.every((point) => point.scans === 0);
 
   return (
@@ -312,10 +326,11 @@ function Statistic() {
               <div
                 className={cn(
                   "grid grid-cols-1 gap-4",
-                  [devices.length, referrers.length, topQr.length].filter(Boolean).length > 2
-                    ? "md:grid-cols-3"
-                    : "md:grid-cols-2",
+                  listCount > 1 && "md:grid-cols-2",
+                  listCount === 3 && "xl:grid-cols-3",
+                  listCount === 4 && "xl:grid-cols-4",
                 )}>
+                {countries.length > 0 && <BreakdownList title={t.byCountry} items={countries} />}
                 {devices.length > 0 && <BreakdownList title={t.byDevice} items={devices} />}
                 {referrers.length > 0 && <BreakdownList title={t.byReferrer} items={referrers} />}
                 {topQr.length > 0 && <BreakdownList title={t.topQrCodes} items={topQr} />}

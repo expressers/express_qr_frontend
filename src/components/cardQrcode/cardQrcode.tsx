@@ -13,6 +13,8 @@ import { formattedDate } from "@/utils";
 import { useLang } from "@/hooks";
 import type { QrType } from "@/service/api";
 import { cn } from "@/lib/utils";
+import type { QrContentType } from "@/lib/qr/qrContent";
+import { CONTENT_TYPE_ICONS } from "../qrContent/contentTypeIcons";
 
 interface CardQrcodeProps {
   id: string;
@@ -23,6 +25,8 @@ interface CardQrcodeProps {
   scans: number;
   type?: QrType;
   isActive?: boolean;
+  /** Tipo de conteúdo (ícone antes do resumo). */
+  contentType?: QrContentType | null;
   /** Posição na lista, para a entrada em cascata. */
   index?: number;
   /** Chamado depois de apagar, para a lista recarregar. */
@@ -54,6 +58,16 @@ function IconAction({
   );
 }
 
+function ContentIcon({ type, label }: { type: QrContentType; label: string }) {
+  const Icon = CONTENT_TYPE_ICONS[type];
+  return (
+    <>
+      <Icon size={13} aria-hidden className="shrink-0" />
+      <span className="sr-only">{label}: </span>
+    </>
+  );
+}
+
 function CardQrcode({
   id,
   image,
@@ -63,6 +77,7 @@ function CardQrcode({
   scans,
   type,
   isActive = true,
+  contentType,
   index = 0,
   onDeleted,
 }: CardQrcodeProps) {
@@ -89,10 +104,9 @@ function CardQrcode({
           <p className="truncate text-sm font-medium">{title}</p>
           {type && <QrTypeBadge type={type} className="h-5 shrink-0 px-2" />}
         </div>
-        <p
-          className="truncate font-mono text-xs text-muted-foreground"
-          title={link}>
-          {link}
+        <p className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground" title={link}>
+          {contentType && <ContentIcon type={contentType} label={translations.components.QrContent.types[contentType].label} />}
+          <span className="truncate font-mono">{link}</span>
         </p>
       </div>
 

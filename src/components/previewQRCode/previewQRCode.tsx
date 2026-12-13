@@ -10,7 +10,7 @@ import {
 } from "../ui";
 import { cn } from "@/lib/utils";
 import { useLang } from "@/hooks";
-import type { QrColors } from "@/utils/contrast";
+import type { QrDesign } from "@/lib/qr/QrDesign";
 import { LiveQr } from "./liveQr";
 
 interface PreviewQRCodeProps {
@@ -67,7 +67,7 @@ function PreviewQRCode({
 /** QR desenhado no cliente enquanto não há imagem do servidor. */
 interface QrLivePreview {
   content: string;
-  colors: QrColors;
+  design: QrDesign;
   /** Legenda por baixo do QR (o que esta pré-visualização é). */
   hint: string;
   /** Exemplo neutro (ainda não escreveu nada): fica esbatido. */
@@ -125,7 +125,7 @@ function QrPreviewPanel({
           !image && !showLive && "border-dashed border-input bg-muted/40",
           showLive && "p-0",
         )}
-        style={showLive ? { backgroundColor: live.colors.light } : undefined}>
+        style={showLive ? { backgroundColor: live.design.frame ? "#FFFFFF" : live.design.light } : undefined}>
         {image ? (
           <img
             key={image}
@@ -140,7 +140,7 @@ function QrPreviewPanel({
           <>
             <LiveQr
               content={live.content}
-              colors={live.colors}
+              design={live.design}
               alt={alt}
               className={cn("transition-opacity duration-(--dur-base)", live.sample && "opacity-30")}
               onFailedChange={setLiveFailed}

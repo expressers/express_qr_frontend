@@ -23,7 +23,8 @@ test("authenticated user sees a dynamic QR in the list and the edit page loads i
   await expect(url).toBeVisible();
   await url.fill("https://changed.test");
   await page.locator("button[type=submit]").first().click();
-  await expect.poll(() => patched?.targetUrl).toBe("https://changed.test");
+  await expect.poll(() => patched?.content).toEqual({ url: "https://changed.test" });
+  expect(patched?.contentType).toBe("URL");
 });
 
 test("public redirect page resolves /r/:slug through the API (json=true)", async ({ page }) => {

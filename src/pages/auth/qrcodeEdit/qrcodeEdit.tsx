@@ -1,3 +1,4 @@
+import { useWatch } from "react-hook-form";
 import { useId } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Lock, TriangleAlert, Trash2 } from "lucide-react";
@@ -18,7 +19,10 @@ import {
 } from "@/components";
 import { DeleteQrcodeDialog, QrEmptyState, QrStatusBadge, QrTypeBadge } from "@/components/cardQrcode";
 import { QrPreviewPanel } from "@/components/previewQRCode";
-import { QrColorsSection } from "@/components/qrColors";
+import { ContentFields, ContentTypePicker } from "@/components/qrContent";
+import { QrDesignPanel } from "@/components/qrDesign";
+import { FolderSelect } from "@/components/folders";
+import { DYNAMIC_CONTENT_TYPES, QR_CONTENT_TYPES } from "@/lib/qr/qrContent";
 import { useEditQrcode, useGetMeplan, useGetQrcode, useLang } from "@/hooks";
 import type { QrCode } from "@/service/api";
 import { getImageUrl } from "@/config";
@@ -68,26 +72,37 @@ function QrcodeEditForm({ qrcode }: { qrcode: QrCode }) {
   const { translations } = useLang();
   const t = translations.pages.QrcodeEdit;
   const { data: myPlan, isLoading: isLoadingPlan } = useGetMeplan();
-  const canUseColors = myPlan?.plan.features.customColors === true;
-  const { form, onSubmit, isLoading, isDynamic, colors, setColors, colorsValid, colorsChanged } =
-    useEditQrcode(qrcode, { canUseColors });
+  const features = myPlan?.plan.features;
+  const canCustomize = features?.customColors === true || features?.customLogo === true;
+  const {
+    form,
+    onSubmit,
+    isLoading,
+    isDynamic,
+    content,
+    contentChanged,
+    design,
+    setDesign,
+    effectiveDesign,
+    designChanged,
+    designValid,
+    folderId,
+    setFolderId,
+  } = useEditQrcode(qrcode, { canCustomize });
+  const tc = translations.components.QrContent;
   const switchId = useId();
 
-  const title = form.watch("title");
-  const content = form.watch("content");
-  const isActive = form.watch("isActive");
+  const title = useWatch({ control: form.control, name: "title" });
+  const isActive = useWatch({ control: form.control, name: "isActive" });
 
-  // A imagem do servidor é a verdade. Só se desenha no cliente o que ainda não foi guardado:
-  // cores alteradas, ou o texto de um QR estático (o dinâmico codifica o endereço curto).
-  const liveNeeded = canUseColors && colorsChanged;
-  const staticChanged = !isDynamic && content !== (qrcode.staticContent ?? "");
-  const showLive = liveNeeded || staticChanged || !qrcode.imageUrl;
-  const live = previewContent({
-    type: qrcode.type,
-    draft: content ?? "",
-    slug: qrcode.slug,
-  });
-  const liveColors = canUseColors ? colors : (qrcode.design ?? { dark: "#000000", light: "#FFFFFF" });
+  // A imagem do servidor é a verdade. Só se desenha no cliente o que ainda não foi guardado.
+  const showLive = designChanged || (!isDynamic && contentChanged) || !qrcode.imageUrl;
+  const live = isDynamic
+    ? previewContent({ type: "DYNAMIC", draft: "", slug: qrcode.slug })
+    : content.encoded && !content.tooDense
+      ? { content: content.encoded, sample: false }
+      : previewContent({ type: "STATIC", draft: "" });
+  const link = content.summary ?? "";
 
   return (
     <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_23rem] xl:gap-12">
@@ -143,28 +158,28 @@ function QrcodeEditForm({ qrcode }: { qrcode: QrCode }) {
             )}
           />
 
-          <FormField
-            control={form.control}
-            name="content"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>{isDynamic ? t.link : t.content}</FormLabel>
-                <FormControl>
-                  <Input
-                    placeholder={t.linkPlaceholder}
-                    type={isDynamic ? "url" : "text"}
-                    autoComplete="off"
-                    autoCapitalize="off"
-                    spellCheck={false}
-                    className="font-mono"
-                    {...field}
-                  />
-                </FormControl>
-                {isDynamic && <FormDescription>{t.linkHint}</FormDescription>}
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+          <div className="space-y-5" data-qr-content>
+            <div className="space-y-2.5">
+              <span id={`${switchId}-ctype`} className="block text-sm leading-none font-medium select-none">
+                {tc.typeLabel}
+              </span>
+              <ContentTypePicker
+                labelledBy={`${switchId}-ctype`}
+                value={content.contentType}
+                onChange={content.setContentType}
+                disabled={isDynamic ? QR_CONTENT_TYPES.filter((type) => !DYNAMIC_CONTENT_TYPES.includes(type)) : []}
+              />
+            </div>
+            <ContentFields
+              contentType={content.contentType}
+              draft={content.draft}
+              onChange={content.setDraft}
+              errors={content.errors}
+            />
+            {isDynamic && <p className="text-sm text-muted-foreground">{t.linkHint}</p>}
+          </div>
+
+          <FolderSelect value={folderId} onChange={setFolderId} />
 
           <div className="space-y-6">
             <FormField
@@ -201,10 +216,10 @@ function QrcodeEditForm({ qrcode }: { qrcode: QrCode }) {
             />
           </div>
 
-          <QrColorsSection
-            colors={colors}
-            onChange={setColors}
-            access={isLoadingPlan ? "loading" : canUseColors ? "enabled" : "locked"}
+          <QrDesignPanel
+            design={design}
+            onChange={setDesign}
+            access={isLoadingPlan ? "loading" : canCustomize ? "enabled" : "locked"}
           />
 
           {/* Guardar fixo acima da barra inferior no telemóvel */}
@@ -213,7 +228,7 @@ function QrcodeEditForm({ qrcode }: { qrcode: QrCode }) {
               type="submit"
               size="lg"
               className="flex-1 md:flex-none"
-              disabled={isLoading || (canUseColors && !colorsValid)}>
+              disabled={isLoading || (designChanged && !designValid)}>
               {isLoading && <Spinner />}
               {t.save}
             </Button>
@@ -252,12 +267,12 @@ function QrcodeEditForm({ qrcode }: { qrcode: QrCode }) {
           image={!showLive && qrcode.imageUrl ? getImageUrl(qrcode.imageUrl) : null}
           live={{
             content: live.content,
-            colors: liveColors,
+            design: effectiveDesign,
             sample: live.sample,
             hint: translations.components.CreateQrcode.preview.liveStatic,
           }}
           title={title}
-          link={content}
+          link={link}
           badges={
             <>
               <QrTypeBadge type={qrcode.type} />

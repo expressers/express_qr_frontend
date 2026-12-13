@@ -1,4 +1,6 @@
 import apiClient, { type BlobDownload } from "./apiClient";
+import type { QrDesign as FullQrDesign } from "@/lib/qr/QrDesign";
+import type { QrContentType } from "@/lib/qr/qrContent";
 
 export type QrType = "STATIC" | "DYNAMIC";
 export type QrFormat = "png" | "svg" | "pdf";
@@ -8,11 +10,9 @@ export interface ApiEnvelope<T> {
   data: T;
 }
 
-/** Cores do QR em `#RRGGBB`: `dark` = módulos, `light` = fundo. */
-export interface QrDesign {
-  dark: string;
-  light: string;
-}
+/** Design do QR (cores, formas, logótipo, moldura); ver lib/qr/QrDesign.ts. */
+export type QrDesign = FullQrDesign;
+export type { QrContentType };
 
 export interface QrCode {
   id: string;
@@ -25,8 +25,12 @@ export interface QrCode {
   staticContent: string | null;
   isActive: boolean;
   imageUrl: string | null;
-  /** Cores guardadas (Pro/Premium); `null` = preto sobre branco. */
+  /** Design guardado; `null` = preto sobre branco. */
   design?: QrDesign | null;
+  contentType?: QrContentType;
+  /** Campos do conteúdo (para editar); null nos QR antigos. */
+  contentData?: Record<string, unknown> | null;
+  folderId?: string | null;
   scanCount: number;
   createdAt: string;
   updatedAt: string;
@@ -41,21 +45,51 @@ export interface QrCodeList {
 
 export interface CreateQrCodeInput {
   type: QrType;
+  contentType?: QrContentType;
+  content?: unknown;
   targetUrl?: string;
   staticContent?: string;
   title?: string;
   description?: string;
   tags?: string[];
   design?: QrDesign;
+  folderId?: string | null;
 }
 
 export interface UpdateQrCodeInput {
   title?: string;
   description?: string;
   tags?: string[];
+  contentType?: QrContentType;
+  content?: unknown;
   targetUrl?: string;
   staticContent?: string;
   isActive?: boolean;
+  design?: QrDesign | null;
+  folderId?: string | null;
+}
+
+/** Filtros da lista (aplicados no servidor, à lista e ao total). */
+export interface QrListFilters {
+  isActive?: boolean;
+  search?: string;
+  type?: QrType;
+  contentType?: QrContentType[];
+  /** Id da pasta, ou `none` para os QR fora de pastas. */
+  folderId?: string;
+  tag?: string;
+}
+
+export interface Folder {
+  id: string;
+  name: string;
+  qrCount: number;
+}
+
+/** Pedido ao gerador anónimo: texto livre ou conteúdo estruturado, com formas/moldura. */
+export interface PublicQrInput {
+  content: unknown;
+  contentType?: QrContentType;
   design?: QrDesign;
 }
 
@@ -66,13 +100,25 @@ export interface PublicStaticQr {
 }
 
 export const qrCodeService = {
-  /** `isActive` filtra no servidor (omitido = todos). */
-  async list(params: { skip?: number; take?: number; isActive?: boolean } = {}) {
-    const response = await apiClient.get<ApiEnvelope<QrCodeList>>(
-      "/api/qrcodes",
-      params,
-    );
+  /** Filtros aplicados no servidor (omitidos = todos). */
+  async list({ contentType, ...params }: { skip?: number; take?: number } & QrListFilters = {}) {
+    const response = await apiClient.get<ApiEnvelope<QrCodeList>>("/api/qrcodes", {
+      ...params,
+      ...(contentType?.length ? { contentType: contentType.join(",") } : {}),
+    });
     return response.data.data;
+  },
+
+  /** Tags usadas nos QR do utilizador. */
+  async tags() {
+    const response = await apiClient.get<ApiEnvelope<{ tags: string[] }>>("/api/qrcodes/tags");
+    return response.data.data.tags;
+  },
+
+  /** Normaliza um logótipo no servidor (PNG ≤ 256 px). Exige plano com logótipo. */
+  async normalizeLogo(dataUrl: string) {
+    const response = await apiClient.post<ApiEnvelope<{ logo: string }>>("/api/qrcodes/logo", { dataUrl });
+    return response.data.data.logo;
   },
 
   async getById(id: string) {
@@ -106,17 +152,15 @@ export const qrCodeService = {
   },
 
   /** Geração anónima sem persistência: devolve o SVG inline e um data URL. */
-  async generatePublicStatic(content: string) {
-    const response = await apiClient.post<ApiEnvelope<PublicStaticQr>>(
-      "/api/qrcodes/public/static",
-      { content },
-    );
+  async generatePublicStatic(input: string | PublicQrInput) {
+    const body = typeof input === "string" ? { content: input } : { ...input };
+    const response = await apiClient.post<ApiEnvelope<PublicStaticQr>>("/api/qrcodes/public/static", body);
     return response.data.data;
   },
 
   /** Download anónimo: o servidor gera o ficheiro a partir do conteúdo. */
-  async downloadPublic(data: { content: string; format: QrFormat }): Promise<BlobDownload> {
-    return apiClient.postBlob("/api/qrcodes/public/download", data);
+  async downloadPublic(data: (PublicQrInput | { content: string }) & { format: QrFormat }): Promise<BlobDownload> {
+    return apiClient.postBlob("/api/qrcodes/public/download", { ...data });
   },
 
   /** Download autenticado de um QR do próprio utilizador. */
@@ -125,5 +169,26 @@ export const qrCodeService = {
       `/api/qrcodes/${encodeURIComponent(id)}/download`,
       { format },
     );
+  },
+};
+
+export const folderService = {
+  async list() {
+    const response = await apiClient.get<ApiEnvelope<{ folders: Folder[] }>>("/api/folders");
+    return response.data.data.folders;
+  },
+
+  async create(name: string) {
+    const response = await apiClient.post<ApiEnvelope<{ folder: Folder }>>("/api/folders", { name });
+    return response.data.data.folder;
+  },
+
+  async rename(id: string, name: string) {
+    const response = await apiClient.patch<ApiEnvelope<{ folder: Folder }>>(`/api/folders/${encodeURIComponent(id)}`, { name });
+    return response.data.data.folder;
+  },
+
+  async remove(id: string) {
+    await apiClient.delete(`/api/folders/${encodeURIComponent(id)}`);
   },
 };
