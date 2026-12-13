@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { userService, type UserMe } from "@/service/api";
 import { CACHE } from "@/utils";
 import { useUserAccount } from "./userAccount";
+import { useLang } from "./use_Lang";
 
 const CACHE_KEY = "user_me";
 const CACHE_TTL = 2 * 60 * 60 * 1000;
@@ -12,6 +13,7 @@ export function useUserGetMe() {
   /** `true` quando a primeira tentativa (cache ou rede) terminou, com ou sem sucesso. */
   const [isSettled, setIsSettled] = useState(false);
   const { dispatch } = useUserAccount();
+  const { valueLang, setValueLang } = useLang();
 
   const syncUser = useCallback(
     (userData: UserMe) => {
@@ -49,6 +51,8 @@ export function useUserGetMe() {
         setData(user);
         CACHE.set(CACHE_KEY, user);
         syncUser(user);
+        // Depois de entrar, a interface segue o idioma guardado na conta.
+        if ((user.locale === "en" || user.locale === "pt") && user.locale !== valueLang) setValueLang(user.locale);
       } catch {
         // 401 já é tratado no apiClient; outros erros deixam os dados em cache.
       } finally {
@@ -56,7 +60,7 @@ export function useUserGetMe() {
         setIsSettled(true);
       }
     },
-    [syncUser],
+    [syncUser, valueLang, setValueLang],
   );
 
   useEffect(() => {

@@ -71,8 +71,15 @@ function QrEmptyState({ icon: Icon, title, body, action, role = "status" }: QrEm
   return (
     <div
       role={role}
-      className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-input px-6 py-14 text-center">
-      <span className="grid size-12 place-items-center rounded-full border bg-card">
+      className={cn(
+        "flex flex-col items-center gap-4 rounded-2xl border border-dashed px-6 py-14 text-center",
+        role === "alert" ? "border-destructive/50 bg-destructive/5" : "border-input",
+      )}>
+      <span
+        className={cn(
+          "grid size-12 place-items-center rounded-full border bg-card",
+          role === "alert" && "border-destructive/40 text-destructive",
+        )}>
         <Icon size={22} strokeWidth={1.5} aria-hidden />
       </span>
       <div className="space-y-1">

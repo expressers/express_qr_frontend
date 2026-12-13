@@ -10,3 +10,4 @@ export { QrCodeGenerated } from "./qrCodeGenerated";
 export * from "./ui";
 export { BrandMark, BrandGlyph, BRAND_NAME } from "./brandMark";
 export { LazyBoundary } from "./lazyBoundary";
+export { Notice, type NoticeTone } from "./notice";

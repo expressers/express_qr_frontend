@@ -63,12 +63,23 @@
         "settings": "Settings",
         "subscription": "Subscription",
         "reports": "Statistic",
-        "admin": "Admin"
+        "admin": "Admin",
+        "adminOverview": "Overview",
+        "adminClients": "Customers",
+        "adminTeam": "Team",
+        "adminSubscriptions": "Subscriptions",
+        "adminPlans": "Plans and promotions",
+        "adminAudit": "Audit log"
       },
       "menuShort": {
         "myQrcodes": "QR codes",
         "admin": "Admin",
         "settings": "Settings"
+      },
+      "sections": {
+        "main": "General",
+        "account": "Account",
+        "admin": "Administration"
       }
     },
     "CreateQrcode": {
@@ -167,7 +178,15 @@
       "active": "Active",
       "typeStatic": "Static",
       "typeDynamic": "Dynamic",
-      "actions": "Actions for {title}"
+      "actions": "Actions for {title}",
+      "staticLocked": {
+        "title": "This QR code can’t be edited",
+        "why": "It’s a static QR code: its content is stored in the image itself. Copies already printed or shared would always show the old content, so it can’t be changed.",
+        "howTo": "For a QR code whose destination you can change after printing, create a dynamic QR code.",
+        "close": "Got it",
+        "createDynamic": "Create dynamic QR",
+        "pageBack": "Back to my QR codes"
+      }
     },
     "Search": {
       "label": "Search",
@@ -851,7 +870,9 @@
         "saved": "Photo updated.",
         "removed": "Photo removed.",
         "error": "Could not save the photo."
-      }
+      },
+      "languageTitle": "Language",
+      "languageDesc": "The language of the platform and of the emails you receive."
     },
     "System": {
       "notFound": {
@@ -1105,6 +1126,32 @@
         "extraNote": "Extra note in the email (optional)",
         "saveSettings": "Save bank details",
         "settingsSaved": "Bank details saved."
+      },
+      "pages": {
+        "overview": {
+          "title": "Overview",
+          "subtitle": "Platform totals and shortcuts to each area."
+        },
+        "clients": {
+          "title": "Customers",
+          "subtitle": "Customer accounts: plan, status and access."
+        },
+        "team": {
+          "title": "Team",
+          "subtitle": "Team members and their roles."
+        },
+        "subscriptions": {
+          "title": "Subscriptions",
+          "subtitle": "Bank transfer requests and bank details."
+        },
+        "plans": {
+          "title": "Plans and promotions",
+          "subtitle": "Prices, limits, features and promotions."
+        },
+        "audit": {
+          "title": "Audit log",
+          "subtitle": "Record of actions taken in management."
+        }
       }
     },
     "About": {
@@ -1162,6 +1209,7 @@
     "INVALID_CURRENT_PASSWORD": "Your current password is incorrect.",
     "FOLDER_NOT_FOUND": "This folder no longer exists.",
     "FOLDER_NAME_TAKEN": "A folder with that name already exists.",
-    "FOLDER_LIMIT_EXCEEDED": "You have reached the folder limit."
+    "FOLDER_LIMIT_EXCEEDED": "You have reached the folder limit.",
+    "STATIC_QR_NOT_EDITABLE": "Static QR codes can’t be edited: their content is stored in the image."
   }
 }

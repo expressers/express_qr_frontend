@@ -5,6 +5,7 @@ import { Button, Skeleton } from "@/components";
 import { useGetMeplan, useLang, usePlanManagement, useUserAccount } from "@/hooks";
 import { PaymentsPanel } from "@/components/billing/paymentsPanel";
 import { buildUpgradeMailto, formatLimit, formattedDate, getErrorMessage } from "@/utils";
+import { Notice } from "@/components/notice";
 
 function UsageRow({
   type,
@@ -77,9 +78,9 @@ function Subscription() {
   if (!data) {
     return (
       <div className="pt-8">
-        <p role="alert" className="text-sm">
+        <Notice tone="error">
           {getErrorMessage(error, translations.errors, t.loadError)}
-        </p>
+        </Notice>
       </div>
     );
   }

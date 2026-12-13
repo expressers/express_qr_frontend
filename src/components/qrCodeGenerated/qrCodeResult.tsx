@@ -72,7 +72,7 @@ function QrCodeResult({ qrcode, source }: QrCodeResultProps) {
         <p className="mt-1 text-xs leading-relaxed text-background/75">{t.ctaBody}</p>
         <Link
           to="/auth/signup"
-          className="signup-cta-button relative mt-3 inline-flex h-9 w-full items-center justify-center gap-1.5 overflow-hidden rounded-lg bg-background px-3 text-sm font-semibold text-foreground transition-transform duration-(--dur-fast) ease-(--ease-out) active:scale-[.97]">
+          className="signup-cta-button relative mt-3 inline-flex h-9 w-full items-center justify-center gap-1.5 overflow-hidden rounded-lg bg-brand px-3 text-sm font-semibold text-brand-foreground transition-transform duration-(--dur-fast) ease-(--ease-out) active:scale-[.97]">
           {t.ctaButton}
           <ArrowRight className="size-4" aria-hidden />
         </Link>

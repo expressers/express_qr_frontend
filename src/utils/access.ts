@@ -14,3 +14,10 @@ export function canManage(user: AccessInfo | null | undefined): boolean {
   if (user.permissions?.includes(MANAGEMENT_PERMISSION)) return true;
   return Boolean(user.role && MANAGEMENT_ROLES.includes(user.role));
 }
+
+/** Gerir planos e promoções: só ADMIN (permissão `plan:manage`). */
+export function canManagePlans(user: AccessInfo | null | undefined): boolean {
+  if (!user) return false;
+  if (user.permissions?.length) return user.permissions.includes("plan:manage");
+  return user.role === "ADMIN";
+}

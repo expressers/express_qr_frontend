@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { SITE_URL, metaFor, PAGE_META } from "./meta";
+import { startAnalytics, trackPageView } from "@/utils/analytics";
 
 function setMeta(selector: string, attr: "content" | "href", value: string) {
   const el = document.head.querySelector(selector);
@@ -21,6 +22,8 @@ function RouteMeta() {
     setMeta('meta[property="og:description"]', "content", meta.description);
     setMeta('meta[property="og:url"]', "content", `${SITE_URL}${pathname}`);
     setMeta('link[rel="canonical"]', "href", `${SITE_URL}${known ? pathname : "/"}`);
+    startAnalytics();
+    trackPageView(pathname);
   }, [pathname]);
 
   return null;

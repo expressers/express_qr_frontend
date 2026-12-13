@@ -28,7 +28,7 @@ export const authService = {
     clearSession();
     const response = await apiClient.post<SessionResponse>(
       "/api/sessions/google",
-      { accessToken: googleAccessToken },
+      { accessToken: googleAccessToken, locale: localStorage.getItem("lang") === "en" ? "en" : "pt" },
     );
     this.storeToken(response.data.data.accessToken);
     return response.data.data;
