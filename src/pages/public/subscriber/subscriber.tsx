@@ -1,24 +1,34 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, Info, Minus } from "lucide-react";
 import { Button, Skeleton } from "@/components";
 import { useLang, usePlanManagement, useUserAccount } from "@/hooks";
-import { authService, type Plan } from "@/service/api";
+import { authService, type BillingCycle, type Plan } from "@/service/api";
+import { Segmented } from "@/components/qrContent/segmented";
 import { cn } from "@/lib/utils";
 import { buildUpgradeMailto, getErrorMessage } from "@/utils";
 
 type Feature = { label: string; included: boolean };
+
+/** 6000 → "6.000 Kz" (separador de milhares com ponto, como se escreve em Angola). */
+const kz = (value: number) => `${new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 }).format(value)} Kz`;
 
 /** Lista de características de um plano, derivada só dos dados da API. */
 function planFeatures(plan: Plan, t: Record<string, string>): Feature[] {
   const { STATIC, DYNAMIC } = plan.maxQrCodes;
   return [
     {
-      label: STATIC === -1 ? t.unlimitedStatic : t.staticLimit.replace("{n}", String(STATIC)),
+      label:
+        STATIC === -1
+          ? t.unlimitedStatic
+          : (STATIC === 1 ? t.staticLimitOne : t.staticLimit).replace("{n}", String(STATIC)),
       included: true,
     },
     {
-      label: DYNAMIC === -1 ? t.unlimitedDynamic : t.dynamicLimit.replace("{n}", String(DYNAMIC)),
+      label:
+        DYNAMIC === -1
+          ? t.unlimitedDynamic
+          : (DYNAMIC === 1 ? t.dynamicLimitOne : t.dynamicLimit).replace("{n}", String(DYNAMIC)),
       included: true,
     },
     {
@@ -27,6 +37,7 @@ function planFeatures(plan: Plan, t: Record<string, string>): Feature[] {
     },
     { label: t.windowDays.replace("{n}", String(plan.analyticsWindowDays)), included: true },
     { label: t.customColors, included: Boolean(plan.features.customColors) },
+    { label: t.heatmap, included: Boolean(plan.features.heatmap) },
   ];
 }
 
@@ -36,6 +47,7 @@ function Subscriber() {
   const { data: plans, isLoading, error } = usePlanManagement();
   const { state } = useUserAccount();
   const isAuthenticated = authService.isAuthenticated();
+  const [cycle, setCycle] = useState<BillingCycle>("monthly");
 
   return (
     <React.Fragment>
@@ -47,6 +59,22 @@ function Subscriber() {
             </h1>
             <p className="text-base text-muted-foreground text-pretty">{t.description}</p>
           </header>
+
+          <div className="flex flex-col gap-2">
+            <span id="billing-cycle" className="sr-only">
+              {t.billingLabel}
+            </span>
+            <Segmented<BillingCycle>
+              labelledBy="billing-cycle"
+              value={cycle}
+              onChange={setCycle}
+              options={[
+                { value: "monthly", label: t.monthly },
+                { value: "annual", label: t.annual },
+              ]}
+              className="w-fit min-w-56 self-start"
+            />
+          </div>
 
           <div
             role="note"
@@ -73,11 +101,15 @@ function Subscriber() {
               {plans.map((plan) => {
                 const isFree = plan.name === "FREE";
                 const recommended = plan.name === "PRO";
+                const pricing = plan.pricing;
+                const amount = pricing ? (cycle === "annual" ? pricing.annual : pricing.monthly) : null;
+                const priceLabel = amount ? kz(amount) : null;
                 const upgradeHref = buildUpgradeMailto({
                   planName: plan.displayName,
                   accountEmail: state.user_email,
                   subject: t.mailSubject,
                   body: t.mailBody,
+                  billing: priceLabel ? `${cycle === "annual" ? t.annual : t.monthly} — ${priceLabel}` : undefined,
                 });
 
                 return (
@@ -101,9 +133,29 @@ function Subscriber() {
                           </span>
                         )}
                       </div>
-                      <p className="font-mono text-3xl font-semibold tracking-tight">
-                        {isFree ? t.free : t.priceOnRequest}
-                      </p>
+                      <div className="space-y-1">
+                        <p className="font-mono text-3xl font-semibold tracking-tight tabular-nums">
+                          {isFree ? t.free : (priceLabel ?? t.priceOnRequest)}
+                          {!isFree && priceLabel && (
+                            <span
+                              className={cn(
+                                "ml-1 font-sans text-sm font-normal",
+                                recommended ? "text-primary-foreground/70" : "text-muted-foreground",
+                              )}>
+                              {cycle === "annual" ? t.perYear : t.perMonth}
+                            </span>
+                          )}
+                        </p>
+                        {!isFree && pricing && cycle === "annual" && (
+                          <p
+                            className={cn(
+                              "text-xs",
+                              recommended ? "text-primary-foreground/70" : "text-muted-foreground",
+                            )}>
+                            {t.annualNote.replace("{monthly}", kz(pricing.monthly))}
+                          </p>
+                        )}
+                      </div>
                     </div>
 
                     {isFree ? (

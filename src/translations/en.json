@@ -491,7 +491,16 @@
       "goToDashboard": "Go to dashboard",
       "recommended": "Recommended",
       "notIncluded": "Not included",
-      "manualTitle": "Manual activation"
+      "manualTitle": "Manual activation",
+      "billingLabel": "Billing",
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "perMonth": "/month",
+      "perYear": "/year",
+      "annualNote": "Same as {monthly} per month, billed once a year.",
+      "heatmap": "Heat map: where your QR codes are scanned",
+      "staticLimitOne": "{n} static QR code",
+      "dynamicLimitOne": "{n} dynamic QR code (editable destination)"
     },
     "MyProfile": {
       "title": "My Profile",

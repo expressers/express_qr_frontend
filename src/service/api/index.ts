@@ -17,6 +17,7 @@ export {
   type PlanUsage,
   type MyPlan,
   type Subscription,
+  type BillingCycle,
 } from "./plansManagementService";
 export {
   qrCodeService,

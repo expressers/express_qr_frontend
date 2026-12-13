@@ -10,14 +10,18 @@ export function buildUpgradeMailto({
   accountEmail,
   subject,
   body,
+  billing,
 }: {
   planName?: string;
   accountEmail?: string | null;
   subject: string;
   body: string;
+  /** Ex.: "Mensal — 6.000 Kz". */
+  billing?: string;
 }): string {
   const lines = [body];
   if (planName) lines.push(`Plano: ${planName}`);
+  if (billing) lines.push(`Facturação: ${billing}`);
   if (accountEmail) lines.push(`Conta: ${accountEmail}`);
   const params = new URLSearchParams({
     subject: planName ? `${subject} — ${planName}` : subject,
