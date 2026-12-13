@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { toast } from "sonner";
+import { Gift } from "lucide-react";
 
 import {
   Button,
@@ -62,7 +63,7 @@ function Segmented<T extends string | number>({
   );
 }
 
-/** Altera o plano de um utilizador e a duração da activação manual (30, 90 ou 365 dias). */
+/** Altera o plano de um utilizador (30, 90 ou 365 dias) ou oferece um teste grátis de 7 dias. */
 function PlanDialog({
   user,
   onClose,
@@ -76,15 +77,18 @@ function PlanDialog({
   const t = translations.pages.Admin;
   const [plan, setPlan] = useState<ManagedPlan>("PRO");
   const [period, setPeriod] = useState<PlanPeriodDays>(30);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState<false | "plan" | "trial">(false);
   const plans = t.plans as Record<string, string>;
 
-  async function submit() {
+  async function submit(trial = false) {
     if (!user) return;
     try {
-      setIsLoading(true);
-      await adminService.changePlan(user.id, plan === "FREE" ? { plan } : { plan, periodDays: period });
-      toast.success(t.planDialog.success);
+      setIsLoading(trial ? "trial" : "plan");
+      await adminService.changePlan(
+        user.id,
+        trial ? { plan, trial: true } : plan === "FREE" ? { plan } : { plan, periodDays: period },
+      );
+      toast.success(trial ? t.planDialog.trialSuccess.replace("{plan}", plans[plan] ?? plan) : t.planDialog.success);
       onDone();
       onClose();
     } catch (error) {
@@ -120,13 +124,37 @@ function PlanDialog({
               render={(value) => t.planDialog.days.replace("{n}", String(value))}
             />
           )}
+
+          {/* Teste grátis: 7 dias do plano escolhido, uma vez por cliente. */}
+          <div className="flex items-start gap-3 rounded-xl border border-dashed p-4">
+            <span className="grid size-9 shrink-0 place-items-center rounded-lg border bg-card">
+              <Gift className="size-4" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="space-y-0.5">
+                <p className="text-sm font-medium">{t.planDialog.trialTitle}</p>
+                <p className="text-xs text-pretty text-muted-foreground">{t.planDialog.trialHint}</p>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => submit(true)}
+                disabled={!!isLoading || plan === "FREE"}>
+                {isLoading === "trial" && <Spinner />}
+                {plan === "FREE"
+                  ? t.planDialog.trialPickPlan
+                  : t.planDialog.trialButton.replace("{plan}", plans[plan] ?? plan)}
+              </Button>
+            </div>
+          </div>
         </div>
         <DialogFooter className="gap-2">
-          <Button type="button" variant="ghost" size="lg" className="sm:h-10" onClick={onClose} disabled={isLoading}>
+          <Button type="button" variant="ghost" size="lg" className="sm:h-10" onClick={onClose} disabled={!!isLoading}>
             {t.planDialog.cancel}
           </Button>
-          <Button type="button" size="lg" className="sm:h-10" onClick={submit} disabled={isLoading}>
-            {isLoading && <Spinner />}
+          <Button type="button" size="lg" className="sm:h-10" onClick={() => submit()} disabled={!!isLoading}>
+            {isLoading === "plan" && <Spinner />}
             {t.planDialog.submit}
           </Button>
         </DialogFooter>

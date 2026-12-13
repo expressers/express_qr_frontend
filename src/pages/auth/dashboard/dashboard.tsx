@@ -33,6 +33,7 @@ function Dashboard() {
     scans: item.scanCount ?? 0,
     type: item.type,
     isActive: item.isActive,
+    locked: item.locked === true,
     image: getImageUrl(item.imageUrl ?? undefined) || images.qrCode.qr_code1,
   }));
 

@@ -8,6 +8,8 @@ import { getSafeRedirectUrl } from "@/utils/safeUrl";
 export function Redirect() {
   const { slug } = useParams<{ slug: string }>();
   const [error, setError] = useState(false);
+  // 423: o código excede o plano do dono (bloqueado, não apagado).
+  const [locked, setLocked] = useState(false);
   const [host, setHost] = useState<string>();
   const { translations } = useLang();
   const t = translations.pages.System.redirect;
@@ -26,6 +28,7 @@ export function Redirect() {
         );
         // QR inactivo ou apagado → 404 com envelope de erro `NOT_FOUND`.
         if (!response.ok) {
+          if (response.status === 423) setLocked(true);
           setError(true);
           return;
         }
@@ -57,16 +60,25 @@ export function Redirect() {
         role={error ? "alert" : "status"}>
         <div className="max-w-md space-y-2">
           <h1 className="text-2xl font-semibold tracking-[-0.02em] text-balance">
-            {error ? t.errorTitle : t.loadingTitle}
+            {locked ? t.lockedTitle : error ? t.errorTitle : t.loadingTitle}
           </h1>
-          <p className="text-muted-foreground">{error ? t.errorText : t.loadingText}</p>
+          <p className="text-muted-foreground">{locked ? t.lockedText : error ? t.errorText : t.loadingText}</p>
           {!error && host && (
             <p className="truncate font-mono text-sm" title={host}>
               {host}
             </p>
           )}
         </div>
-        {error ? (
+        {locked ? (
+          <div className="flex flex-wrap gap-2">
+            <Button size="lg" className="w-fit" asChild>
+              <Link to="/subscriber">{t.lockedAction}</Link>
+            </Button>
+            <Button size="lg" variant="outline" className="w-fit" asChild>
+              <Link to="/">{t.action}</Link>
+            </Button>
+          </div>
+        ) : error ? (
           <Button size="lg" className="w-fit" asChild>
             <Link to="/">{t.action}</Link>
           </Button>
