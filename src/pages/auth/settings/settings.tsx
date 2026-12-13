@@ -22,6 +22,8 @@ import {
 import React, { useState } from "react";
 import { ChangeEmailDialog } from "@/components/changeEmail";
 import { AvatarUpload } from "@/components/avatarUpload/avatarUpload";
+import { Segmented } from "@/components/qrContent/segmented";
+import { useAccountLanguage } from "@/hooks";
 
 import {
   useDeleteAccount,
@@ -48,6 +50,7 @@ function Settings() {
   const initials = userNameParts(state.user_name);
   const tSettings = translations.pages.Settings;
   const { DeleteAccount } = useDeleteAccount();
+  const { language, changeLanguage } = useAccountLanguage();
   const [confirmText, setConfirmText] = useState("");
   const canDelete = confirmText.trim().toUpperCase() === tSettings.confirmWord;
 
@@ -189,6 +192,25 @@ function Settings() {
               </div>
             </form>
           </Form>
+        </section>
+
+        <section className="space-y-4" aria-labelledby="language">
+          <header className="space-y-1">
+            <h2 className="text-xl font-semibold tracking-[-0.01em]" id="language">
+              {tSettings.languageTitle}
+            </h2>
+            <p className="text-sm text-muted-foreground">{tSettings.languageDesc}</p>
+          </header>
+          <Segmented<"pt" | "en">
+            labelledBy="language"
+            value={language}
+            onChange={changeLanguage}
+            options={[
+              { value: "pt", label: "Português" },
+              { value: "en", label: "English" },
+            ]}
+            className="w-auto"
+          />
         </section>
 
         <section className="space-y-6" aria-labelledby="security">

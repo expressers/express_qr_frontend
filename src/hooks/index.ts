@@ -27,3 +27,4 @@ export { useChangeEmail } from "./use_changeEmail";
 export { useCanManage } from "./use_canManage";
 export { useAdminQuery, useDebouncedValue } from "./use_adminQuery";
 export { useFormatDate } from "./use_formatDate";
+export { useAccountLanguage } from "./use_accountLanguage";

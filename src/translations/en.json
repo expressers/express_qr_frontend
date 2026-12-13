@@ -851,7 +851,9 @@
         "saved": "Photo updated.",
         "removed": "Photo removed.",
         "error": "Could not save the photo."
-      }
+      },
+      "languageTitle": "Language",
+      "languageDesc": "The language of the platform and of the emails you receive."
     },
     "System": {
       "notFound": {

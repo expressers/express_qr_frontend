@@ -851,7 +851,9 @@
         "saved": "Foto actualizada.",
         "removed": "Foto removida.",
         "error": "Não foi possível guardar a foto."
-      }
+      },
+      "languageTitle": "Idioma",
+      "languageDesc": "O idioma da plataforma e dos emails que recebe."
     },
     "System": {
       "notFound": {
