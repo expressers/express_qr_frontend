@@ -482,7 +482,7 @@
     },
     "Subscriber": {
       "title": "Planos",
-      "description": "Escolha o plano que serve o seu uso. Todos os planos incluem transferência em PNG, SVG e PDF, sem marca de água. Preços em kwanzas.",
+      "description": "Escolha o plano que serve o seu uso. Todos os planos incluem transferência em PNG, SVG e PDF, sem marca de água.",
       "priceOnRequest": "Sob consulta",
       "manualNotice": "Os pagamentos online ainda não estão disponíveis. Peça o upgrade e a nossa equipa activa o plano manualmente.",
       "cta": "Pedir upgrade",
@@ -511,7 +511,19 @@
       "annualNote": "Equivale a {monthly} por mês, cobrado uma vez por ano.",
       "heatmap": "Mapa de calor: onde os seus QR são lidos",
       "staticLimitOne": "{n} QR code estático",
-      "dynamicLimitOne": "{n} QR code dinâmico (destino editável)"
+      "dynamicLimitOne": "{n} QR code dinâmico (destino editável)",
+      "save": "poupa {n}%",
+      "currencyLabel": "Moeda",
+      "currencyAoa": "Kwanzas",
+      "currencyUsd": "Dólares",
+      "checkoutError": "Não foi possível iniciar o pagamento. Tente novamente.",
+      "oldPrice": "Antes:",
+      "annualSaving": "Equivale a {monthly} por mês. Poupa {saved} por ano.",
+      "promoUntil": "até {date}",
+      "subscribe": "Assinar {plan}",
+      "signupToSubscribe": "Criar conta para assinar",
+      "methodsAoa": "Pague com Multicaixa Express, referência Multicaixa, PayPay ou cartão Visa/Mastercard. Pagamento seguro com kursiPay.",
+      "methodsUsd": "Pague com cartão Visa ou Mastercard, em dólares. Pagamento seguro com kursiPay."
     },
     "MyProfile": {
       "title": "Meu perfil",
@@ -741,7 +753,26 @@
       },
       "currentPlan": "Plano atual",
       "usageTitle": "Utilização",
-      "ofLimit": "de {limit}"
+      "ofLimit": "de {limit}",
+      "subscribe": "Mudar de plano",
+      "paymentPending": "A aguardar a confirmação do pagamento…",
+      "paymentPendingHint": "Conclua o pagamento na página da kursiPay que abrimos. Esta página actualiza-se sozinha.",
+      "paymentPaid": "Pagamento confirmado. O seu plano {plan} já está activo.",
+      "paymentFailed": "O pagamento não foi concluído ({status}). Pode tentar de novo.",
+      "continuePayment": "Continuar pagamento",
+      "paymentsTitle": "Pagamentos",
+      "noPayments": "Ainda não há pagamentos.",
+      "statusLabels": {
+        "PENDING": "Por pagar",
+        "PROCESSING": "Em processamento",
+        "PAID": "Pago",
+        "FAILED": "Recusado",
+        "EXPIRED": "Expirado",
+        "CANCELED": "Cancelado",
+        "REFUNDED": "Reembolsado"
+      },
+      "cycleMonthly": "mensal",
+      "cycleAnnual": "anual"
     },
     "Statistic": {
       "title": "Estatísticas",
@@ -863,7 +894,8 @@
       "subtitle": "Utilizadores, planos, receita e registo de auditoria.",
       "tabs": {
         "users": "Utilizadores",
-        "audit": "Auditoria"
+        "audit": "Auditoria",
+        "catalog": "Planos e promoções"
       },
       "roles": {
         "USER": "Utilizador",
@@ -971,6 +1003,64 @@
         "cancel": "Cancelar",
         "success": "Conta eliminada.",
         "error": "Não foi possível eliminar a conta."
+      },
+      "catalog": {
+        "plansTitle": "Planos",
+        "plansHint": "Preços, limites e funcionalidades. As alterações valem logo para novos pagamentos e limites; quem já pagou mantém o período pago.",
+        "customized": "Alterado no painel",
+        "defaultValues": "Valores de origem",
+        "reset": "Repor",
+        "resetDone": "Plano reposto com os valores de origem.",
+        "name": "Nome",
+        "priceAoa": "Preço mensal (Kz)",
+        "priceUsd": "Preço mensal (US$)",
+        "annualHint": "Anual (10 meses): {aoa} · {usd}",
+        "maxStatic": "QR codes estáticos",
+        "maxDynamic": "QR codes dinâmicos",
+        "unlimited": "Ilimitado",
+        "historyDays": "Histórico de leituras (dias)",
+        "features": "Funcionalidades",
+        "featureLabels": {
+          "analyticsFull": "Estatísticas completas",
+          "customColors": "Cores personalizadas",
+          "customLogo": "Logótipo no QR",
+          "heatmap": "Mapa de calor",
+          "prioritySupport": "Suporte prioritário"
+        },
+        "save": "Guardar",
+        "saved": "{plan} actualizado.",
+        "saveError": "Não foi possível guardar.",
+        "loadError": "Não foi possível carregar os planos. Só administradores podem alterar preços.",
+        "promosTitle": "Promoções",
+        "promosHint": "Desconto em percentagem sobre o preço. Aparece riscado na página de planos e é aplicado no pagamento. Se houver várias, vale a de maior desconto.",
+        "noPromos": "Ainda não há promoções.",
+        "newPromo": "Nova promoção",
+        "promoName": "Nome",
+        "promoNamePlaceholder": "Ex.: Black Friday",
+        "percentOff": "Desconto (%)",
+        "promoPlans": "Planos",
+        "promoCycles": "Ciclos",
+        "promoCyclesHint": "Sem nenhum marcado, vale para mensal e anual.",
+        "monthly": "Mensal",
+        "annual": "Anual",
+        "allCycles": "Mensal e anual",
+        "startsAt": "Início",
+        "startsAtHint": "Vazio = começa já.",
+        "endsAt": "Fim",
+        "endsAtHint": "Vazio = sem data de fim.",
+        "noEnd": "sem fim",
+        "createPromo": "Criar promoção",
+        "promoCreated": "Promoção criada.",
+        "pause": "Pausar",
+        "resume": "Retomar",
+        "delete": "Apagar promoção",
+        "deleteConfirm": "Apagar a promoção \"{name}\"?",
+        "promoStates": {
+          "active": "Em vigor",
+          "scheduled": "Agendada",
+          "ended": "Terminada",
+          "paused": "Pausada"
+        }
       }
     },
     "About": {
