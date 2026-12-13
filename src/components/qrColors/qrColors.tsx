@@ -229,5 +229,5 @@ function QrColorsSection({ colors, onChange, access, className }: QrColorsSectio
   );
 }
 
-export { QrColorsSection };
+export { QrColorsSection, HexField };
 export type { ColorsAccess };

@@ -110,6 +110,8 @@ export const defaultAuthedRoutes = {
     }),
   "GET /api/plans": () => ok({ plans: [plan()] }),
   "GET /api/analytics/my-stats": () => ok({ overview: {}, series: [] }),
+  "GET /api/folders": () => ok({ folders: [] }),
+  "GET /api/qrcodes/tags": () => ok({ tags: [] }),
 };
 
 /** GET /api/account/me; `role` STAFF/ADMIN carries the management permission. */
@@ -126,7 +128,7 @@ export const meRoute = (role: "USER" | "STAFF" | "ADMIN" = "USER") => () =>
 /** Plan with the colours feature switched on or off. */
 export const planWith = (customColors: boolean, name = customColors ? "PRO" : "FREE") => ({
   ...plan(name, name === "PRO" ? "Pro" : "Free"),
-  features: { customColors, analytics: customColors ? "full" : "basic" },
+  features: { customColors, customLogo: customColors, analytics: customColors ? "full" : "basic" },
 });
 
 export const myPlanRoute = (customColors: boolean) => () =>

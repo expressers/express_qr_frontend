@@ -183,6 +183,185 @@
     "LazyBoundary": {
       "error": "Could not load this page.",
       "retry": "Try again"
+    },
+    "QrContent": {
+      "typeLabel": "What the QR opens",
+      "dynamicUnavailable": "This type only exists as a static QR: the content is stored in the image.",
+      "types": {
+        "URL": {
+          "label": "Link",
+          "hint": "Website or page"
+        },
+        "WHATSAPP": {
+          "label": "WhatsApp",
+          "hint": "Chat with a ready message"
+        },
+        "WIFI": {
+          "label": "Wi-Fi",
+          "hint": "Joins the network, no typing"
+        },
+        "VCARD": {
+          "label": "Business card",
+          "hint": "Saves the contact"
+        },
+        "TEXT": {
+          "label": "Text",
+          "hint": "Shows a message"
+        },
+        "EMAIL": {
+          "label": "Email",
+          "hint": "Opens a written email"
+        },
+        "PHONE": {
+          "label": "Call",
+          "hint": "Calls a number"
+        },
+        "SMS": {
+          "label": "SMS",
+          "hint": "Opens a written message"
+        },
+        "LOCATION": {
+          "label": "Location",
+          "hint": "Opens the map at a point"
+        },
+        "EVENT": {
+          "label": "Event",
+          "hint": "Adds to the calendar"
+        }
+      },
+      "fields": {
+        "url": "Address",
+        "urlPlaceholder": "https://",
+        "phone": "Phone number",
+        "phonePlaceholder": "+244 923 000 000",
+        "message": "Message",
+        "messagePlaceholder": "Hi! I saw your QR code…",
+        "ssid": "Network name (SSID)",
+        "password": "Network password",
+        "encryption": "Security",
+        "encryptionWPA": "WPA/WPA2/WPA3",
+        "encryptionWEP": "WEP",
+        "encryptionNone": "No password",
+        "hidden": "Hidden network",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "organization": "Company",
+        "jobTitle": "Job title",
+        "mobile": "Mobile",
+        "workPhone": "Work phone",
+        "email": "Email",
+        "website": "Website",
+        "address": "Address",
+        "note": "Note",
+        "text": "Text",
+        "textPlaceholder": "Write the message shown when the QR is scanned",
+        "to": "To",
+        "subject": "Subject",
+        "body": "Message",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+        "label": "Place name",
+        "useMyLocation": "Use my location",
+        "locating": "Locating…",
+        "locationDenied": "Could not get your location.",
+        "coordsHint": "In Google Maps, press and hold a point to see its coordinates.",
+        "eventTitle": "Event name",
+        "start": "Starts",
+        "end": "Ends",
+        "location": "Venue",
+        "description": "Description",
+        "optional": "optional",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password"
+      },
+      "errors": {
+        "required": "Required.",
+        "tooLong": "Too long.",
+        "invalidPhone": "Invalid number. Use digits, spaces and a leading +.",
+        "invalidEmail": "Invalid email.",
+        "invalidUrl": "The address must start with http:// or https://.",
+        "invalidDate": "Invalid date.",
+        "invalidNumber": "Invalid value.",
+        "passwordRequired": "A protected network needs a password.",
+        "endBeforeStart": "The end must be after the start.",
+        "tooDense": "Too much content for a QR code."
+      }
+    },
+    "QrDesign": {
+      "title": "Look",
+      "description": "Shapes and frames are on every plan. Colours and logos on Pro and Premium.",
+      "tabs": {
+        "shape": "Shape",
+        "color": "Colour",
+        "logo": "Logo",
+        "frame": "Frame"
+      },
+      "dots": "Modules",
+      "eyeFrame": "Corners",
+      "eyeBall": "Corner centres",
+      "dotStyles": {
+        "square": "Squares",
+        "dots": "Dots",
+        "rounded": "Rounded",
+        "classy": "Leaf"
+      },
+      "eyeStyles": {
+        "square": "Square",
+        "rounded": "Rounded",
+        "circle": "Circle"
+      },
+      "gradient": "Gradient",
+      "gradientNone": "Single colour",
+      "gradientLinear": "Linear",
+      "gradientRadial": "Radial",
+      "gradientTo": "Second colour",
+      "rotation": "Angle",
+      "eyeColor": "Corner colour",
+      "eyeColorSame": "Same as modules",
+      "logoUpload": "Upload logo",
+      "logoReplace": "Replace",
+      "logoRemove": "Remove",
+      "logoHint": "PNG, JPEG or WebP up to 512 KB. It sits in the centre; the QR switches to maximum error correction.",
+      "logoSize": "Size",
+      "logoTooBig": "The file is larger than 512 KB.",
+      "logoType": "Use PNG, JPEG or WebP.",
+      "logoFailed": "Could not process the logo.",
+      "logoUploading": "Preparing the logo…",
+      "frameStyles": {
+        "none": "No frame",
+        "bottom": "Bottom band",
+        "top": "Top band",
+        "box": "Outline"
+      },
+      "frameText": "Text",
+      "frameTextPlaceholder": "SCAN ME",
+      "frameColor": "Frame colour",
+      "frameTextColor": "Text colour",
+      "frameContrastLow": "The text does not contrast enough with the frame.",
+      "colorContrastLow": "A colour does not contrast enough with the background (4.5:1 minimum).",
+      "locked": "Available on Pro and Premium",
+      "upgrade": "Request upgrade",
+      "reset": "Reset"
+    },
+    "Folders": {
+      "label": "Folder",
+      "none": "No folder",
+      "all": "All folders",
+      "unfiled": "Not in a folder",
+      "manage": "Manage folders",
+      "create": "New folder",
+      "namePlaceholder": "Folder name",
+      "rename": "Rename",
+      "delete": "Delete folder",
+      "save": "Save",
+      "cancel": "Cancel",
+      "deleteConfirm": "Delete the folder “{name}”? Its QR codes stay, without a folder.",
+      "empty": "No folders yet.",
+      "count": "{count} QR",
+      "taken": "A folder with that name already exists.",
+      "created": "Folder created.",
+      "deleted": "Folder deleted.",
+      "failed": "Could not save the folder."
     }
   },
   "layout": {
@@ -451,7 +630,13 @@
       "pageOf": "Page {page} of {total}",
       "showing": "{from}-{to} of {total}",
       "retry": "Try again",
-      "emptyBody": "Create the first one to see it here."
+      "emptyBody": "Create the first one to see it here.",
+      "searchPlaceholder": "Search by title, link or content",
+      "filterType": "Content type",
+      "allTypes": "All types",
+      "filterTag": "Tag",
+      "allTags": "All tags",
+      "clearAll": "Clear filters"
     },
     "VerifyEmail": {
       "verifyingTitle": "Verifying your account…",
@@ -563,7 +748,9 @@
       "tableView": "View as table",
       "tableDate": "Day",
       "chartLabel": "Chart of scans per day",
-      "loadingMore": "Loading..."
+      "loadingMore": "Loading...",
+      "byCountry": "By country",
+      "noCountry": "No scans with a known country yet."
     },
     "Settings": {
       "profileDesc": "Your account details.",
@@ -769,6 +956,9 @@
     "NETWORK_ERROR": "Can't reach the server. Check your internet connection.",
     "INTERNAL_ERROR": "Something went wrong on the server. Please try again.",
     "FIELD_INVALID": "Invalid value.",
-    "INVALID_CURRENT_PASSWORD": "Your current password is incorrect."
+    "INVALID_CURRENT_PASSWORD": "Your current password is incorrect.",
+    "FOLDER_NOT_FOUND": "This folder no longer exists.",
+    "FOLDER_NAME_TAKEN": "A folder with that name already exists.",
+    "FOLDER_LIMIT_EXCEEDED": "You have reached the folder limit."
   }
 }

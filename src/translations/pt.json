@@ -183,6 +183,185 @@
     "LazyBoundary": {
       "error": "Não foi possível carregar esta página.",
       "retry": "Tentar de novo"
+    },
+    "QrContent": {
+      "typeLabel": "O que o QR abre",
+      "dynamicUnavailable": "Este tipo só existe como QR estático: o conteúdo fica gravado na imagem.",
+      "types": {
+        "URL": {
+          "label": "Link",
+          "hint": "Site ou página"
+        },
+        "WHATSAPP": {
+          "label": "WhatsApp",
+          "hint": "Conversa com mensagem pronta"
+        },
+        "WIFI": {
+          "label": "Wi-Fi",
+          "hint": "Liga à rede sem escrever a password"
+        },
+        "VCARD": {
+          "label": "Cartão de visita",
+          "hint": "Guarda o contacto no telemóvel"
+        },
+        "TEXT": {
+          "label": "Texto",
+          "hint": "Mostra uma mensagem"
+        },
+        "EMAIL": {
+          "label": "Email",
+          "hint": "Abre um email já escrito"
+        },
+        "PHONE": {
+          "label": "Chamada",
+          "hint": "Liga para um número"
+        },
+        "SMS": {
+          "label": "SMS",
+          "hint": "Abre uma mensagem escrita"
+        },
+        "LOCATION": {
+          "label": "Localização",
+          "hint": "Abre o mapa num ponto"
+        },
+        "EVENT": {
+          "label": "Evento",
+          "hint": "Adiciona ao calendário"
+        }
+      },
+      "fields": {
+        "url": "Endereço",
+        "urlPlaceholder": "https://",
+        "phone": "Número de telefone",
+        "phonePlaceholder": "+244 923 000 000",
+        "message": "Mensagem",
+        "messagePlaceholder": "Olá! Vi o vosso QR code…",
+        "ssid": "Nome da rede (SSID)",
+        "password": "Password da rede",
+        "encryption": "Segurança",
+        "encryptionWPA": "WPA/WPA2/WPA3",
+        "encryptionWEP": "WEP",
+        "encryptionNone": "Sem password",
+        "hidden": "Rede oculta",
+        "firstName": "Nome",
+        "lastName": "Apelido",
+        "organization": "Empresa",
+        "jobTitle": "Cargo",
+        "mobile": "Telemóvel",
+        "workPhone": "Telefone fixo",
+        "email": "Email",
+        "website": "Site",
+        "address": "Morada",
+        "note": "Nota",
+        "text": "Texto",
+        "textPlaceholder": "Escreva a mensagem que aparece ao ler o QR",
+        "to": "Para",
+        "subject": "Assunto",
+        "body": "Mensagem",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+        "label": "Nome do local",
+        "useMyLocation": "Usar a minha localização",
+        "locating": "A localizar…",
+        "locationDenied": "Não foi possível obter a localização.",
+        "coordsHint": "No Google Maps, toque e mantenha num ponto para ver as coordenadas.",
+        "eventTitle": "Nome do evento",
+        "start": "Início",
+        "end": "Fim",
+        "location": "Local",
+        "description": "Descrição",
+        "optional": "opcional",
+        "showPassword": "Mostrar password",
+        "hidePassword": "Esconder password"
+      },
+      "errors": {
+        "required": "Campo obrigatório.",
+        "tooLong": "Texto demasiado longo.",
+        "invalidPhone": "Número inválido. Use só algarismos, espaços e + no início.",
+        "invalidEmail": "Email inválido.",
+        "invalidUrl": "O endereço tem de começar por http:// ou https://.",
+        "invalidDate": "Data inválida.",
+        "invalidNumber": "Valor inválido.",
+        "passwordRequired": "A password é obrigatória numa rede protegida.",
+        "endBeforeStart": "O fim tem de ser depois do início.",
+        "tooDense": "Conteúdo demasiado longo para um QR code."
+      }
+    },
+    "QrDesign": {
+      "title": "Aspeto",
+      "description": "Formas e moldura estão em todos os planos. Cores e logótipo nos planos Pro e Premium.",
+      "tabs": {
+        "shape": "Forma",
+        "color": "Cor",
+        "logo": "Logótipo",
+        "frame": "Moldura"
+      },
+      "dots": "Módulos",
+      "eyeFrame": "Cantos",
+      "eyeBall": "Centro dos cantos",
+      "dotStyles": {
+        "square": "Quadrados",
+        "dots": "Pontos",
+        "rounded": "Arredondados",
+        "classy": "Folha"
+      },
+      "eyeStyles": {
+        "square": "Quadrado",
+        "rounded": "Arredondado",
+        "circle": "Círculo"
+      },
+      "gradient": "Gradiente",
+      "gradientNone": "Cor única",
+      "gradientLinear": "Linear",
+      "gradientRadial": "Radial",
+      "gradientTo": "Segunda cor",
+      "rotation": "Ângulo",
+      "eyeColor": "Cor dos cantos",
+      "eyeColorSame": "Igual aos módulos",
+      "logoUpload": "Carregar logótipo",
+      "logoReplace": "Trocar",
+      "logoRemove": "Remover",
+      "logoHint": "PNG, JPEG ou WebP até 512 KB. Fica no centro do QR, que passa a usar a correção de erros máxima.",
+      "logoSize": "Tamanho",
+      "logoTooBig": "O ficheiro tem mais de 512 KB.",
+      "logoType": "Use PNG, JPEG ou WebP.",
+      "logoFailed": "Não foi possível processar o logótipo.",
+      "logoUploading": "A preparar o logótipo…",
+      "frameStyles": {
+        "none": "Sem moldura",
+        "bottom": "Faixa em baixo",
+        "top": "Faixa em cima",
+        "box": "Contorno"
+      },
+      "frameText": "Texto",
+      "frameTextPlaceholder": "LEIA-ME",
+      "frameColor": "Cor da moldura",
+      "frameTextColor": "Cor do texto",
+      "frameContrastLow": "O texto não contrasta o suficiente com a moldura.",
+      "colorContrastLow": "Alguma cor não contrasta o suficiente com o fundo (mínimo 4,5:1).",
+      "locked": "Disponível nos planos Pro e Premium",
+      "upgrade": "Pedir upgrade",
+      "reset": "Repor"
+    },
+    "Folders": {
+      "label": "Pasta",
+      "none": "Sem pasta",
+      "all": "Todas as pastas",
+      "unfiled": "Fora de pastas",
+      "manage": "Gerir pastas",
+      "create": "Nova pasta",
+      "namePlaceholder": "Nome da pasta",
+      "rename": "Renomear",
+      "delete": "Apagar pasta",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "deleteConfirm": "Apagar a pasta “{name}”? Os QR codes ficam sem pasta.",
+      "empty": "Ainda não tem pastas.",
+      "count": "{count} QR",
+      "taken": "Já existe uma pasta com esse nome.",
+      "created": "Pasta criada.",
+      "deleted": "Pasta apagada.",
+      "failed": "Não foi possível guardar a pasta."
     }
   },
   "layout": {
@@ -451,7 +630,13 @@
       "pageOf": "Página {page} de {total}",
       "showing": "{from}-{to} de {total}",
       "retry": "Tentar de novo",
-      "emptyBody": "Crie o primeiro para o ver aqui."
+      "emptyBody": "Crie o primeiro para o ver aqui.",
+      "searchPlaceholder": "Pesquisar por título, link ou conteúdo",
+      "filterType": "Tipo de conteúdo",
+      "allTypes": "Todos os tipos",
+      "filterTag": "Tag",
+      "allTags": "Todas as tags",
+      "clearAll": "Limpar filtros"
     },
     "VerifyEmail": {
       "verifyingTitle": "A verificar a conta…",
@@ -563,7 +748,9 @@
       "tableView": "Ver como tabela",
       "tableDate": "Dia",
       "chartLabel": "Gráfico de leituras por dia",
-      "loadingMore": "A carregar..."
+      "loadingMore": "A carregar...",
+      "byCountry": "Por país",
+      "noCountry": "Ainda sem leituras com país conhecido."
     },
     "Settings": {
       "profileDesc": "Os seus dados de conta.",
@@ -769,6 +956,9 @@
     "NETWORK_ERROR": "Sem ligação ao servidor. Verifique a sua ligação à internet.",
     "INTERNAL_ERROR": "Ocorreu um erro no servidor. Tente novamente.",
     "FIELD_INVALID": "Valor inválido.",
-    "INVALID_CURRENT_PASSWORD": "A senha actual está incorrecta."
+    "INVALID_CURRENT_PASSWORD": "A senha actual está incorrecta.",
+    "FOLDER_NOT_FOUND": "Esta pasta já não existe.",
+    "FOLDER_NAME_TAKEN": "Já existe uma pasta com esse nome.",
+    "FOLDER_LIMIT_EXCEEDED": "Atingiu o máximo de pastas."
   }
 }
