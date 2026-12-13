@@ -336,6 +336,24 @@ function QrcodeEdit() {
             </Button>
           }
         />
+      ) : data.locked ? (
+        <Notice
+          tone="error"
+          className="max-w-2xl"
+          title={translations.components.CardQrcode.locked.title}
+          action={
+            <div className="flex flex-wrap gap-2">
+              <Button asChild>
+                <Link to="/subscriber">{translations.components.CardQrcode.locked.plans}</Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link to="/dashboard/my-qrcodes">{translations.components.CardQrcode.staticLocked.pageBack}</Link>
+              </Button>
+            </div>
+          }>
+          <p>{translations.components.CardQrcode.locked.why}</p>
+          <p className="mt-1">{translations.components.CardQrcode.locked.howTo}</p>
+        </Notice>
       ) : data.type === "STATIC" ? (
         <Notice
           tone="warning"

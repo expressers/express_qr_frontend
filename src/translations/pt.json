@@ -186,6 +186,14 @@
         "close": "Entendi",
         "createDynamic": "Criar código QR dinâmico",
         "pageBack": "Voltar aos meus códigos QR"
+      },
+      "locked": {
+        "badge": "Bloqueado",
+        "title": "Código QR bloqueado",
+        "why": "Este código QR passa o limite do seu plano actual. Não foi apagado: continua guardado, mas não pode ser editado, transferido nem pré-visualizado. Se for dinâmico, quem o ler vê uma página a dizer que está desactivado.",
+        "howTo": "Para o desbloquear, subscreva um plano com mais códigos QR ou apague códigos QR mais antigos para libertar espaço.",
+        "close": "Fechar",
+        "plans": "Ver planos"
       }
     },
     "Search": {
@@ -890,7 +898,10 @@
         "loadingText": "A abrir o destino do código QR.",
         "errorTitle": "Código QR não encontrado",
         "errorText": "Este código QR pode ter sido removido ou desativado.",
-        "action": "Ir para o início"
+        "action": "Ir para o início",
+        "lockedTitle": "Código QR desactivado",
+        "lockedText": "Este código QR está desactivado porque passou o limite do plano de quem o criou. Se o código QR é seu, subscreva um plano para o voltar a activar.",
+        "lockedAction": "Ver planos"
       }
     },
     "Home": {
@@ -978,7 +989,8 @@
         "lastLogin": "Último acesso: {date}",
         "neverLogged": "Nunca entrou",
         "changeRole": "Alterar papel",
-        "makeTeam": "Adicionar à equipa"
+        "makeTeam": "Adicionar à equipa",
+        "trial": "teste"
       },
       "planDialog": {
         "title": "Alterar plano",
@@ -989,7 +1001,12 @@
         "submit": "Aplicar plano",
         "cancel": "Cancelar",
         "success": "Plano actualizado.",
-        "error": "Não foi possível alterar o plano."
+        "error": "Não foi possível alterar o plano.",
+        "trialTitle": "Teste grátis de 7 dias",
+        "trialHint": "O cliente experimenta o plano escolhido durante 7 dias e recebe um email. No fim volta ao Free; os códigos QR acima do limite ficam bloqueados, não apagados. Só um teste por cliente.",
+        "trialButton": "Oferecer 7 dias de {plan}",
+        "trialPickPlan": "Escolha Pro ou Premium",
+        "trialSuccess": "Teste grátis de {plan} activado por 7 dias."
       },
       "statusDialog": {
         "title": "Mudar o estado para {status}?",
@@ -1210,6 +1227,9 @@
     "FOLDER_NOT_FOUND": "Esta pasta já não existe.",
     "FOLDER_NAME_TAKEN": "Já existe uma pasta com esse nome.",
     "FOLDER_LIMIT_EXCEEDED": "Atingiu o máximo de pastas.",
-    "STATIC_QR_NOT_EDITABLE": "Os códigos QR estáticos não podem ser editados: o conteúdo está gravado na imagem."
+    "STATIC_QR_NOT_EDITABLE": "Os códigos QR estáticos não podem ser editados: o conteúdo está gravado na imagem.",
+    "TRIAL_NOT_AVAILABLE": "Este cliente já tem um plano pago activo.",
+    "TRIAL_ALREADY_USED": "Este cliente já teve um teste grátis.",
+    "QR_LOCKED": "Este código QR está bloqueado: passa o limite do seu plano."
   }
 }

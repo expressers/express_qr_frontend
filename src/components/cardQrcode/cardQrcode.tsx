@@ -1,12 +1,13 @@
 import { useMemo, useState, type ComponentProps } from "react";
 import { Link } from "react-router-dom";
-import { Download, Eye, Pencil, ScanLine, Trash2 } from "lucide-react";
+import { Download, Eye, Lock, Pencil, ScanLine, Trash2 } from "lucide-react";
 
 import { Button } from "../ui";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { QrCodeGenerated } from "../qrCodeGenerated";
 import { PreviewQRCode } from "../previewQRCode";
 import { StaticEditDialog } from "./staticEditDialog";
+import { LockedQrDialog } from "./lockedQrDialog";
 import { DeleteQrcodeDialog } from "./deleteQrcodeDialog";
 import { QR_ROW_GRID } from "./qrRowGrid";
 import { QrStatusBadge, QrTypeBadge } from "./qrBadges";
@@ -26,6 +27,8 @@ interface CardQrcodeProps {
   scans: number;
   type?: QrType;
   isActive?: boolean;
+  /** Acima do limite do plano: só se pode apagar. */
+  locked?: boolean;
   /** Tipo de conteúdo (ícone antes do resumo). */
   contentType?: QrContentType | null;
   /** Posição na lista, para a entrada em cascata. */
@@ -78,6 +81,7 @@ function CardQrcode({
   scans,
   type,
   isActive = true,
+  locked = false,
   contentType,
   index = 0,
   onDeleted,
@@ -86,6 +90,8 @@ function CardQrcode({
   const t = translations.components.CardQrcode;
   const [isVisibleDialogSaveImg, setIsVisibleDialogSaveImg] = useState(false);
   const [isOpenDialog, setIsOpenDialog] = useState(false);
+  const [isLockedOpen, setIsLockedOpen] = useState(false);
+  const showLocked = () => setIsLockedOpen(true);
   const dateFormatted = useMemo(() => formattedDate(date), [date]);
 
   return (
@@ -94,11 +100,17 @@ function CardQrcode({
       className={cn(
         "row-enter grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-3 py-3 md:gap-x-4 md:px-4",
         QR_ROW_GRID,
-        !isActive && "bg-muted/40",
+        (!isActive || locked) && "bg-muted/40",
       )}>
-      <div className="size-12 overflow-hidden rounded-lg border bg-white p-1">
-        <img src={image} alt="" className="size-full object-contain" />
-      </div>
+      {locked ? (
+        <div className="grid size-12 place-items-center rounded-lg border border-dashed border-destructive/50 text-destructive">
+          <Lock className="size-5" aria-hidden />
+        </div>
+      ) : (
+        <div className="size-12 overflow-hidden rounded-lg border bg-white p-1">
+          <img src={image} alt="" className="size-full object-contain" />
+        </div>
+      )}
 
       <div className="min-w-0">
         <div className="flex min-w-0 items-center gap-2">
@@ -119,7 +131,14 @@ function CardQrcode({
       <div className="col-span-2 flex items-center justify-between gap-2 md:contents">
         <div className="flex items-center gap-2 md:contents">
           <span className="flex items-center gap-1.5 md:justify-self-start">
-            <QrStatusBadge isActive={isActive} />
+            {locked ? (
+              <span className="inline-flex h-6 items-center gap-1 rounded-full border border-destructive/50 bg-destructive/8 px-2.5 text-xs font-medium text-destructive">
+                <Lock className="size-3" aria-hidden />
+                {t.locked.badge}
+              </span>
+            ) : (
+              <QrStatusBadge isActive={isActive} />
+            )}
           </span>
           <span
             className="flex items-center gap-1.5 font-mono text-sm tabular-nums md:justify-self-end"
@@ -134,13 +153,17 @@ function CardQrcode({
           role="group"
           aria-label={t.actions.replace("{title}", title)}
           className="-mr-2 flex items-center md:mr-0">
-          <IconAction label={t.preview} onClick={() => setIsOpenDialog(true)}>
+          <IconAction label={t.preview} onClick={locked ? showLocked : () => setIsOpenDialog(true)}>
             <Eye aria-hidden />
           </IconAction>
-          <IconAction label={t.download} onClick={() => setIsVisibleDialogSaveImg(true)}>
+          <IconAction label={t.download} onClick={locked ? showLocked : () => setIsVisibleDialogSaveImg(true)}>
             <Download aria-hidden />
           </IconAction>
-          {type === "STATIC" ? (
+          {locked ? (
+            <IconAction label={t.edit} onClick={showLocked}>
+              <Pencil aria-hidden />
+            </IconAction>
+          ) : type === "STATIC" ? (
             // Estático: o botão fica, mas explica porque não se pode editar.
             <Tooltip>
               <StaticEditDialog>
@@ -191,6 +214,7 @@ function CardQrcode({
         </div>
       </div>
 
+      <LockedQrDialog open={isLockedOpen} onOpenChange={setIsLockedOpen} />
       <PreviewQRCode
         title={title}
         image={image}
