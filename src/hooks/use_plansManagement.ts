@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { plansManagementService, type PlansCatalog } from "@/service/api";
 
-const EMPTY: PlansCatalog = { plans: [], suggestedCurrency: "AOA", country: null, annualSavingsPercent: 0, onlinePayments: false };
+const EMPTY: PlansCatalog = { plans: [], suggestedCurrency: "AOA", country: null, annualSavingsPercent: 0, onlinePayments: false, transferPayments: false };
 
 /** Planos públicos (GET /api/plans) com preços, promoções, moeda sugerida e pagamentos online. */
 function usePlanManagement() {

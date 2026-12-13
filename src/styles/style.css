@@ -433,12 +433,10 @@
   100% { transform: translateX(300%); }
 }
 
-/* Mapa de calor: mapa base em cinzentos, a acompanhar a paleta da app. */
-.expressqr-heatmap .expressqr-tiles {
-  filter: grayscale(1) contrast(0.9) brightness(1.05);
-}
+/* Mapa de calor: mapa base com as cores normais (OpenStreetMap); no tema escuro, um
+   pouco mais escuro para não encandear, sem perder a cor. */
 .dark .expressqr-heatmap .expressqr-tiles {
-  filter: grayscale(1) invert(1) contrast(0.85) brightness(0.9);
+  filter: brightness(0.8) contrast(1.05) saturate(0.9);
 }
 .expressqr-heatmap.leaflet-container {
   background: var(--muted);
@@ -461,7 +459,7 @@
   font-size: 12px;
 }
 .expressqr-heat-pane {
-  filter: blur(14px);
+  filter: blur(12px);
   pointer-events: none;
 }
 

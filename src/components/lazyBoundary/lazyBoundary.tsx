@@ -1,6 +1,7 @@
 import { Component, type ReactNode } from "react";
 import { useLang } from "@/hooks";
 import { Button } from "../ui";
+import { isChunkLoadError, reloadForNewVersion } from "@/utils/chunkReload";
 
 interface BoundaryProps {
   children: ReactNode;
@@ -13,6 +14,11 @@ class Boundary extends Component<BoundaryProps, { failed: boolean }> {
 
   static getDerivedStateFromError() {
     return { failed: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    // Versão nova publicada: recarrega sozinho em vez de mostrar o erro.
+    if (isChunkLoadError(error)) reloadForNewVersion();
   }
 
   render() {

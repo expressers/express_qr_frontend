@@ -66,9 +66,11 @@ function HeatmapMap({ points, label, scansLabel, dark }: HeatmapMapProps) {
     // camada de calor desenha-se com o tamanho antigo e fica deslocada.
     const frame = requestAnimationFrame(() => {
       const max = Math.max(...points.map((p) => p.count));
-      const ink = dark ? "#ededed" : "#141414";
-      const mid = dark ? "#858585" : "#5c5c5c";
-      const soft = dark ? "#5a5a5a" : "#bdbdbd";
+      // Escala de calor clássica: amarelo (poucas leituras) → laranja → vermelho (muitas).
+      const hot = "#dc2626";
+      const warm = "#f97316";
+      const mild = "#facc15";
+      const ink = dark ? "#fecaca" : "#991b1b";
 
       // Enquadra o país com mais leituras (zoom de saída mostra o resto do mundo).
       const byCountry = new Map<string, number>();
@@ -87,8 +89,8 @@ function HeatmapMap({ points, label, scansLabel, dark }: HeatmapMapProps) {
           renderer: heatRenderer,
           radius: 14 + 26 * weight,
           stroke: false,
-          fillColor: weight > 0.66 ? ink : weight > 0.33 ? mid : soft,
-          fillOpacity: 0.25 + 0.45 * weight,
+          fillColor: weight > 0.66 ? hot : weight > 0.33 ? warm : mild,
+          fillOpacity: 0.35 + 0.45 * weight,
           interactive: false,
         }).addTo(group);
       }
@@ -99,8 +101,8 @@ function HeatmapMap({ points, label, scansLabel, dark }: HeatmapMapProps) {
           radius: 4 + 10 * Math.sqrt(p.count / max),
           color: ink,
           weight: 1.5,
-          fillColor: ink,
-          fillOpacity: 0.12,
+          fillColor: hot,
+          fillOpacity: 0.2,
         })
           .bindTooltip(`<strong>${escapeHtml(place)}</strong><br>${p.count} ${escapeHtml(scansLabel)}`, {
             direction: "top",

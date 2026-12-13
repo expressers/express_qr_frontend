@@ -159,6 +159,10 @@ export const adminService = {
   },
 
   /** Elimina a conta e todos os QR codes (o utilizador recebe um email de confirmação). */
+  async changeRole(userId: string, role: "USER" | "STAFF" | "ADMIN") {
+    await apiClient.patch(`/api/admin/users/${encodeURIComponent(userId)}/role`, { role });
+  },
+
   async deleteUser(userId: string) {
     await apiClient.delete(`/api/admin/users/${encodeURIComponent(userId)}`);
   },

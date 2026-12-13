@@ -56,6 +56,8 @@ export interface PlansCatalog {
   annualSavingsPercent: number;
   /** Pagamentos online (kursiPay) activos no servidor. */
   onlinePayments: boolean;
+  /** Subscrição por transferência bancária (instruções por email). */
+  transferPayments: boolean;
 }
 
 export type PaymentStatus = "PENDING" | "PROCESSING" | "PAID" | "FAILED" | "EXPIRED" | "CANCELED" | "REFUNDED";
@@ -105,12 +107,15 @@ export const plansManagementService = {
       country: data.country ?? null,
       annualSavingsPercent: data.annualSavingsPercent ?? 0,
       onlinePayments: Boolean(data.onlinePayments),
+      transferPayments: Boolean(data.transferPayments),
     };
   },
 
   /** Cria o pagamento no servidor (o valor é sempre calculado lá) e devolve o link do checkout. */
   async startCheckout(input: { plan: "PRO" | "PREMIUM"; cycle: BillingCycle; currency: PlanCurrency }) {
-    const response = await apiClient.post<ApiEnvelope<{ paymentId: string; checkoutUrl: string }>>(
+    const response = await apiClient.post<
+      ApiEnvelope<{ mode: "online" | "transfer"; paymentId: string; checkoutUrl?: string }>
+    >(
       "/api/billing/checkout",
       input,
     );
