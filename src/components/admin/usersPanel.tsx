@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MoreHorizontal, Search as SearchIcon, TriangleAlert } from "lucide-react";
+import { MoreHorizontal, Search as SearchIcon, Trash2, TriangleAlert } from "lucide-react";
 
 import {
   Button,
@@ -25,6 +25,7 @@ import {
 import { Pager, RoleBadge, RowsSkeleton, UserStatusBadge } from "./adminShared";
 import { PlanDialog } from "./planDialog";
 import { StatusDialog, type StatusChange } from "./statusDialog";
+import { DeleteUserDialog } from "./deleteUserDialog";
 import { useAdminQuery, useDebouncedValue, useFormatDate, useLang } from "@/hooks";
 import { adminService, type AdminUser, type ManagedStatus } from "@/service/api";
 import { getErrorMessage } from "@/utils";
@@ -32,6 +33,7 @@ import { getErrorMessage } from "@/utils";
 const ALL = "ALL";
 const ROLES = ["USER", "STAFF", "ADMIN"];
 const STATUSES = ["ACTIVE", "INACTIVE", "SUSPENDED", "PENDING_VERIFICATION"];
+const PLANS = ["FREE", "PRO", "PREMIUM"];
 const MANAGED_STATUSES: ManagedStatus[] = ["ACTIVE", "INACTIVE", "SUSPENDED"];
 const PAGE_SIZE = 20;
 
@@ -45,6 +47,8 @@ function UsersPanel() {
   const [search, setSearch] = useState("");
   const [role, setRole] = useState(ALL);
   const [status, setStatus] = useState(ALL);
+  const [plan, setPlan] = useState(ALL);
+  const [deleteTarget, setDeleteTarget] = useState<AdminUser | null>(null);
   const [page, setPage] = useState(1);
   const [planTarget, setPlanTarget] = useState<AdminUser | null>(null);
   const [statusChange, setStatusChange] = useState<StatusChange | null>(null);
@@ -54,6 +58,7 @@ function UsersPanel() {
     search: debouncedSearch || undefined,
     role: role === ALL ? undefined : role,
     status: status === ALL ? undefined : status,
+    plan: plan === ALL ? undefined : plan,
     page,
     limit: PAGE_SIZE,
   };
@@ -100,6 +105,11 @@ function UsersPanel() {
               {statuses[next]}
             </DropdownMenuItem>
           ))}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem variant="destructive" onSelect={() => setDeleteTarget(user)}>
+            <Trash2 aria-hidden />
+            {t.users.deleteUser}
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     );
@@ -107,6 +117,10 @@ function UsersPanel() {
 
   const planLabel = (user: AdminUser) => (user.plan ? (plans[user.plan] ?? user.plan) : "-");
   const endLabel = (user: AdminUser) => formatDate(user.planEndsAt) ?? t.common.noDate;
+  const qrLabel = (user: AdminUser) =>
+    t.users.qrValue.replace("{static}", String(user.counts.static)).replace("{dynamic}", String(user.counts.dynamic));
+  const lastLogin = (user: AdminUser) =>
+    user.lastLoginAt ? t.users.lastLogin.replace("{date}", formatDate(user.lastLoginAt) ?? "") : t.users.neverLogged;
 
   return (
     <div className="space-y-4">
@@ -143,6 +157,13 @@ function UsersPanel() {
           onChange={resetPage(setStatus)}
           options={STATUSES.map((value) => [value, statuses[value]])}
         />
+        <FilterSelect
+          label={t.users.planFilter}
+          allLabel={t.users.all}
+          value={plan}
+          onChange={resetPage(setPlan)}
+          options={PLANS.map((value) => [value, plans[value]])}
+        />
       </div>
 
       {error && !data ? (
@@ -172,6 +193,9 @@ function UsersPanel() {
                   <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.status}</TableHead>
                   <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.plan}</TableHead>
                   <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.ends}</TableHead>
+                  <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.qr}</TableHead>
+                  <TableHead scope="col" className="text-right font-medium text-muted-foreground">{t.users.columns.scans}</TableHead>
+                  <TableHead scope="col" className="font-medium text-muted-foreground">{t.users.columns.joined}</TableHead>
                   <TableHead scope="col" className="w-12">
                     <span className="sr-only">{t.users.columns.actions}</span>
                   </TableHead>
@@ -181,13 +205,23 @@ function UsersPanel() {
                 {users.map((user) => (
                   <TableRow key={user.id} className="border-b">
                     <TableCell className="max-w-72">
-                      <p className="truncate font-medium" title={user.email}>{user.email}</p>
-                      {user.name && <p className="truncate text-xs text-muted-foreground">{user.name}</p>}
+                      <div className="flex items-center gap-2.5">
+                        <UserAvatar user={user} />
+                        <div className="min-w-0">
+                          <p className="truncate font-medium" title={user.email}>{user.email}</p>
+                          <p className="truncate text-xs text-muted-foreground" title={lastLogin(user)}>
+                            {user.name || lastLogin(user)}
+                          </p>
+                        </div>
+                      </div>
                     </TableCell>
                     <TableCell><RoleBadge role={user.role} /></TableCell>
                     <TableCell><UserStatusBadge status={user.status} /></TableCell>
                     <TableCell>{planLabel(user)}</TableCell>
                     <TableCell className="text-muted-foreground tabular-nums">{endLabel(user)}</TableCell>
+                    <TableCell className="tabular-nums whitespace-nowrap">{qrLabel(user)}</TableCell>
+                    <TableCell className="text-right font-mono tabular-nums">{user.counts.scans30d}</TableCell>
+                    <TableCell className="text-muted-foreground tabular-nums whitespace-nowrap">{formatDate(user.createdAt) ?? "-"}</TableCell>
                     <TableCell className="text-right">{rowActions(user)}</TableCell>
                   </TableRow>
                 ))}
@@ -210,6 +244,9 @@ function UsersPanel() {
                   <p className="text-xs text-muted-foreground tabular-nums">
                     {planLabel(user)} · {endLabel(user)}
                   </p>
+                  <p className="text-xs text-muted-foreground tabular-nums">
+                    {qrLabel(user)} · {user.counts.scans30d} {t.users.columns.scans.toLowerCase()}
+                  </p>
                 </div>
                 {rowActions(user)}
               </li>
@@ -229,7 +266,24 @@ function UsersPanel() {
         onDone={reload}
       />
       <StatusDialog change={statusChange} onClose={() => setStatusChange(null)} onDone={reload} />
+      <DeleteUserDialog
+        key={deleteTarget?.id ?? "delete-none"}
+        user={deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onDone={reload}
+      />
     </div>
+  );
+}
+
+function UserAvatar({ user }: { user: AdminUser }) {
+  const initials = (user.name || user.email).slice(0, 2).toUpperCase();
+  return user.avatarUrl ? (
+    <img src={user.avatarUrl} alt="" className="size-8 shrink-0 rounded-full object-cover ring-1 ring-border" loading="lazy" />
+  ) : (
+    <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-[0.6875rem] font-semibold text-muted-foreground">
+      {initials}
+    </span>
   );
 }
 

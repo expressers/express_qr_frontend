@@ -9,5 +9,6 @@ export { ConfirmEmail } from "./confirmEmail";
 export { NotFound } from "./notFound";
 export { Subscriber } from "./subscriber";
 export { About } from "./about";
+export { Privacy, Terms } from "./legal/legal";
 export { Construction } from "./construction";
 export { Redirect } from "./redirect";

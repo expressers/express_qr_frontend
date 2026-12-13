@@ -26,7 +26,12 @@
       "typeWifi": "Wi-Fi",
       "soon": "Em breve",
       "empty": "O seu QR code aparece aqui.",
-      "saveToAccount": "Guardar na conta"
+      "saveToAccount": "Guardar na conta",
+      "accountTypes": "Para {types}, crie uma conta grátis.",
+      "accountTypesCta": "Criar conta",
+      "ctaTitle": "Imprimiu e o link mudou?",
+      "ctaBody": "Com uma conta grátis o QR passa a ser dinâmico: muda o destino depois de impresso e vê quantas pessoas o leram.",
+      "ctaButton": "Criar conta grátis"
     },
     "UserMenu": {
       "myAccount": "Minha Conta",
@@ -362,6 +367,12 @@
       "created": "Pasta criada.",
       "deleted": "Pasta apagada.",
       "failed": "Não foi possível guardar a pasta."
+    },
+    "SiteFooter": {
+      "poweredBy": "Powered by",
+      "legal": "Informação legal",
+      "privacy": "Privacidade",
+      "terms": "Termos"
     }
   },
   "layout": {
@@ -797,6 +808,17 @@
         "sent": "Enviámos um link para {email}.",
         "sentHint": "Abra a mensagem e confirme. Até lá, continua a entrar com o email actual.",
         "toastError": "Não foi possível pedir a alteração do email."
+      },
+      "avatar": {
+        "change": "Alterar foto",
+        "add": "Adicionar foto",
+        "remove": "Remover",
+        "hint": "JPEG, PNG ou WebP, até 2 MB. Optimizamos a imagem automaticamente.",
+        "tooBig": "A imagem tem mais de 2 MB.",
+        "badType": "Use uma imagem JPEG, PNG, WebP ou AVIF.",
+        "saved": "Foto actualizada.",
+        "removed": "Foto removida.",
+        "error": "Não foi possível guardar a foto."
       }
     },
     "System": {
@@ -820,7 +842,7 @@
     },
     "Home": {
       "title": "QR codes que não expiram.",
-      "subtitle": "Cole um link, gere o QR code e transfira-o em PNG, SVG ou PDF. Sem registo.",
+      "subtitle": "Link, texto, Wi-Fi, WhatsApp, email ou chamada: gere o QR code e transfira-o em PNG, SVG ou PDF. Sem registo.",
       "accountNote": "QR codes dinâmicos, editáveis e com estatísticas de leituras precisam de conta.",
       "accountCta": "Criar conta"
     },
@@ -838,7 +860,7 @@
     },
     "Admin": {
       "title": "Administração",
-      "subtitle": "Utilizadores, planos e registo de auditoria.",
+      "subtitle": "Utilizadores, planos, receita e registo de auditoria.",
       "tabs": {
         "users": "Utilizadores",
         "audit": "Auditoria"
@@ -851,7 +873,7 @@
       "statuses": {
         "ACTIVE": "Activo",
         "INACTIVE": "Inactivo",
-        "SUSPENDED": "Suspenso",
+        "SUSPENDED": "Suspenso (banido)",
         "PENDING_VERIFICATION": "Por verificar"
       },
       "plans": {
@@ -882,13 +904,21 @@
           "status": "Estado",
           "plan": "Plano",
           "ends": "Termina",
-          "actions": "Acções"
+          "actions": "Acções",
+          "qr": "QR codes",
+          "scans": "Leituras 30d",
+          "joined": "Registo"
         },
         "empty": "Nenhum utilizador corresponde aos filtros.",
         "actionsFor": "Acções para {email}",
         "changePlan": "Alterar plano",
         "changeStatus": "Alterar estado",
-        "internalPlan": "O plano da equipa interna não se altera aqui."
+        "internalPlan": "O plano da equipa interna não se altera aqui.",
+        "planFilter": "Plano",
+        "qrValue": "{static} E · {dynamic} D",
+        "deleteUser": "Eliminar conta",
+        "lastLogin": "Último acesso: {date}",
+        "neverLogged": "Nunca entrou"
       },
       "planDialog": {
         "title": "Alterar plano",
@@ -920,6 +950,27 @@
         },
         "empty": "Ainda não há registos.",
         "system": "Sistema"
+      },
+      "overview": {
+        "users": "Utilizadores",
+        "newUsers": "+{n} nos últimos 30 dias",
+        "paying": "Clientes pagantes",
+        "payingDetail": "{pro} Pro · {premium} Premium",
+        "revenue": "Receita mensal estimada",
+        "revenueDetail": "Planos activos × preço mensal",
+        "qrCodes": "QR codes",
+        "qrDetail": "{static} estáticos · {dynamic} dinâmicos",
+        "scans": "Leituras (7 dias)",
+        "scansDetail": "{n} no total"
+      },
+      "deleteDialog": {
+        "title": "Eliminar a conta de {email}?",
+        "description": "A conta, os {n} QR codes e todas as estatísticas são apagados de forma permanente. Os QR dinâmicos impressos deixam de funcionar. Esta acção não se pode desfazer.",
+        "confirmLabel": "Escreva o email para confirmar",
+        "confirm": "Eliminar definitivamente",
+        "cancel": "Cancelar",
+        "success": "Conta eliminada.",
+        "error": "Não foi possível eliminar a conta."
       }
     },
     "About": {

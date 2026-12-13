@@ -9,7 +9,7 @@ import { parseContentDispositionFilename } from "./contentDisposition";
 
 type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 type QueryParams = Record<string, string | number | boolean | undefined>;
-type JsonBody = Record<string, unknown> | FormData | URLSearchParams;
+type JsonBody = Record<string, unknown> | FormData | URLSearchParams | Blob;
 
 /** `reason` mostra no login a mensagem "a sessão terminou" (revogação, expiração). */
 const SIGNIN_PATH = "/auth/signin?reason=session-ended";
@@ -195,6 +195,10 @@ class ApiClient {
     if (body instanceof FormData || body instanceof URLSearchParams) {
       requestBody = body;
       if (body instanceof FormData) delete headers["Content-Type"];
+    } else if (body instanceof Blob) {
+      // Ficheiro em bruto (ex.: foto de perfil): o tipo vem do próprio ficheiro.
+      requestBody = body;
+      headers["Content-Type"] = body.type || "application/octet-stream";
     } else if (body !== undefined) {
       requestBody = JSON.stringify(body);
     }

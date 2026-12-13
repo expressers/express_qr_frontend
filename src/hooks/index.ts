@@ -1,4 +1,3 @@
-export { useGenerateQr } from "./use_generate_qr";
 export { useSignIn } from "./use_signin";
 export { useSignUp } from "./use_signup";
 export { useTheme } from "./use_theme";

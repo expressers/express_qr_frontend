@@ -1,6 +1,7 @@
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarMenu,
@@ -99,6 +100,14 @@ function SidebarAppPrivate() {
           <SidebarTrigger />
         </div>
       </SidebarContent>
+      <SidebarFooter className="px-4 pb-4 text-[0.6875rem] text-muted-foreground group-data-[collapsible=icon]:hidden">
+        <p>
+          Powered by{" "}
+          <a href="https://expressers.ao" target="_blank" rel="noopener" className="font-semibold text-foreground hover:underline">
+            Expressers
+          </a>
+        </p>
+      </SidebarFooter>
     </Sidebar>
   );
 }

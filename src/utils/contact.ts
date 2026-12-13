@@ -2,7 +2,7 @@
  * Contacto comercial para pedidos de upgrade (ativação manual de planos).
  * PLACEHOLDER: substituir pelo endereço real antes do lançamento.
  */
-export const UPGRADE_CONTACT_EMAIL = "comercial@expressqr.example";
+export const UPGRADE_CONTACT_EMAIL = "expressers.ao@gmail.com";
 
 /** Link `mailto:` para "Pedir upgrade", com plano e conta já preenchidos. */
 export function buildUpgradeMailto({
