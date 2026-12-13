@@ -1,9 +1,6 @@
 import {
   Button,
   Input,
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
   Form,
   FormField,
   FormItem,
@@ -24,6 +21,7 @@ import {
 } from "@/components";
 import React, { useState } from "react";
 import { ChangeEmailDialog } from "@/components/changeEmail";
+import { AvatarUpload } from "@/components/avatarUpload/avatarUpload";
 
 import {
   useDeleteAccount,
@@ -91,15 +89,12 @@ function Settings() {
             </h2>
             <p className="text-sm text-muted-foreground">{tSettings.profileDesc}</p>
           </header>
-          <div className="flex items-center gap-4">
-            <Avatar className="size-16 ring-1 ring-border ring-offset-2 ring-offset-card">
-              <AvatarImage src={state.user_photo ?? ""} alt={state.user_name ?? ""} />
-              <AvatarFallback>{initials}</AvatarFallback>
-            </Avatar>
+          <div className="space-y-4">
             <div className="min-w-0">
               <p className="truncate font-medium">{state.user_name}</p>
               <p className="truncate text-sm text-muted-foreground">{state.user_email}</p>
             </div>
+            <AvatarUpload initials={initials} name={state.user_name ?? ""} />
           </div>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">

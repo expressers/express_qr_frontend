@@ -797,6 +797,17 @@
         "sent": "Enviámos um link para {email}.",
         "sentHint": "Abra a mensagem e confirme. Até lá, continua a entrar com o email actual.",
         "toastError": "Não foi possível pedir a alteração do email."
+      },
+      "avatar": {
+        "change": "Alterar foto",
+        "add": "Adicionar foto",
+        "remove": "Remover",
+        "hint": "JPEG, PNG ou WebP, até 2 MB. Optimizamos a imagem automaticamente.",
+        "tooBig": "A imagem tem mais de 2 MB.",
+        "badType": "Use uma imagem JPEG, PNG, WebP ou AVIF.",
+        "saved": "Foto actualizada.",
+        "removed": "Foto removida.",
+        "error": "Não foi possível guardar a foto."
       }
     },
     "System": {

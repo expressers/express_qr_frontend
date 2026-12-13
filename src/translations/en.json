@@ -797,6 +797,17 @@
         "sent": "We sent a link to {email}.",
         "sentHint": "Open the message and confirm. Until then you keep signing in with your current email.",
         "toastError": "Could not request the email change."
+      },
+      "avatar": {
+        "change": "Change photo",
+        "add": "Add photo",
+        "remove": "Remove",
+        "hint": "JPEG, PNG or WebP, up to 2 MB. We optimise the image automatically.",
+        "tooBig": "The image is larger than 2 MB.",
+        "badType": "Use a JPEG, PNG, WebP or AVIF image.",
+        "saved": "Photo updated.",
+        "removed": "Photo removed.",
+        "error": "Could not save the photo."
       }
     },
     "System": {
