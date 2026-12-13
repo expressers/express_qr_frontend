@@ -2,7 +2,7 @@ import type { MyPlan, QrType } from "@/service/api";
 
 /** Formata um limite de plano (-1 = ilimitado). */
 export function formatLimit(limit: number | undefined, unlimitedLabel = "∞"): string {
-  if (limit === undefined) return "—";
+  if (limit === undefined) return "…";
   return limit === -1 ? unlimitedLabel : String(limit);
 }
 

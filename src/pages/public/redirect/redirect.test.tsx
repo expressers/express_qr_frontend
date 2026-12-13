@@ -37,7 +37,7 @@ describe("Redirect page", () => {
     const replace = spyOn(window.location, "replace").mockImplementation(() => {});
     mockTarget("javascript:alert(document.domain)");
     renderAt("evil");
-    expect(await screen.findByText("QR Code não encontrado")).toBeTruthy();
+    expect(await screen.findByText("Código QR não encontrado")).toBeTruthy();
     expect(replace).not.toHaveBeenCalled();
     replace.mockRestore();
   });
