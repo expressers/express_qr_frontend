@@ -22,6 +22,7 @@ export function useUserGetMe() {
           user_email: userData.email ?? null,
           user_name: `${userData.firstName ?? ""} ${userData.lastName ?? ""}`.trim() || null,
           user_phone: userData.phone ?? null,
+          user_photo: userData.avatarUrl ?? null,
           user_role: userData.role ?? null,
           user_permissions: userData.permissions ?? null,
         },

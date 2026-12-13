@@ -1,19 +1,19 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Download, UserPlus } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { Button, Spinner } from "../ui";
 import { useGetQrDownload, useLang } from "@/hooks";
-import type { QrFormat } from "@/service/api";
+import type { PublicQrInput, QrFormat } from "@/service/api";
 
 type QrCodeResultProps = {
   /** Data URL (or URL) of the generated image. */
   qrcode: string;
-  /** Anonymous download: the server regenerates the file from the content. */
-  content: string;
+  /** Download anónimo: o servidor gera o ficheiro a partir do conteúdo. */
+  source: PublicQrInput;
 };
 
 /** Inline reveal of the anonymous QR: preview plus PNG / SVG / PDF download and a save-to-account link. */
-function QrCodeResult({ qrcode, content }: QrCodeResultProps) {
+function QrCodeResult({ qrcode, source }: QrCodeResultProps) {
   const { downloadImg, isLoading } = useGetQrDownload();
   const [pending, setPending] = useState<QrFormat | null>(null);
   const { translations } = useLang();
@@ -21,7 +21,7 @@ function QrCodeResult({ qrcode, content }: QrCodeResultProps) {
 
   async function handleDownload(format: QrFormat) {
     setPending(format);
-    await downloadImg({ content }, format);
+    await downloadImg(source, format);
     setPending(null);
   }
 
@@ -63,12 +63,19 @@ function QrCodeResult({ qrcode, content }: QrCodeResultProps) {
             </Button>
           ))}
         </div>
-        <Button asChild variant="ghost" className="w-full">
-          <Link to="/auth/signup">
-            <UserPlus />
-            {t.saveToAccount}
-          </Link>
-        </Button>
+      </div>
+
+      {/* Chamada para criar conta: entra depois do QR e tem um brilho que passa de tempos a
+          tempos (desligado com "reduzir movimento"). */}
+      <div className="signup-cta rounded-xl border border-foreground/15 bg-foreground p-4 text-background">
+        <p className="text-sm font-semibold leading-snug">{t.ctaTitle}</p>
+        <p className="mt-1 text-xs leading-relaxed text-background/75">{t.ctaBody}</p>
+        <Link
+          to="/auth/signup"
+          className="signup-cta-button relative mt-3 inline-flex h-9 w-full items-center justify-center gap-1.5 overflow-hidden rounded-lg bg-background px-3 text-sm font-semibold text-foreground transition-transform duration-(--dur-fast) ease-(--ease-out) active:scale-[.97]">
+          {t.ctaButton}
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
       </div>
     </div>
   );

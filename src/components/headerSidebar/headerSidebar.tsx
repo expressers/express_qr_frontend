@@ -18,14 +18,14 @@ import {
 
 import { ToggleTheme } from "../toggleTheme";
 import { Search } from "../search";
-import { useLang, useLoadingPage, useUserAccount } from "@/hooks";
+import { useGetMeplan, useLang, useLoadingPage, useUserAccount } from "@/hooks";
 
 import { ToggleLang } from "../toggleLang";
 import { BRAND_NAME } from "../brandMark/brand";
 import { useHeaderScrolled } from "../header/useHeaderScrolled";
 import { userNameParts } from "@/utils";
 import { LogOut } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function HeaderSidebar() {
   const { translations } = useLang();
@@ -38,6 +38,8 @@ function HeaderSidebar() {
   const initials = userNameParts(state.user_name);
   const { open } = useSidebar();
   const navigate = useNavigate();
+  // Plano efectivo da conta (antes mostrava sempre "Free", mesmo em Pro, Premium ou equipa).
+  const { data: myPlan } = useGetMeplan();
 
   function handleLogout() {
     dispatch({ type: "LOGOUT" });
@@ -64,9 +66,13 @@ function HeaderSidebar() {
           <div className="flex items-center gap-2">
           {/* No telemóvel a sidebar é um Sheet: este é o único gatilho visível. */}
           <SidebarTrigger className="md:hidden size-11" aria-label={t.openMenu} />
-          <span className="rounded-full border border-input px-3 py-1 text-sm font-medium text-muted-foreground">
-            {t.free}
-          </span>
+          {myPlan && (
+            <Link
+              to="/dashboard/subscription"
+              className="rounded-full border border-input px-3 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+              {myPlan.plan.displayName}
+            </Link>
+          )}
           </div>
 
           <div className="flex items-center gap-2 md:gap-3">

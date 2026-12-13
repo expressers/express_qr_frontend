@@ -10,7 +10,9 @@ import {
   Subscriber,
   About,
   Construction,
-  Redirect
+  Redirect,
+  Privacy,
+  Terms,
 } from "@/pages";
 import { Route } from "react-router-dom";
 import { AppLayoutPublic } from "@/Layout";
@@ -35,6 +37,10 @@ function PublicRouter() {
         <Route path="/auth/resetPassword" element={<ResetPassword />} />
         <Route path="/subscriber" element={<Subscriber />} />
         <Route path="/about" element={<About />} />
+        <Route path="/privacidade" element={<Privacy />} />
+        <Route path="/termos" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
       </Route>
       <Route path="/auth/verify-account" element={<Verifyaccount />} />
       <Route path="/verify-email" element={<VerifyEmail />} />

@@ -15,6 +15,8 @@ export interface UserMe {
   firstName?: string;
   lastName?: string;
   photo?: string;
+  /** URL público e versionado da foto de perfil (WebP optimizado), ou null. */
+  avatarUrl?: string | null;
   phone?: string;
   role?: string;
   emailVerified?: boolean;
@@ -78,6 +80,19 @@ export const userService = {
       { token },
     );
     return response.data.data;
+  },
+
+  /** Envia a foto (≤ 2 MB); o servidor optimiza-a para WebP 256×256. */
+  async uploadAvatar(file: Blob) {
+    const response = await apiClient.put<ApiEnvelope<{ avatarUrl: string; bytes: number }>>(
+      "/api/account/avatar",
+      file,
+    );
+    return response.data.data;
+  },
+
+  async removeAvatar() {
+    await apiClient.delete("/api/account/avatar");
   },
 
   async deleteAccount() {

@@ -26,7 +26,12 @@
       "typeWifi": "Wi-Fi",
       "soon": "Soon",
       "empty": "Your QR code appears here.",
-      "saveToAccount": "Save to account"
+      "saveToAccount": "Save to account",
+      "accountTypes": "For {types}, create a free account.",
+      "accountTypesCta": "Create account",
+      "ctaTitle": "Printed it and the link changed?",
+      "ctaBody": "With a free account the QR becomes dynamic: change the destination after printing and see how many people scanned it.",
+      "ctaButton": "Create a free account"
     },
     "UserMenu": {
       "myAccount": "My Account",
@@ -362,6 +367,12 @@
       "created": "Folder created.",
       "deleted": "Folder deleted.",
       "failed": "Could not save the folder."
+    },
+    "SiteFooter": {
+      "poweredBy": "Powered by",
+      "legal": "Legal",
+      "privacy": "Privacy",
+      "terms": "Terms"
     }
   },
   "layout": {
@@ -797,6 +808,17 @@
         "sent": "We sent a link to {email}.",
         "sentHint": "Open the message and confirm. Until then you keep signing in with your current email.",
         "toastError": "Could not request the email change."
+      },
+      "avatar": {
+        "change": "Change photo",
+        "add": "Add photo",
+        "remove": "Remove",
+        "hint": "JPEG, PNG or WebP, up to 2 MB. We optimise the image automatically.",
+        "tooBig": "The image is larger than 2 MB.",
+        "badType": "Use a JPEG, PNG, WebP or AVIF image.",
+        "saved": "Photo updated.",
+        "removed": "Photo removed.",
+        "error": "Could not save the photo."
       }
     },
     "System": {
@@ -820,7 +842,7 @@
     },
     "Home": {
       "title": "QR codes that never expire.",
-      "subtitle": "Paste a link, generate the QR code and download it as PNG, SVG or PDF. No sign-up.",
+      "subtitle": "Link, text, Wi-Fi, WhatsApp, email or call: generate the QR code and download it as PNG, SVG or PDF. No sign-up.",
       "accountNote": "Dynamic QR codes you can edit, with scan statistics, need an account.",
       "accountCta": "Create account"
     },
@@ -838,7 +860,7 @@
     },
     "Admin": {
       "title": "Administration",
-      "subtitle": "Users, plans and the audit log.",
+      "subtitle": "Users, plans, revenue and audit log.",
       "tabs": {
         "users": "Users",
         "audit": "Audit"
@@ -851,7 +873,7 @@
       "statuses": {
         "ACTIVE": "Active",
         "INACTIVE": "Inactive",
-        "SUSPENDED": "Suspended",
+        "SUSPENDED": "Suspended (banned)",
         "PENDING_VERIFICATION": "Unverified"
       },
       "plans": {
@@ -882,13 +904,21 @@
           "status": "Status",
           "plan": "Plan",
           "ends": "Ends",
-          "actions": "Actions"
+          "actions": "Actions",
+          "qr": "QR codes",
+          "scans": "Scans 30d",
+          "joined": "Joined"
         },
         "empty": "No user matches the filters.",
         "actionsFor": "Actions for {email}",
         "changePlan": "Change plan",
         "changeStatus": "Change status",
-        "internalPlan": "The internal team's plan is not changed here."
+        "internalPlan": "The internal team's plan is not changed here.",
+        "planFilter": "Plan",
+        "qrValue": "{static} S · {dynamic} D",
+        "deleteUser": "Delete account",
+        "lastLogin": "Last sign-in: {date}",
+        "neverLogged": "Never signed in"
       },
       "planDialog": {
         "title": "Change plan",
@@ -920,6 +950,27 @@
         },
         "empty": "No records yet.",
         "system": "System"
+      },
+      "overview": {
+        "users": "Users",
+        "newUsers": "+{n} in the last 30 days",
+        "paying": "Paying customers",
+        "payingDetail": "{pro} Pro · {premium} Premium",
+        "revenue": "Estimated monthly revenue",
+        "revenueDetail": "Active plans × monthly price",
+        "qrCodes": "QR codes",
+        "qrDetail": "{static} static · {dynamic} dynamic",
+        "scans": "Scans (7 days)",
+        "scansDetail": "{n} in total"
+      },
+      "deleteDialog": {
+        "title": "Delete {email}'s account?",
+        "description": "The account, its {n} QR codes and all statistics are permanently deleted. Printed dynamic QR codes stop working. This cannot be undone.",
+        "confirmLabel": "Type the email to confirm",
+        "confirm": "Delete permanently",
+        "cancel": "Cancel",
+        "success": "Account deleted.",
+        "error": "Could not delete the account."
       }
     },
     "About": {

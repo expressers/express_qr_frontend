@@ -58,4 +58,5 @@ export {
   type ManagedPlan,
   type ManagedStatus,
   type PlanPeriodDays,
+  type AdminOverview,
 } from "./adminService";

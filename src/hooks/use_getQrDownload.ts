@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { qrCodeService, type QrFormat } from "@/service/api";
+import { qrCodeService, type PublicQrInput, type QrFormat } from "@/service/api";
 import { getErrorMessage } from "@/utils";
 import { useLang } from "./use_Lang";
 
 /** Anónimo usa o conteúdo; autenticado usa o id do QR guardado. */
-export type QrDownloadSource = { content: string } | { id: string; slug?: string | null };
+export type QrDownloadSource = PublicQrInput | { id: string; slug?: string | null };
 
 /** Nome usado quando o servidor não envia (ou o CORS esconde) `Content-Disposition`. */
 function fallbackFilename(source: QrDownloadSource, format: QrFormat): string {
@@ -36,7 +36,7 @@ function useGetQrDownload() {
       const { blob, filename } =
         "id" in source
           ? await qrCodeService.download(source.id, format)
-          : await qrCodeService.downloadPublic({ content: source.content, format });
+          : await qrCodeService.downloadPublic({ ...source, format });
       saveBlob(blob, filename ?? fallbackFilename(source, format));
       toast.success(t.downloadSuccess);
     } catch (error) {
