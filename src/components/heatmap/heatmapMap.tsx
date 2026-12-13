@@ -40,7 +40,7 @@ function HeatmapMap({ points, label, scansLabel, dark }: HeatmapMapProps) {
       maxZoom: 12,
       className: "expressqr-tiles",
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · Localização: <a href="https://db-ip.com" target="_blank" rel="noreferrer">DB-IP</a>',
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · IP geo: <a href="https://db-ip.com" target="_blank" rel="noreferrer">DB-IP</a>',
     }).addTo(instance);
     instance.attributionControl.setPrefix(false);
     map.current = instance;
