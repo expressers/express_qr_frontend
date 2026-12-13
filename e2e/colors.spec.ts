@@ -48,7 +48,7 @@ test.describe("QR design", () => {
     // Low contrast (#777777 on white = 4.48:1) is flagged and blocks saving.
     await front.fill("#777777");
     await expect(page.getByText(/não contrasta o suficiente/)).toBeVisible();
-    const submit = page.getByRole("button", { name: "Gerar QR Code" });
+    const submit = page.getByRole("button", { name: "Gerar código QR" });
     await expect(submit).toBeDisabled();
 
     await front.fill("#112233");
@@ -80,7 +80,7 @@ test.describe("QR design", () => {
     await page.getByRole("radio", { name: "Pontos" }).click();
     await page.getByRole("tab", { name: "Moldura" }).click();
     await page.getByRole("radio", { name: "Faixa em baixo" }).click();
-    await page.getByRole("button", { name: "Gerar QR Code" }).click();
+    await page.getByRole("button", { name: "Gerar código QR" }).click();
 
     await expect.poll(() => created).not.toBeNull();
     expect(created?.design).toEqual({
@@ -108,7 +108,7 @@ test.describe("QR design", () => {
     await page.getByRole("radio", { name: "Texto" }).click();
     await page.getByLabel("Texto", { exact: true }).fill("hello");
     await page.getByLabel("Título").fill("Cartaz");
-    await page.getByRole("button", { name: "Gerar QR Code" }).click();
+    await page.getByRole("button", { name: "Gerar código QR" }).click();
     await expect.poll(() => created).not.toBeNull();
     expect(created).not.toHaveProperty("design");
     expect(created).toMatchObject({ contentType: "TEXT", content: { text: "hello" } });
@@ -129,15 +129,15 @@ test.describe("QR design", () => {
 
     await page.goto("/dashboard/qrcode-generator");
     await page.getByRole("radio", { name: "Wi-Fi" }).click();
-    await expect(page.getByText(/só existe como QR estático/)).toBeVisible();
+    await expect(page.getByText(/só existe como código QR estático/)).toBeVisible();
     await page.getByLabel("Título").fill("Rede do escritório");
     await page.getByLabel("Nome da rede (SSID)").fill("Escritorio");
-    await page.getByRole("button", { name: "Gerar QR Code" }).click();
+    await page.getByRole("button", { name: "Gerar código QR" }).click();
     await expect(page.getByText("A password é obrigatória numa rede protegida.")).toBeVisible();
     expect(created).toBeNull();
 
     await page.getByLabel("Password da rede").fill("segredo123");
-    await page.getByRole("button", { name: "Gerar QR Code" }).click();
+    await page.getByRole("button", { name: "Gerar código QR" }).click();
     await expect.poll(() => created).not.toBeNull();
     expect(created).toMatchObject({
       type: "STATIC",

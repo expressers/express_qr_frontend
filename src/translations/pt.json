@@ -1,36 +1,36 @@
 {
   "components": {
     "FormGeneratorQrc": {
-      "title": "Gerador de QR Code",
-      "description": "Crie o seu QR Code de forma rápida e simples.",
+      "title": "Gerador de código QR",
+      "description": "Crie o seu código QR de forma rápida e simples.",
       "placeholder": "Cole aqui o seu link",
       "button": "Gerar",
       "formatsLabel": "Formatos",
       "typesLabel": "Tipos",
       "typeLink": "Link",
-      "readyTitle": "O seu QR code está pronto",
+      "readyTitle": "O seu código QR está pronto",
       "readyDescription": "Leia-o com o telemóvel para confirmar que funciona.",
       "formatPlaceholder": "Formato",
-      "imageAlt": "QR code gerado",
+      "imageAlt": "Código QR gerado",
       "download": "Transferir",
       "downloadSuccess": "Transferência concluída.",
-      "downloadError": "Não foi possível transferir o QR code.",
-      "success": "QR code criado.",
-      "error": "Não foi possível criar o QR code.",
+      "downloadError": "Não foi possível transferir o código QR.",
+      "success": "Código QR criado.",
+      "error": "Não foi possível criar o código QR.",
       "validation": {
-        "required": "Indique o conteúdo do QR code.",
+        "required": "Indique o conteúdo do código QR.",
         "tooLong": "O conteúdo não pode ter mais de 2000 caracteres."
       },
       "urlLabel": "Link de destino",
       "typeText": "Texto",
       "typeWifi": "Wi-Fi",
       "soon": "Em breve",
-      "empty": "O seu QR code aparece aqui.",
+      "empty": "O seu código QR aparece aqui.",
       "saveToAccount": "Guardar na conta",
       "accountTypes": "Para {types}, crie uma conta grátis.",
       "accountTypesCta": "Criar conta",
       "ctaTitle": "Imprimiu e o link mudou?",
-      "ctaBody": "Com uma conta grátis o QR passa a ser dinâmico: muda o destino depois de impresso e vê quantas pessoas o leram.",
+      "ctaBody": "Com uma conta grátis o código QR passa a ser dinâmico: muda o destino depois de impresso e vê quantas pessoas o leram.",
       "ctaButton": "Criar conta grátis"
     },
     "UserMenu": {
@@ -58,8 +58,8 @@
       "brand": "ExpressQR",
       "menu": {
         "dashboard": "Painel",
-        "myQrcodes": "Os meus QR codes",
-        "createQrcodes": "Criar QR Codes",
+        "myQrcodes": "Os meus códigos QR",
+        "createQrcodes": "Criar códigos QR",
         "settings": "Configurações",
         "subscription": "Subscrição",
         "reports": "Estatística",
@@ -72,7 +72,7 @@
         "adminAudit": "Auditoria"
       },
       "menuShort": {
-        "myQrcodes": "QR codes",
+        "myQrcodes": "Códigos QR",
         "admin": "Admin",
         "settings": "Definições"
       },
@@ -83,7 +83,7 @@
       }
     },
     "CreateQrcode": {
-      "title": "Criar QR code",
+      "title": "Criar código QR",
       "description": "Preenche os campos abaixo para criar o teu código QR personalizado.",
       "select": {
         "label": "Tipos",
@@ -91,7 +91,7 @@
         "urlLabel": "Tipos da URL",
         "static": "Estático",
         "dynamic": "Dinâmico",
-        "fieldLabel": "Tipo de QR code",
+        "fieldLabel": "Tipo de código QR",
         "staticHint": "O destino fica gravado na imagem e não pode ser mudado.",
         "dynamicHint": "Aponta para um endereço curto. Pode mudar o destino e acompanhar as leituras."
       },
@@ -107,7 +107,7 @@
         "descriptionPlaceholder": "Digita a descrição"
       },
       "button": {
-        "generate": "Gerar QR Code"
+        "generate": "Gerar código QR"
       },
       "validation": {
         "requiredType": "O tipo é obrigatório",
@@ -115,8 +115,8 @@
         "minTitle": "O título deve conter no mínimo 3 caracteres",
         "requiredUrl": "A URL é obrigatória",
         "invalidUrl": "Digite uma URL válida",
-        "toastSucces": "QR code criado.",
-        "toastError": "Não foi possível criar o QR code.",
+        "toastSucces": "Código QR criado.",
+        "toastError": "Não foi possível criar o código QR.",
         "execeedeLim": "Atingiu o limite do seu plano.",
         "btnAction": "Pedir upgrade",
         "maxTitle": "O título pode ter no máximo 120 caracteres",
@@ -130,23 +130,23 @@
         "limitReached": "Limite atingido",
         "upgrade": "Pedir upgrade"
       },
-      "cta": "Novo QR code",
-      "subtitle": "Escolha o tipo, indique o destino e gere o QR code.",
+      "cta": "Novo código QR",
+      "subtitle": "Escolha o tipo, indique o destino e gere o código QR.",
       "preview": {
         "title": "Pré-visualização",
-        "empty": "O QR code aparece aqui depois de o gerar.",
+        "empty": "O código QR aparece aqui depois de o gerar.",
         "untitled": "Sem título",
         "destination": "Destino",
         "download": "Transferir",
         "view": "Ver na lista",
         "liveStatic": "Pré-visualização em direto. A imagem do servidor é a versão final.",
         "liveDynamic": "Pré-visualização. O endereço curto final é atribuído ao guardar.",
-        "liveSample": "Exemplo. O QR muda à medida que escreve.",
+        "liveSample": "Exemplo. O código QR muda à medida que escreve.",
         "failed": "Não foi possível desenhar a pré-visualização."
       },
       "colors": {
         "title": "Cores",
-        "description": "Cor dos módulos e do fundo. Mantenha contraste suficiente para o QR ser lido.",
+        "description": "Cor dos módulos e do fundo. Mantenha contraste suficiente para o código QR ser lido.",
         "dark": "Frente",
         "light": "Fundo",
         "pickerLabel": "Escolher a cor de {name}",
@@ -169,38 +169,38 @@
       "download": "Transferir",
       "edit": "Editar",
       "delete": "Apagar",
-      "deleteTitle": "Apagar este QR code?",
+      "deleteTitle": "Apagar este código QR?",
       "deleteDescription": "\"{title}\" será apagado de forma permanente. Se for dinâmico, deixa de redireccionar.",
       "cancel": "Cancelar",
       "confirmDelete": "Apagar",
-      "deleteSuccess": "QR code apagado.",
-      "deleteError": "Não foi possível apagar o QR code.",
+      "deleteSuccess": "Código QR apagado.",
+      "deleteError": "Não foi possível apagar o código QR.",
       "active": "Activo",
       "typeStatic": "Estático",
       "typeDynamic": "Dinâmico",
       "actions": "Ações de {title}",
       "staticLocked": {
-        "title": "Este QR code não pode ser editado",
-        "why": "É um QR code estático: o conteúdo está gravado na própria imagem. As cópias já impressas ou partilhadas mostrariam sempre o conteúdo antigo, por isso não deixamos alterá-lo.",
-        "howTo": "Para um QR code que possa mudar de destino depois de impresso, crie um QR code dinâmico.",
+        "title": "Este código QR não pode ser editado",
+        "why": "É um código QR estático: o conteúdo está gravado na própria imagem. As cópias já impressas ou partilhadas mostrariam sempre o conteúdo antigo, por isso não deixamos alterá-lo.",
+        "howTo": "Para um código QR que possa mudar de destino depois de impresso, crie um código QR dinâmico.",
         "close": "Entendi",
-        "createDynamic": "Criar QR dinâmico",
-        "pageBack": "Voltar aos meus QR codes"
+        "createDynamic": "Criar código QR dinâmico",
+        "pageBack": "Voltar aos meus códigos QR"
       }
     },
     "Search": {
       "label": "Pesquisar",
-      "field": "Pesquisar QR codes e páginas",
+      "field": "Pesquisar códigos QR e páginas",
       "placeholder": "Escreva para pesquisar…",
       "empty": "Nenhum resultado para \"{query}\".",
       "page": "Página",
-      "qrcode": "QR code",
-      "hint": "Escreva o nome de um QR code ou de uma página.",
+      "qrcode": "Código QR",
+      "hint": "Escreva o nome de um código QR ou de uma página.",
       "loading": "A carregar…",
       "title": "Pesquisa"
     },
     "AuthShell": {
-      "tagline": "Crie, partilhe e acompanhe os seus QR codes.",
+      "tagline": "Crie, partilhe e acompanhe os seus códigos QR.",
       "showPassword": "Mostrar senha",
       "hidePassword": "Esconder senha"
     },
@@ -209,8 +209,8 @@
       "retry": "Tentar de novo"
     },
     "QrContent": {
-      "typeLabel": "O que o QR abre",
-      "dynamicUnavailable": "Este tipo só existe como QR estático: o conteúdo fica gravado na imagem.",
+      "typeLabel": "O que o código QR abre",
+      "dynamicUnavailable": "Este tipo só existe como código QR estático: o conteúdo fica gravado na imagem.",
       "types": {
         "URL": {
           "label": "Link",
@@ -259,7 +259,7 @@
         "phone": "Número de telefone",
         "phonePlaceholder": "+244 923 000 000",
         "message": "Mensagem",
-        "messagePlaceholder": "Olá! Vi o vosso QR code…",
+        "messagePlaceholder": "Olá! Vi o vosso código QR…",
         "ssid": "Nome da rede (SSID)",
         "password": "Password da rede",
         "encryption": "Segurança",
@@ -278,7 +278,7 @@
         "address": "Morada",
         "note": "Nota",
         "text": "Texto",
-        "textPlaceholder": "Escreva a mensagem que aparece ao ler o QR",
+        "textPlaceholder": "Escreva a mensagem que aparece ao ler o código QR",
         "to": "Para",
         "subject": "Assunto",
         "body": "Mensagem",
@@ -308,7 +308,7 @@
         "invalidNumber": "Valor inválido.",
         "passwordRequired": "A password é obrigatória numa rede protegida.",
         "endBeforeStart": "O fim tem de ser depois do início.",
-        "tooDense": "Conteúdo demasiado longo para um QR code."
+        "tooDense": "Conteúdo demasiado longo para um código QR."
       }
     },
     "QrDesign": {
@@ -345,7 +345,7 @@
       "logoUpload": "Carregar logótipo",
       "logoReplace": "Trocar",
       "logoRemove": "Remover",
-      "logoHint": "PNG, JPEG ou WebP até 512 KB. Fica no centro do QR, que passa a usar a correção de erros máxima.",
+      "logoHint": "PNG, JPEG ou WebP até 512 KB. Fica no centro do código QR, que passa a usar a correção de erros máxima.",
       "logoSize": "Tamanho",
       "logoTooBig": "O ficheiro tem mais de 512 KB.",
       "logoType": "Use PNG, JPEG ou WebP.",
@@ -379,9 +379,9 @@
       "delete": "Apagar pasta",
       "save": "Guardar",
       "cancel": "Cancelar",
-      "deleteConfirm": "Apagar a pasta “{name}”? Os QR codes ficam sem pasta.",
+      "deleteConfirm": "Apagar a pasta “{name}”? Os códigos QR ficam sem pasta.",
       "empty": "Ainda não tem pastas.",
-      "count": "{count} QR",
+      "count": "{count} códigos QR",
       "taken": "Já existe uma pasta com esse nome.",
       "created": "Pasta criada.",
       "deleted": "Pasta apagada.",
@@ -418,25 +418,25 @@
   },
   "pages": {
     "dashboard": {
-      "totalQrcodes": "Total de QR codes",
-      "myQrcodes": "Os meus QR codes",
+      "totalQrcodes": "Total de códigos QR",
+      "myQrcodes": "Os meus códigos QR",
       "viewAll": "Ver todos",
       "noTitle": "Sem título",
       "noLink": "Sem link",
-      "staticUsage": "QR estáticos",
-      "dynamicUsage": "QR dinâmicos",
+      "staticUsage": "Códigos QR estáticos",
+      "dynamicUsage": "Códigos QR dinâmicos",
       "title": "Painel",
-      "subtitle": "O estado da sua conta e os QR codes mais recentes.",
+      "subtitle": "O estado da sua conta e os códigos QR mais recentes.",
       "recent": "Mais recentes",
-      "emptyTitle": "Ainda não tem QR codes",
+      "emptyTitle": "Ainda não tem códigos QR",
       "emptyBody": "Crie o primeiro e acompanhe aqui as leituras.",
-      "emptyCta": "Criar o primeiro QR code",
-      "loadError": "Não foi possível carregar os QR codes.",
+      "emptyCta": "Criar o primeiro código QR",
+      "loadError": "Não foi possível carregar os códigos QR.",
       "retry": "Tentar de novo"
     },
     "SignIn": {
       "welcome": "Bem-vindo de volta",
-      "subtitle": "Entre para começar a criar QR Codes incríveis.",
+      "subtitle": "Entre para começar a criar códigos QR incríveis.",
       "email": "Email",
       "emailPlaceholder": "nome@exemplo.com",
       "password": "Senha",
@@ -465,7 +465,7 @@
     },
     "SignUp": {
       "title": "Criar Conta",
-      "subtitle": "Registe-se para começar a criar QR codes.",
+      "subtitle": "Registe-se para começar a criar códigos QR.",
       "firstName": "Primeiro Nome",
       "firstNamePlaceholder": "O seu primeiro nome",
       "lastName": "Último Nome",
@@ -506,10 +506,10 @@
       "manualNotice": "Os pagamentos online ainda não estão disponíveis. Peça o upgrade e a nossa equipa activa o plano manualmente.",
       "cta": "Pedir upgrade",
       "startFree": "Criar conta grátis",
-      "staticLimit": "{n} QR codes estáticos",
-      "dynamicLimit": "{n} QR codes dinâmicos (destino editável)",
-      "unlimitedStatic": "QR codes estáticos ilimitados",
-      "unlimitedDynamic": "QR codes dinâmicos ilimitados",
+      "staticLimit": "{n} códigos QR estáticos",
+      "dynamicLimit": "{n} códigos QR dinâmicos (destino editável)",
+      "unlimitedStatic": "Códigos QR estáticos ilimitados",
+      "unlimitedDynamic": "Códigos QR dinâmicos ilimitados",
       "analyticsBasic": "Estatísticas básicas: total de leituras e série diária",
       "analyticsFull": "Estatísticas completas: série diária, dispositivos e origem",
       "windowDays": "Histórico de leituras: {n} dias",
@@ -528,9 +528,9 @@
       "perMonth": "/mês",
       "perYear": "/ano",
       "annualNote": "Equivale a {monthly} por mês, cobrado uma vez por ano.",
-      "heatmap": "Mapa de calor: onde os seus QR são lidos",
-      "staticLimitOne": "{n} QR code estático",
-      "dynamicLimitOne": "{n} QR code dinâmico (destino editável)",
+      "heatmap": "Mapa de calor: onde os seus códigos QR são lidos",
+      "staticLimitOne": "{n} código QR estático",
+      "dynamicLimitOne": "{n} código QR dinâmico (destino editável)",
       "save": "poupa {n}%",
       "currencyLabel": "Moeda",
       "currencyAoa": "Kwanzas",
@@ -658,21 +658,21 @@
       "resendError": "Não foi possível reenviar o email."
     },
     "MyQrcodes": {
-      "title": "Os meus QR codes",
+      "title": "Os meus códigos QR",
       "filter": "Filtrar por status",
       "all": "Todos",
       "active": "Activo",
       "inactive": "Inactivo",
-      "noQr": "Ainda não tem QR codes.",
+      "noQr": "Ainda não tem códigos QR.",
       "total": "Total: {total}",
-      "loadError": "Não foi possível carregar os QR codes.",
+      "loadError": "Não foi possível carregar os códigos QR.",
       "noTitle": "Sem título",
       "noLink": "Sem link",
-      "noQrFiltered": "Nenhum QR code corresponde a este filtro.",
+      "noQrFiltered": "Nenhum código QR corresponde a este filtro.",
       "clearFilter": "Ver todos",
-      "subtitle": "Pesquise, filtre, transfira ou edite os seus QR codes.",
-      "search": "Pesquisar QR codes",
-      "colQr": "QR code",
+      "subtitle": "Pesquise, filtre, transfira ou edite os seus códigos QR.",
+      "search": "Pesquisar códigos QR",
+      "colQr": "Código QR",
       "colCreated": "Criado",
       "colStatus": "Estado",
       "colScans": "Leituras",
@@ -706,7 +706,7 @@
       "resendLink": "Pedir novo email de verificação"
     },
     "QrcodeEdit": {
-      "editQrCode": "Editar QR code",
+      "editQrCode": "Editar código QR",
       "static": "Estático",
       "dynamic": "Dinâmico",
       "title": "Título",
@@ -720,17 +720,17 @@
       "save": "Guardar",
       "type": "Tipo",
       "typeHint": "O tipo não pode ser alterado depois de criado.",
-      "linkHint": "Mudar o destino não altera a imagem: o QR impresso continua válido.",
+      "linkHint": "Mudar o destino não altera a imagem: o código QR impresso continua válido.",
       "content": "Conteúdo",
       "activeLabel": "Activo",
-      "activeHint": "Um QR inactivo deixa de redireccionar e mostra \"não encontrado\".",
+      "activeHint": "Um código QR inactivo deixa de redireccionar e mostra \"não encontrado\".",
       "tagsHint": "Separe as tags por vírgulas.",
       "cancel": "Cancelar",
       "delete": "Apagar",
-      "back": "Voltar aos meus QR codes",
-      "notFound": "QR code não encontrado.",
-      "toastSuccess": "QR code actualizado.",
-      "toastError": "Não foi possível actualizar o QR code.",
+      "back": "Voltar aos meus códigos QR",
+      "notFound": "Código QR não encontrado.",
+      "toastSuccess": "Código QR actualizado.",
+      "toastError": "Não foi possível actualizar o código QR.",
       "validation": {
         "requiredLink": "O URL de destino é obrigatório",
         "invalidLink": "Indique um URL válido (https://…)",
@@ -740,12 +740,12 @@
         "requiredTitle": "O título é obrigatório",
         "minTitle": "O título deve conter no mínimo 3 caracteres"
       },
-      "dangerTitle": "Apagar QR code",
-      "dangerBody": "Esta ação é permanente. Se o QR for dinâmico, deixa de redireccionar.",
-      "backShort": "Os meus QR codes",
-      "errorTitle": "Não foi possível abrir o QR code",
+      "dangerTitle": "Apagar código QR",
+      "dangerBody": "Esta ação é permanente. Se o código QR for dinâmico, deixa de redireccionar.",
+      "backShort": "Os meus códigos QR",
+      "errorTitle": "Não foi possível abrir o código QR",
       "retry": "Tentar de novo",
-      "staticNote": "O conteúdo está gravado na imagem. Para o mudar, crie um novo QR code."
+      "staticNote": "O conteúdo está gravado na imagem. Para o mudar, crie um novo código QR."
     },
     "Subscription": {
       "title": "Subscrição",
@@ -768,8 +768,8 @@
       },
       "unlimited": "Ilimitado",
       "footer": {
-        "limited": "* Os limites contam o total de QR codes guardados, não uma quota mensal.",
-        "unlimited": "* \"Ilimitado\" significa que o seu plano não tem limite para este tipo de QR code."
+        "limited": "* Os limites contam o total de códigos QR guardados, não uma quota mensal.",
+        "unlimited": "* \"Ilimitado\" significa que o seu plano não tem limite para este tipo de código QR."
       },
       "currentPlan": "Plano atual",
       "usageTitle": "Utilização",
@@ -796,24 +796,24 @@
     },
     "Statistic": {
       "title": "Estatísticas",
-      "allQrCodes": "Todos os QR codes",
-      "selectQr": "Escolher QR code",
+      "allQrCodes": "Todos os códigos QR",
+      "selectQr": "Escolher código QR",
       "range": "Período",
       "lastDays": "Últimos {n} dias",
       "totalScans": "Leituras totais",
       "scansInWindow": "Leituras no período",
       "scansLast24h": "Últimas 24 horas",
-      "totalQrCodes": "QR codes",
+      "totalQrCodes": "Códigos QR",
       "seriesTitle": "Leituras por dia",
       "scans": "Leituras",
       "byDevice": "Por dispositivo",
       "byReferrer": "Por origem",
-      "topQrCodes": "QR codes mais lidos",
+      "topQrCodes": "Códigos QR mais lidos",
       "noData": "Ainda não há leituras neste período.",
       "basicNotice": "O seu plano inclui estatísticas básicas. Os planos Pro e Premium mostram também dispositivos e origem das leituras.",
       "loadError": "Não foi possível carregar as estatísticas.",
       "direct": "Directo",
-      "loadMore": "Carregar mais QR codes ({loaded}/{total})",
+      "loadMore": "Carregar mais códigos QR ({loaded}/{total})",
       "daysShort": "{n} dias",
       "windowLimit": "O seu plano guarda até {n} dias de histórico.",
       "tableView": "Ver como tabela",
@@ -823,19 +823,19 @@
       "byCountry": "Por país",
       "noCountry": "Ainda sem leituras com país conhecido.",
       "heatmapTitle": "Mapa de calor",
-      "heatmapDesc": "Onde os seus QR codes são lidos. A localização é aproximada, ao nível da cidade.",
+      "heatmapDesc": "Onde os seus códigos QR são lidos. A localização é aproximada, ao nível da cidade.",
       "heatmapLabel": "Mapa de calor das leituras",
       "heatmapEmpty": "Ainda não há leituras com localização neste período.",
       "heatmapUnlocated": "{n} leituras antigas sem localização precisa (só o país).",
       "byRegion": "Por região",
       "byCity": "Por cidade",
-      "heatmapLocked": "O mapa de calor mostra onde os seus QR codes são lidos, por cidade e região. Está incluído nos planos Pro e Premium.",
+      "heatmapLocked": "O mapa de calor mostra onde os seus códigos QR são lidos, por cidade e região. Está incluído nos planos Pro e Premium.",
       "heatmapLockedCta": "Ver planos"
     },
     "Settings": {
       "profileDesc": "Os seus dados de conta.",
       "securityDesc": "Altere a senha da conta.",
-      "dangerDesc": "Apagar a conta remove permanentemente os seus QR codes e estatísticas.",
+      "dangerDesc": "Apagar a conta remove permanentemente os seus códigos QR e estatísticas.",
       "confirmWord": "ELIMINAR",
       "confirmLabel": "Escreva {word} para confirmar",
       "deleteAction": "Apagar conta",
@@ -887,16 +887,16 @@
       },
       "redirect": {
         "loadingTitle": "A redirecionar",
-        "loadingText": "A abrir o destino do QR code.",
-        "errorTitle": "QR Code não encontrado",
-        "errorText": "Este QR code pode ter sido removido ou desativado.",
+        "loadingText": "A abrir o destino do código QR.",
+        "errorTitle": "Código QR não encontrado",
+        "errorText": "Este código QR pode ter sido removido ou desativado.",
         "action": "Ir para o início"
       }
     },
     "Home": {
-      "title": "QR codes que não expiram.",
-      "subtitle": "Link, texto, Wi-Fi, WhatsApp, email ou chamada: gere o QR code e transfira-o em PNG, SVG ou PDF. Sem registo.",
-      "accountNote": "QR codes dinâmicos, editáveis e com estatísticas de leituras precisam de conta.",
+      "title": "Códigos QR que não expiram.",
+      "subtitle": "Link, texto, Wi-Fi, WhatsApp, email ou chamada: gere o código QR e transfira-o em PNG, SVG ou PDF. Sem registo.",
+      "accountNote": "Códigos QR dinâmicos, editáveis e com estatísticas de leituras precisam de conta.",
       "accountCta": "Criar conta"
     },
     "ConfirmEmail": {
@@ -962,7 +962,7 @@
           "plan": "Plano",
           "ends": "Termina",
           "actions": "Acções",
-          "qr": "QR codes",
+          "qr": "Códigos QR",
           "scans": "Leituras 30d",
           "joined": "Registo",
           "lastAccess": "Último acesso"
@@ -1018,14 +1018,14 @@
         "payingDetail": "{pro} Pro · {premium} Premium",
         "revenue": "Receita mensal estimada",
         "revenueDetail": "Planos activos × preço mensal",
-        "qrCodes": "QR codes",
+        "qrCodes": "Códigos QR",
         "qrDetail": "{static} estáticos · {dynamic} dinâmicos",
         "scans": "Leituras (7 dias)",
         "scansDetail": "{n} no total"
       },
       "deleteDialog": {
         "title": "Eliminar a conta de {email}?",
-        "description": "A conta, os {n} QR codes e todas as estatísticas são apagados de forma permanente. Os QR dinâmicos impressos deixam de funcionar. Esta acção não se pode desfazer.",
+        "description": "A conta, os {n} códigos QR e todas as estatísticas são apagados de forma permanente. Os códigos QR dinâmicos impressos deixam de funcionar. Esta acção não se pode desfazer.",
         "confirmLabel": "Escreva o email para confirmar",
         "confirm": "Eliminar definitivamente",
         "cancel": "Cancelar",
@@ -1043,15 +1043,15 @@
         "priceAoa": "Preço mensal (Kz)",
         "priceUsd": "Preço mensal (US$)",
         "annualHint": "Anual (10 meses): {aoa} · {usd}",
-        "maxStatic": "QR codes estáticos",
-        "maxDynamic": "QR codes dinâmicos",
+        "maxStatic": "Códigos QR estáticos",
+        "maxDynamic": "Códigos QR dinâmicos",
         "unlimited": "Ilimitado",
         "historyDays": "Histórico de leituras (dias)",
         "features": "Funcionalidades",
         "featureLabels": {
           "analyticsFull": "Estatísticas completas",
           "customColors": "Cores personalizadas",
-          "customLogo": "Logótipo no QR",
+          "customLogo": "Logótipo no código QR",
           "heatmap": "Mapa de calor",
           "prioritySupport": "Suporte prioritário"
         },
@@ -1156,13 +1156,13 @@
     },
     "About": {
       "title": "Sobre o {brand}",
-      "intro": "O {brand} gera QR codes a partir de um link ou de um texto e deixa transferi-los em PNG, SVG e PDF, sem marca de água. Um QR estático pode ser gerado sem criar conta.",
+      "intro": "O {brand} gera códigos QR a partir de um link ou de um texto e deixa transferi-los em PNG, SVG e PDF, sem marca de água. Um código QR estático pode ser gerado sem criar conta.",
       "kinds": {
         "title": "Estático ou dinâmico",
         "static": "Estático",
         "staticBody": "O conteúdo fica gravado na própria imagem. Nunca expira nem depende de nós, mas não se pode alterar depois de impresso.",
         "dynamic": "Dinâmico",
-        "dynamicBody": "O QR aponta para um endereço curto nosso, que reencaminha para o seu destino. Pode mudar o destino sem reimprimir e ver quantas leituras teve. Precisa de conta."
+        "dynamicBody": "O código QR aponta para um endereço curto nosso, que reencaminha para o seu destino. Pode mudar o destino sem reimprimir e ver quantas leituras teve. Precisa de conta."
       },
       "plans": {
         "title": "Planos",
@@ -1171,9 +1171,9 @@
       },
       "privacy": {
         "title": "Privacidade",
-        "body": "Cada leitura de um QR dinâmico guarda a data, o dispositivo e a origem da leitura. O endereço IP é guardado truncado: nos IPv4 o último bloco passa a 0 (por exemplo 203.0.113.0) e nos IPv6 só fica o prefixo /48. Não guardamos o IP completo.",
+        "body": "Cada leitura de um código QR dinâmico guarda a data, o dispositivo e a origem da leitura. O endereço IP é guardado truncado: nos IPv4 o último bloco passa a 0 (por exemplo 203.0.113.0) e nos IPv6 só fica o prefixo /48. Não guardamos o IP completo.",
         "retentionTitle": "Retenção das leituras",
-        "retentionBody": "As leituras mais antigas do que o histórico do plano do dono do QR são apagadas automaticamente, todos os dias.",
+        "retentionBody": "As leituras mais antigas do que o histórico do plano do dono do código QR são apagadas automaticamente, todos os dias.",
         "retentionDays": "{n} dias",
         "retentionUnknown": "Os prazos de cada plano estão na página de planos."
       },
@@ -1190,13 +1190,13 @@
     "INVALID_OR_EXPIRED_TOKEN": "O link é inválido ou expirou. Peça um novo.",
     "INVALID_TOKEN": "O link é inválido ou expirou. Peça um novo.",
     "TOKEN_EXPIRED": "O link é inválido ou expirou. Peça um novo.",
-    "PLAN_LIMIT_EXCEEDED": "Atingiu o limite do seu plano para este tipo de QR code.",
+    "PLAN_LIMIT_EXCEEDED": "Atingiu o limite do seu plano para este tipo de código QR.",
     "FEATURE_NOT_AVAILABLE": "Esta funcionalidade não está incluída no seu plano.",
     "RATE_LIMITED": "Demasiados pedidos. Aguarde um momento e tente novamente.",
     "RATE_LIMIT_EXCEEDED": "Demasiados pedidos. Aguarde um momento e tente novamente.",
     "VALIDATION_ERROR": "Há dados inválidos. Reveja o formulário.",
     "CONTENT_TOO_LONG": "O conteúdo não pode ter mais de 2000 caracteres.",
-    "QR_CODE_NOT_FOUND": "QR code não encontrado.",
+    "QR_CODE_NOT_FOUND": "Código QR não encontrado.",
     "NOT_FOUND": "Não encontrado.",
     "FORBIDDEN": "Não tem permissão para esta operação.",
     "ACCESS_DENIED": "Não tem permissão para esta operação.",
@@ -1210,6 +1210,6 @@
     "FOLDER_NOT_FOUND": "Esta pasta já não existe.",
     "FOLDER_NAME_TAKEN": "Já existe uma pasta com esse nome.",
     "FOLDER_LIMIT_EXCEEDED": "Atingiu o máximo de pastas.",
-    "STATIC_QR_NOT_EDITABLE": "Os QR codes estáticos não podem ser editados: o conteúdo está gravado na imagem."
+    "STATIC_QR_NOT_EDITABLE": "Os códigos QR estáticos não podem ser editados: o conteúdo está gravado na imagem."
   }
 }

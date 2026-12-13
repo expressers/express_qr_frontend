@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useLang } from "@/hooks";
 import { cn } from "@/lib/utils";
 
-/** Atalho tracejado "Novo QR code", usado no fim das listas e nos estados vazios. */
+/** Atalho tracejado "Novo código QR", usado no fim das listas e nos estados vazios. */
 function CreateQrcode({ className }: { className?: string }) {
   const { translations } = useLang();
   const t = translations.components.CreateQrcode;

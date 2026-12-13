@@ -63,9 +63,9 @@ const PRIVACY: Record<"pt" | "en", LegalCopy> = {
             <ul>
               <li>Conta: nome, email, telefone (opcional), foto de perfil (opcional), idioma preferido e senha guardada só em forma cifrada (hash).</li>
               <li>Login com Google: nome, email e identificador da conta Google. Não recebemos a sua senha do Google.</li>
-              <li>Conteúdo dos QR codes que cria (links, textos, dados de Wi-Fi, contactos, eventos, ficheiros carregados) e o design escolhido.</li>
+              <li>Conteúdo dos códigos QR que cria (links, textos, dados de Wi-Fi, contactos, eventos, ficheiros carregados) e o design escolhido.</li>
               <li>
-                Leituras dos QR dinâmicos: data e hora, tipo de dispositivo e navegador, origem, e uma localização aproximada
+                Leituras dos códigos QR dinâmicos: data e hora, tipo de dispositivo e navegador, origem, e uma localização aproximada
                 (país, região e cidade) obtida a partir do endereço IP. O endereço IP é truncado antes de ser guardado (IPv4 /24,
                 IPv6 /48): nunca guardamos o endereço completo de quem lê.
               </li>
@@ -73,7 +73,7 @@ const PRIVACY: Record<"pt" | "en", LegalCopy> = {
               <li>Estatísticas de utilização do site (páginas visitadas, tipo de dispositivo, país), através do Google Analytics.</li>
               <li>Registos técnicos e de segurança (por exemplo, tentativas de login), para proteger o serviço.</li>
             </ul>
-            <p>O gerador sem conta da página inicial não guarda o conteúdo dos QR codes no servidor.</p>
+            <p>O gerador sem conta da página inicial não guarda o conteúdo dos códigos QR no servidor.</p>
           </>
         ),
       },
@@ -82,7 +82,7 @@ const PRIVACY: Record<"pt" | "en", LegalCopy> = {
         body: (
           <>
             <ul>
-              <li>Prestar o serviço: criar, guardar, redireccionar e mostrar estatísticas dos seus QR codes.</li>
+              <li>Prestar o serviço: criar, guardar, redireccionar e mostrar estatísticas dos seus códigos QR.</li>
               <li>Gerir a conta e o plano, processar pagamentos e enviar emails de serviço (confirmação, recuperação de senha, avisos de plano e de segurança).</li>
               <li>Perceber como o site é usado, para o melhorar.</li>
               <li>Prevenir abusos, fraude e utilizações ilícitas, e cumprir obrigações legais.</li>
@@ -95,7 +95,7 @@ const PRIVACY: Record<"pt" | "en", LegalCopy> = {
         heading: "4. Durante quanto tempo",
         body: (
           <ul>
-            <li>Dados da conta, QR codes e ficheiros: enquanto a conta existir. Ao eliminar a conta, são apagados de imediato.</li>
+            <li>Dados da conta, códigos QR e ficheiros: enquanto a conta existir. Ao eliminar a conta, são apagados de imediato.</li>
             <li>Leituras: 7 dias no plano Free, 30 dias no Pro e 60 dias no Premium. Depois disso são apagadas automaticamente.</li>
             <li>Registos de pagamento: o tempo exigido pela lei fiscal e comercial.</li>
             <li>Registos de segurança e notificações: por um período limitado, apenas o necessário para proteger o serviço.</li>
@@ -109,7 +109,7 @@ const PRIVACY: Record<"pt" | "en", LegalCopy> = {
             <p>Usamos fornecedores que tratam dados apenas em nosso nome e para prestar o serviço:</p>
             <ul>
               <li>Alojamento da aplicação, da base de dados e dos ficheiros em servidor virtual dedicado (VPS).</li>
-              <li>Vercel (entrega do site e redireccionamento dos QR codes).</li>
+              <li>Vercel (entrega do site e redireccionamento dos códigos QR).</li>
               <li>Resend (envio de emails de serviço).</li>
               <li>kursiPay e os seus parceiros (processamento de pagamentos).</li>
               <li>Google (login com Google, se o usar, e Google Analytics).</li>
@@ -263,7 +263,7 @@ const TERMS: Record<"pt" | "en", LegalCopy> = {
         heading: "1. O serviço",
         body: (
           <p>
-            O ExpressQR permite criar QR codes estáticos e dinâmicos, incluindo QR codes para ficheiros, personalizar o seu
+            O ExpressQR permite criar códigos QR estáticos e dinâmicos, incluindo códigos QR para ficheiros, personalizar o seu
             design, organizá-los e ver estatísticas de leitura, de acordo com o plano activo (Free, Pro ou Premium).
           </p>
         ),
@@ -283,12 +283,12 @@ const TERMS: Record<"pt" | "en", LegalCopy> = {
           <>
             <p>Não pode usar o ExpressQR para:</p>
             <ul>
-              <li>phishing, burlas, malware ou qualquer conteúdo que engane quem lê o QR;</li>
+              <li>phishing, burlas, malware ou qualquer conteúdo que engane quem lê o código QR;</li>
               <li>conteúdo ilegal, que viole direitos de terceiros ou que incite ao ódio ou à violência;</li>
               <li>carregar ficheiros que não tem direito de partilhar;</li>
               <li>spam, ou para contornar limites técnicos e de plano do serviço.</li>
             </ul>
-            <p>Podemos desactivar QR codes, remover ficheiros ou suspender contas que violem estas regras, quando possível com aviso prévio.</p>
+            <p>Podemos desactivar códigos QR, remover ficheiros ou suspender contas que violem estas regras, quando possível com aviso prévio.</p>
           </>
         ),
       },
@@ -303,7 +303,7 @@ const TERMS: Record<"pt" | "en", LegalCopy> = {
             </li>
             <li>Promoções valem apenas nas condições e datas anunciadas.</li>
             <li>
-              Quando um plano pago termina sem renovação, a conta passa para o Free. Os QR codes existentes continuam
+              Quando um plano pago termina sem renovação, a conta passa para o Free. Os códigos QR existentes continuam
               guardados, mas aplicam-se os limites do Free, incluindo o histórico de leituras.
             </li>
           </ul>
@@ -313,7 +313,7 @@ const TERMS: Record<"pt" | "en", LegalCopy> = {
         heading: "5. Os seus conteúdos",
         body: (
           <p>
-            O conteúdo dos seus QR codes e os ficheiros que carrega são seus. Concede-nos apenas a autorização necessária para
+            O conteúdo dos seus códigos QR e os ficheiros que carrega são seus. Concede-nos apenas a autorização necessária para
             os guardar, mostrar e redireccionar enquanto presta o serviço.
           </p>
         ),
@@ -324,7 +324,7 @@ const TERMS: Record<"pt" | "en", LegalCopy> = {
           <p>
             Trabalhamos para manter o serviço sempre disponível, mas podem existir interrupções por manutenção ou falhas. Na
             medida permitida por lei, não respondemos por danos indirectos resultantes do uso ou da indisponibilidade do
-            serviço. Os QR codes estáticos continuam a funcionar sem o ExpressQR; os dinâmicos e os de ficheiros dependem do
+            serviço. Os códigos QR estáticos continuam a funcionar sem o ExpressQR; os dinâmicos e os de ficheiros dependem do
             serviço.
           </p>
         ),
