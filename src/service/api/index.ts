@@ -18,6 +18,12 @@ export {
   type MyPlan,
   type Subscription,
   type BillingCycle,
+  type PlanCurrency,
+  type PriceSet,
+  type PlanPromotion,
+  type PlansCatalog,
+  type PlanPayment,
+  type PaymentStatus,
 } from "./plansManagementService";
 export {
   qrCodeService,

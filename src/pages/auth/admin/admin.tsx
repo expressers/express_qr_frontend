@@ -1,6 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components";
 import { AuditPanel, UsersPanel } from "@/components/admin";
 import { OverviewTiles } from "@/components/admin/overviewTiles";
+import { CatalogPanel } from "@/components/admin/catalogPanel";
 import { useLang } from "@/hooks";
 
 /** Gestão mínima para a equipa: utilizadores (plano, estado) e auditoria. */
@@ -20,10 +21,14 @@ function Admin() {
       <Tabs defaultValue="users" className="gap-6">
         <TabsList className="h-10 w-full sm:w-fit">
           <TabsTrigger value="users" className="sm:min-w-32">{t.tabs.users}</TabsTrigger>
+          <TabsTrigger value="catalog" className="sm:min-w-32">{t.tabs.catalog}</TabsTrigger>
           <TabsTrigger value="audit" className="sm:min-w-32">{t.tabs.audit}</TabsTrigger>
         </TabsList>
         <TabsContent value="users">
           <UsersPanel />
+        </TabsContent>
+        <TabsContent value="catalog">
+          <CatalogPanel />
         </TabsContent>
         <TabsContent value="audit">
           <AuditPanel />

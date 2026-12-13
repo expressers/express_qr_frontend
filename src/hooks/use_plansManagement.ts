@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import { plansManagementService, type Plan } from "@/service/api";
+import { plansManagementService, type PlansCatalog } from "@/service/api";
 
-/** Planos públicos (GET /api/plans): Free, Pro e Premium, sem preços. */
+const EMPTY: PlansCatalog = { plans: [], suggestedCurrency: "AOA", country: null, annualSavingsPercent: 0, onlinePayments: false };
+
+/** Planos públicos (GET /api/plans) com preços, promoções, moeda sugerida e pagamentos online. */
 function usePlanManagement() {
-  const [data, setData] = useState<Plan[]>([]);
+  const [catalog, setCatalog] = useState<PlansCatalog>(EMPTY);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<unknown>(null);
 
@@ -11,7 +13,7 @@ function usePlanManagement() {
     try {
       setIsLoading(true);
       setError(null);
-      setData(await plansManagementService.getPlans());
+      setCatalog(await plansManagementService.getCatalog());
     } catch (err) {
       setError(err);
     } finally {
@@ -23,7 +25,7 @@ function usePlanManagement() {
     getPlans();
   }, [getPlans]);
 
-  return { data, isLoading, error, refetch: getPlans };
+  return { data: catalog.plans, catalog, isLoading, error, refetch: getPlans };
 }
 
 export { usePlanManagement };

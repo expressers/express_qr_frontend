@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /r/
+Disallow: /auth/verify-account
+Disallow: /verify-email
+Disallow: /confirm-email
+Disallow: /reset-password
+
+Sitemap: https://qr.expressers.ao/sitemap.xml
