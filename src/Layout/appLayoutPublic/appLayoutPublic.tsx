@@ -1,6 +1,7 @@
 import React from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { SiteHeader, LoadingPage } from "@/components";
+import { SiteFooter } from "@/components/siteFooter/siteFooter";
 
 const AUTH_PATHS = new Set([
   "/auth/signup",
@@ -22,6 +23,7 @@ function AppLayoutPublic() {
         <main className="grid min-h-dvh grid-rows-[minmax(0,1fr)]">
           <Outlet />
         </main>
+        {!isAuthScreen && <SiteFooter />}
         {/* Overlay above the page: content is mounted underneath, never held back */}
         <LoadingPage />
       </section>

@@ -26,7 +26,12 @@
       "typeWifi": "Wi-Fi",
       "soon": "Em breve",
       "empty": "O seu QR code aparece aqui.",
-      "saveToAccount": "Guardar na conta"
+      "saveToAccount": "Guardar na conta",
+      "accountTypes": "Para {types}, crie uma conta grátis.",
+      "accountTypesCta": "Criar conta",
+      "ctaTitle": "Imprimiu e o link mudou?",
+      "ctaBody": "Com uma conta grátis o QR passa a ser dinâmico: muda o destino depois de impresso e vê quantas pessoas o leram.",
+      "ctaButton": "Criar conta grátis"
     },
     "UserMenu": {
       "myAccount": "Minha Conta",
@@ -362,6 +367,12 @@
       "created": "Pasta criada.",
       "deleted": "Pasta apagada.",
       "failed": "Não foi possível guardar a pasta."
+    },
+    "SiteFooter": {
+      "poweredBy": "Powered by",
+      "legal": "Informação legal",
+      "privacy": "Privacidade",
+      "terms": "Termos"
     }
   },
   "layout": {
@@ -831,7 +842,7 @@
     },
     "Home": {
       "title": "QR codes que não expiram.",
-      "subtitle": "Cole um link, gere o QR code e transfira-o em PNG, SVG ou PDF. Sem registo.",
+      "subtitle": "Link, texto, Wi-Fi, WhatsApp, email ou chamada: gere o QR code e transfira-o em PNG, SVG ou PDF. Sem registo.",
       "accountNote": "QR codes dinâmicos, editáveis e com estatísticas de leituras precisam de conta.",
       "accountCta": "Criar conta"
     },

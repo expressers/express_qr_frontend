@@ -26,7 +26,12 @@
       "typeWifi": "Wi-Fi",
       "soon": "Soon",
       "empty": "Your QR code appears here.",
-      "saveToAccount": "Save to account"
+      "saveToAccount": "Save to account",
+      "accountTypes": "For {types}, create a free account.",
+      "accountTypesCta": "Create account",
+      "ctaTitle": "Printed it and the link changed?",
+      "ctaBody": "With a free account the QR becomes dynamic: change the destination after printing and see how many people scanned it.",
+      "ctaButton": "Create a free account"
     },
     "UserMenu": {
       "myAccount": "My Account",
@@ -362,6 +367,12 @@
       "created": "Folder created.",
       "deleted": "Folder deleted.",
       "failed": "Could not save the folder."
+    },
+    "SiteFooter": {
+      "poweredBy": "Powered by",
+      "legal": "Legal",
+      "privacy": "Privacy",
+      "terms": "Terms"
     }
   },
   "layout": {
@@ -831,7 +842,7 @@
     },
     "Home": {
       "title": "QR codes that never expire.",
-      "subtitle": "Paste a link, generate the QR code and download it as PNG, SVG or PDF. No sign-up.",
+      "subtitle": "Link, text, Wi-Fi, WhatsApp, email or call: generate the QR code and download it as PNG, SVG or PDF. No sign-up.",
       "accountNote": "Dynamic QR codes you can edit, with scan statistics, need an account.",
       "accountCta": "Create account"
     },
