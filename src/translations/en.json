@@ -523,7 +523,8 @@
       "subscribe": "Get {plan}",
       "signupToSubscribe": "Create an account to subscribe",
       "methodsAoa": "Pay with Multicaixa Express, Multicaixa reference, PayPay or Visa/Mastercard. Secure payment by kursiPay.",
-      "methodsUsd": "Pay by Visa or Mastercard, in US dollars. Secure payment by kursiPay."
+      "methodsUsd": "Pay by Visa or Mastercard, in US dollars. Secure payment by kursiPay.",
+      "requestSent": "Request received."
     },
     "MyProfile": {
       "title": "My Profile",
@@ -895,7 +896,10 @@
       "tabs": {
         "users": "Users",
         "audit": "Audit",
-        "catalog": "Plans & promotions"
+        "catalog": "Plans & promotions",
+        "clients": "Customers",
+        "team": "Team",
+        "subscriptions": "Subscriptions"
       },
       "roles": {
         "USER": "User",
@@ -939,7 +943,8 @@
           "actions": "Actions",
           "qr": "QR codes",
           "scans": "Scans 30d",
-          "joined": "Joined"
+          "joined": "Joined",
+          "lastAccess": "Last access"
         },
         "empty": "No user matches the filters.",
         "actionsFor": "Actions for {email}",
@@ -950,7 +955,9 @@
         "qrValue": "{static} S · {dynamic} D",
         "deleteUser": "Delete account",
         "lastLogin": "Last sign-in: {date}",
-        "neverLogged": "Never signed in"
+        "neverLogged": "Never signed in",
+        "changeRole": "Change role",
+        "makeTeam": "Add to team"
       },
       "planDialog": {
         "title": "Change plan",
@@ -1061,6 +1068,43 @@
           "ended": "Ended",
           "paused": "Paused"
         }
+      },
+      "roleDialog": {
+        "title": "Change role",
+        "description": "{email}. Team members and administrators can use the management panel and have no plan limits. Administrators can change prices and roles.",
+        "submit": "Apply",
+        "cancel": "Cancel",
+        "success": "Role updated.",
+        "error": "Could not change the role."
+      },
+      "subscriptions": {
+        "title": "Subscription requests",
+        "hint": "Requests made on the plans page. The customer receives the bank details and reference by email; when the proof of payment arrives, activate the plan here.",
+        "filter": "Show",
+        "pending": "Pending",
+        "all": "All",
+        "emptyPending": "No pending requests.",
+        "empty": "No requests yet.",
+        "loadError": "Could not load the requests.",
+        "approve": "Activate plan",
+        "reject": "Decline",
+        "confirmApprove": "Have you received the payment from {email} ({reference})? The plan is activated and the customer gets an email.",
+        "confirmReject": "Decline request {reference} from {email}?",
+        "approved": "Plan activated.",
+        "rejected": "Request declined.",
+        "saveError": "Could not complete the operation.",
+        "monthly": "monthly",
+        "annual": "annual",
+        "settingsTitle": "Bank details",
+        "settingsHint": "Sent in the instructions email to the customer. Without bank, account holder and IBAN, subscription requests stay off.",
+        "bankName": "Bank",
+        "accountHolder": "Account holder",
+        "iban": "IBAN",
+        "proofEmail": "Email for the proof of payment",
+        "whatsapp": "WhatsApp for the proof of payment",
+        "extraNote": "Extra note in the email (optional)",
+        "saveSettings": "Save bank details",
+        "settingsSaved": "Bank details saved."
       }
     },
     "About": {

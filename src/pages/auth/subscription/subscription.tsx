@@ -59,7 +59,7 @@ function UsageRow({
 function Subscription() {
   const { data, isLoading, error, refetch } = useGetMeplan();
   const { catalog } = usePlanManagement();
-  const online = catalog.onlinePayments;
+  const online = catalog.onlinePayments || catalog.transferPayments;
   const { translations } = useLang();
   const { state } = useUserAccount();
   const t = translations.pages.Subscription;
