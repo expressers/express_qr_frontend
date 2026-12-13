@@ -42,14 +42,15 @@ function PreviewQRCode({
           <DialogTitle className="truncate pr-6">{title}</DialogTitle>
           <DialogDescription className="sr-only">{link}</DialogDescription>
         </DialogHeader>
-        <div className="space-y-4">
+        {/* min-w-0: dentro da grelha do diálogo, um link longo não pode alargar a caixa. */}
+        <div className="min-w-0 space-y-4">
           <div className="mx-auto aspect-square w-full max-w-64 overflow-hidden rounded-xl border bg-white p-3">
             <img src={image} alt={t.imageAlt} className="size-full object-contain" />
           </div>
-          <ul className="space-y-2 text-sm">
-            <li className="flex min-w-0 items-center gap-2">
-              <LinkIcon size={14} aria-hidden className="shrink-0 text-muted-foreground" />
-              <span className="truncate font-mono text-xs" title={link}>
+          <ul className="min-w-0 space-y-2 text-sm">
+            <li className="flex min-w-0 items-start gap-2">
+              <LinkIcon size={14} aria-hidden className="mt-0.5 shrink-0 text-muted-foreground" />
+              <span className="line-clamp-3 min-w-0 break-all font-mono text-xs leading-relaxed" title={link}>
                 {link}
               </span>
             </li>

@@ -24,7 +24,7 @@ export function buildUpgradeMailto({
   if (billing) lines.push(`Facturação: ${billing}`);
   if (accountEmail) lines.push(`Conta: ${accountEmail}`);
   const params = new URLSearchParams({
-    subject: planName ? `${subject} — ${planName}` : subject,
+    subject: planName ? `${subject}: ${planName}` : subject,
     body: lines.join("\n"),
   });
   // URLSearchParams codifica espaços como "+", que os clientes de email não descodificam.

@@ -13,42 +13,42 @@ export interface PageMeta {
 }
 
 export const DEFAULT_META: PageMeta = {
-  title: "ExpressQR — Gerador de QR codes dinâmicos e personalizados",
+  title: "ExpressQR | Gerador de códigos QR dinâmicos e personalizados",
   description:
-    "Crie QR codes grátis para links, Wi-Fi, WhatsApp, email e mais. QR codes dinâmicos editáveis, com cores, logótipo e estatísticas de leituras. Feito em Angola.",
+    "Crie códigos QR grátis para links, Wi-Fi, WhatsApp, email e mais. Códigos QR dinâmicos editáveis, com cores, logótipo e estatísticas de leituras. Feito em Angola.",
 };
 
 export const PAGE_META: Record<string, PageMeta> = {
   "/": DEFAULT_META,
   "/subscriber": {
-    title: "Planos e preços — ExpressQR",
+    title: "Planos e preços | ExpressQR",
     description:
-      "Free, Pro e Premium: QR codes dinâmicos, estatísticas completas e mapa de calor. Pague em kwanzas com Multicaixa Express, referência ou PayPay, ou com cartão.",
+      "Free, Pro e Premium: códigos QR dinâmicos, estatísticas completas e mapa de calor. Pague em kwanzas com Multicaixa Express, referência ou PayPay, ou com cartão.",
   },
   "/about": {
-    title: "Sobre — ExpressQR",
-    description: "O ExpressQR é um gerador de QR codes da Expressers, feito em Angola para empresas, eventos e criadores.",
+    title: "Sobre | ExpressQR",
+    description: "O ExpressQR é um gerador de códigos QR da Expressers, feito em Angola para empresas, eventos e criadores.",
   },
   "/privacidade": {
-    title: "Política de privacidade — ExpressQR",
+    title: "Política de privacidade | ExpressQR",
     description: "Como o ExpressQR trata os seus dados pessoais, ao abrigo da Lei n.º 22/11 de Angola.",
   },
   "/privacy": {
-    title: "Política de privacidade — ExpressQR",
+    title: "Política de privacidade | ExpressQR",
     description: "Como o ExpressQR trata os seus dados pessoais, ao abrigo da Lei n.º 22/11 de Angola.",
   },
   "/termos": {
-    title: "Termos de utilização — ExpressQR",
+    title: "Termos de utilização | ExpressQR",
     description: "As condições de utilização do ExpressQR: contas, planos, pagamentos e uso aceitável.",
   },
   "/terms": {
-    title: "Termos de utilização — ExpressQR",
+    title: "Termos de utilização | ExpressQR",
     description: "As condições de utilização do ExpressQR: contas, planos, pagamentos e uso aceitável.",
   },
-  "/auth/signin": { title: "Entrar — ExpressQR", description: DEFAULT_META.description },
+  "/auth/signin": { title: "Entrar | ExpressQR", description: DEFAULT_META.description },
   "/auth/signup": {
-    title: "Criar conta grátis — ExpressQR",
-    description: "Crie a sua conta grátis e comece a gerar QR codes dinâmicos com estatísticas de leituras.",
+    title: "Criar conta grátis | ExpressQR",
+    description: "Crie a sua conta grátis e comece a gerar códigos QR dinâmicos com estatísticas de leituras.",
   },
 };
 

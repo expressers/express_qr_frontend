@@ -241,7 +241,7 @@ function Subscriber() {
                     accountEmail: state.user_email,
                     subject: t.mailSubject,
                     body: t.mailBody,
-                    billing: priceLabel ? `${cycle === "annual" ? t.annual : t.monthly} — ${priceLabel}` : undefined,
+                    billing: priceLabel ? `${cycle === "annual" ? t.annual : t.monthly}, ${priceLabel}` : undefined,
                   });
 
                   return (

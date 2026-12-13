@@ -96,7 +96,7 @@ function HeatmapMap({ points, label, scansLabel, dark }: HeatmapMapProps) {
       }
 
       for (const p of points) {
-        const place = [p.city, p.region].filter(Boolean).join(" · ") || p.country || "—";
+        const place = [p.city, p.region].filter(Boolean).join(" · ") || p.country || "?";
         L.circleMarker([p.lat, p.lng], {
           radius: 4 + 10 * Math.sqrt(p.count / max),
           color: ink,
