@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-const CONTACT = "expressers.ao@gmail.com";
+const CONTACT = "geral@expressers.ao";
 const UPDATED = "13 de Dezembro de 2026";
 
 function LegalPage({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
