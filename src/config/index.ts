@@ -7,7 +7,7 @@ export interface AppConfig {
 // (definido na Vercel). Sem ele o apiClient falha logo com uma mensagem clara.
 const DEFAULT_API_URL = import.meta.env.DEV ? "http://localhost:8080" : "";
 const DEFAULT_GOOGLE_CLIENT_ID =
-  "821167179033-4tids9e4pc9pcg4h275r2nfgj6lt8ccl.apps.googleusercontent.com";
+  "504329064823-e681gk4euqu4k3p06eu1esinbr6jlu0p.apps.googleusercontent.com";
 
 const trimTrailingSlash = (url: string): string => url.replace(/\/+$/, "");
 

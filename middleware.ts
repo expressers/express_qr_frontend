@@ -19,11 +19,10 @@ export const config = {
 const SLUG = /^[A-Za-z0-9_-]{4,32}$/;
 
 /**
- * IP do visitante. Enquanto o domínio passa pelo proxy da Cloudflare, a Vercel só vê o IP da
- * Cloudflare; o original vem em cf-connecting-ip, que a Cloudflare reescreve sempre.
+ * IP do visitante, tal como a Vercel o vê. O domínio está em "DNS only" na Cloudflare, por
+ * isso não se lê cf-connecting-ip: sem o proxy, qualquer cliente o podia forjar.
  */
-const visitorIp = (request: Request): string =>
-  request.headers.get("cf-connecting-ip")?.trim() || ipAddress(request) || "";
+const visitorIp = (request: Request): string => ipAddress(request) || "";
 const TIMEOUT_MS = 4000;
 
 const isHttpUrl = (value: unknown): value is string => {
