@@ -10,11 +10,45 @@
  * lenta, segredo em falta — o pedido segue para a SPA, que mantém o comportamento antigo.
  */
 import { ipAddress, next } from "@vercel/functions";
+import { OG_IMAGE, SITE_URL, metaFor } from "./src/seo/meta";
 
 export const config = {
-  matcher: "/r/:slug",
+  matcher: ["/r/:slug", "/subscriber", "/about", "/privacidade", "/termos", "/privacy", "/terms", "/auth/signup"],
   runtime: "edge",
 };
+
+/**
+ * Robôs de pré-visualização e de pesquisa não correm JavaScript: para eles, as páginas
+ * públicas recebem o index.html com o título e a descrição da própria página.
+ */
+const BOT =
+  /whatsapp|facebookexternalhit|facebot|twitterbot|linkedinbot|slackbot|telegrambot|discordbot|skypeuripreview|pinterest|googlebot|bingbot|duckduckbot|yandex|applebot|embedly|quora link preview|vkshare/i;
+
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+async function pageForBot(request: Request, pathname: string): Promise<Response> {
+  const meta = metaFor(pathname);
+  const res = await fetch(new URL("/index.html", request.url), { signal: AbortSignal.timeout(TIMEOUT_MS) });
+  if (!res.ok) return next();
+  const title = escapeHtml(meta.title);
+  const description = escapeHtml(meta.description);
+  const url = escapeHtml(`${SITE_URL}${pathname}`);
+  const html = (await res.text())
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, `$1${description}`)
+    .replace(/(<meta property="og:title" content=")[^"]*/, `$1${title}`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${title}`)
+    .replace(/(<meta property="og:description" content=")[^"]*/, `$1${description}`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${description}`)
+    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
+    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`)
+    .replace(/(<meta property="og:image" content=")[^"]*/, `$1${OG_IMAGE}`);
+  return new Response(html, {
+    status: 200,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" },
+  });
+}
 
 const SLUG = /^[A-Za-z0-9_-]{4,32}$/;
 
@@ -36,6 +70,16 @@ const isHttpUrl = (value: unknown): value is string => {
 };
 
 export default async function middleware(request: Request) {
+  const { pathname } = new URL(request.url);
+  if (!pathname.startsWith("/r/")) {
+    if (request.method !== "GET" || !BOT.test(request.headers.get("user-agent") ?? "")) return next();
+    try {
+      return await pageForBot(request, pathname);
+    } catch {
+      return next();
+    }
+  }
+
   const api = process.env.VITE_API_URL;
   const secret = process.env.EDGE_REDIRECT_SECRET;
   const slug = new URL(request.url).pathname.split("/")[2] ?? "";

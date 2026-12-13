@@ -1,17 +1,33 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { Check, Info, Minus } from "lucide-react";
-import { Button, Skeleton } from "@/components";
+import { Button, Skeleton, Spinner } from "@/components";
 import { useLang, usePlanManagement, useUserAccount } from "@/hooks";
-import { authService, type BillingCycle, type Plan } from "@/service/api";
+import {
+  authService,
+  plansManagementService,
+  type BillingCycle,
+  type Plan,
+  type PlanCurrency,
+} from "@/service/api";
 import { Segmented } from "@/components/qrContent/segmented";
 import { cn } from "@/lib/utils";
-import { buildUpgradeMailto, getErrorMessage } from "@/utils";
+import { buildUpgradeMailto, formatPrice, formattedDate, getErrorMessage } from "@/utils";
 
 type Feature = { label: string; included: boolean };
 
-/** 6000 → "6.000 Kz" (separador de milhares com ponto, como se escreve em Angola). */
-const kz = (value: number) => `${new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 }).format(value)} Kz`;
+const CURRENCY_KEY = "expressqr.currency";
+export const PENDING_PAYMENT_KEY = "expressqr.pendingPayment";
+
+function readStoredCurrency(): PlanCurrency | null {
+  try {
+    const v = localStorage.getItem(CURRENCY_KEY);
+    return v === "USD" || v === "AOA" ? v : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Lista de características de um plano, derivada só dos dados da API. */
 function planFeatures(plan: Plan, t: Record<string, string>): Feature[] {
@@ -41,13 +57,79 @@ function planFeatures(plan: Plan, t: Record<string, string>): Feature[] {
   ];
 }
 
+/** Preço de tabela e preço final do plano na moeda e ciclo escolhidos. */
+function planPrice(plan: Plan, currency: PlanCurrency, cycle: BillingCycle) {
+  const base =
+    plan.pricing?.prices?.[currency]?.[cycle] ??
+    (currency === "AOA" && plan.pricing ? plan.pricing[cycle] : null);
+  const final = plan.finalPrices?.[currency]?.[cycle] ?? base;
+  const promo =
+    plan.promotion && (plan.promotion.cycles.length === 0 || plan.promotion.cycles.includes(cycle))
+      ? plan.promotion
+      : null;
+  const monthlyFinal = plan.finalPrices?.[currency]?.monthly ?? plan.pricing?.prices?.[currency]?.monthly ?? null;
+  return { base, final, promo: promo && final !== null && base !== null && final < base ? promo : null, monthlyFinal };
+}
+
 function Subscriber() {
   const { translations } = useLang();
   const t = translations.pages.Subscriber;
-  const { data: plans, isLoading, error } = usePlanManagement();
+  const { data: plans, catalog, isLoading, error } = usePlanManagement();
   const { state } = useUserAccount();
   const isAuthenticated = authService.isAuthenticated();
+  const navigate = useNavigate();
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
+  const [currency, setCurrency] = useState<PlanCurrency>(() => readStoredCurrency() ?? "AOA");
+  const [pickedCurrency, setPickedCurrency] = useState(() => readStoredCurrency() !== null);
+  const [busyPlan, setBusyPlan] = useState<string | null>(null);
+
+  // Sem escolha guardada, segue a moeda sugerida pelo país do visitante.
+  useEffect(() => {
+    if (!pickedCurrency && !isLoading) setCurrency(catalog.suggestedCurrency);
+  }, [catalog.suggestedCurrency, isLoading, pickedCurrency]);
+
+  function chooseCurrency(value: PlanCurrency) {
+    setCurrency(value);
+    setPickedCurrency(true);
+    try {
+      localStorage.setItem(CURRENCY_KEY, value);
+    } catch {
+      // Sem armazenamento: a escolha vale só nesta visita.
+    }
+  }
+
+  async function subscribe(plan: Plan) {
+    if (plan.name !== "PRO" && plan.name !== "PREMIUM") return;
+    // A janela abre já no clique (senão o browser bloqueia-a); o endereço chega a seguir.
+    const tab = window.open("", "_blank");
+    try {
+      setBusyPlan(plan.name);
+      const { paymentId, checkoutUrl } = await plansManagementService.startCheckout({
+        plan: plan.name,
+        cycle,
+        currency,
+      });
+      try {
+        sessionStorage.setItem(PENDING_PAYMENT_KEY, paymentId);
+      } catch {
+        // ignorado
+      }
+      if (tab) {
+        tab.opener = null;
+        tab.location.href = checkoutUrl;
+        navigate(`/dashboard/subscription?payment=${encodeURIComponent(paymentId)}`);
+      } else {
+        window.location.assign(checkoutUrl);
+      }
+    } catch (err) {
+      tab?.close();
+      toast.error(getErrorMessage(err, translations.errors, t.checkoutError));
+    } finally {
+      setBusyPlan(null);
+    }
+  }
+
+  const savings = catalog.annualSavingsPercent;
 
   return (
     <React.Fragment>
@@ -60,7 +142,7 @@ function Subscriber() {
             <p className="text-base text-muted-foreground text-pretty">{t.description}</p>
           </header>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-3">
             <span id="billing-cycle" className="sr-only">
               {t.billingLabel}
             </span>
@@ -70,21 +152,55 @@ function Subscriber() {
               onChange={setCycle}
               options={[
                 { value: "monthly", label: t.monthly },
-                { value: "annual", label: t.annual },
+                {
+                  value: "annual",
+                  label: (
+                    <span className="inline-flex items-center gap-2">
+                      {t.annual}
+                      {savings > 0 && (
+                        <span
+                          className={cn(
+                            "rounded-full px-1.5 py-px text-[11px] font-semibold tabular-nums",
+                            cycle === "annual"
+                              ? "bg-primary-foreground/15 text-primary-foreground"
+                              : "bg-chart-2/15 text-foreground",
+                          )}>
+                          −{savings}%
+                        </span>
+                      )}
+                    </span>
+                  ),
+                  ariaLabel: savings > 0 ? `${t.annual} (${t.save.replace("{n}", String(savings))})` : t.annual,
+                },
               ]}
-              className="w-fit min-w-56 self-start"
+              className="w-auto"
+            />
+            <span id="billing-currency" className="sr-only">
+              {t.currencyLabel}
+            </span>
+            <Segmented<PlanCurrency>
+              labelledBy="billing-currency"
+              value={currency}
+              onChange={chooseCurrency}
+              options={[
+                { value: "AOA", label: "Kz", ariaLabel: t.currencyAoa },
+                { value: "USD", label: "US$", ariaLabel: t.currencyUsd },
+              ]}
+              className="w-auto"
             />
           </div>
 
-          <div
-            role="note"
-            className="flex max-w-3xl items-start gap-3 rounded-xl border border-input bg-card p-4 text-sm">
-            <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-            <p>
-              <span className="font-semibold">{t.manualTitle}. </span>
-              <span className="text-muted-foreground">{t.manualNotice}</span>
-            </p>
-          </div>
+          {!catalog.onlinePayments && !isLoading && (
+            <div
+              role="note"
+              className="flex max-w-3xl items-start gap-3 rounded-xl border border-input bg-card p-4 text-sm">
+              <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <p>
+                <span className="font-semibold">{t.manualTitle}. </span>
+                <span className="text-muted-foreground">{t.manualNotice}</span>
+              </p>
+            </div>
+          )}
 
           {isLoading ? (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -97,115 +213,156 @@ function Subscriber() {
               {getErrorMessage(error, translations.errors, t.loadError)}
             </p>
           ) : (
-            <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-3">
-              {plans.map((plan) => {
-                const isFree = plan.name === "FREE";
-                const recommended = plan.name === "PRO";
-                const pricing = plan.pricing;
-                const amount = pricing ? (cycle === "annual" ? pricing.annual : pricing.monthly) : null;
-                const priceLabel = amount ? kz(amount) : null;
-                const upgradeHref = buildUpgradeMailto({
-                  planName: plan.displayName,
-                  accountEmail: state.user_email,
-                  subject: t.mailSubject,
-                  body: t.mailBody,
-                  billing: priceLabel ? `${cycle === "annual" ? t.annual : t.monthly} — ${priceLabel}` : undefined,
-                });
+            <>
+              <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-3">
+                {plans.map((plan) => {
+                  const isFree = plan.name === "FREE";
+                  const recommended = plan.name === "PRO";
+                  const { base, final, promo, monthlyFinal } = planPrice(plan, currency, cycle);
+                  const priceLabel = final ? formatPrice(final, currency) : null;
+                  const muted = recommended ? "text-primary-foreground/70" : "text-muted-foreground";
+                  const upgradeHref = buildUpgradeMailto({
+                    planName: plan.displayName,
+                    accountEmail: state.user_email,
+                    subject: t.mailSubject,
+                    body: t.mailBody,
+                    billing: priceLabel ? `${cycle === "annual" ? t.annual : t.monthly} — ${priceLabel}` : undefined,
+                  });
 
-                return (
-                  <section
-                    key={plan.name}
-                    aria-labelledby={`plan-${plan.name}`}
-                    className={cn(
-                      "flex flex-col gap-6 rounded-2xl border p-6",
-                      recommended
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "bg-card text-card-foreground",
-                    )}>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-3">
-                        <h2 id={`plan-${plan.name}`} className="text-lg font-semibold">
-                          {plan.displayName}
-                        </h2>
-                        {recommended && (
-                          <span className="rounded-full border border-primary-foreground/40 px-2.5 py-0.5 text-xs font-medium">
-                            {t.recommended}
-                          </span>
-                        )}
-                      </div>
-                      <div className="space-y-1">
-                        <p className="font-mono text-3xl font-semibold tracking-tight tabular-nums">
-                          {isFree ? t.free : (priceLabel ?? t.priceOnRequest)}
-                          {!isFree && priceLabel && (
-                            <span
-                              className={cn(
-                                "ml-1 font-sans text-sm font-normal",
-                                recommended ? "text-primary-foreground/70" : "text-muted-foreground",
-                              )}>
-                              {cycle === "annual" ? t.perYear : t.perMonth}
-                            </span>
-                          )}
-                        </p>
-                        {!isFree && pricing && cycle === "annual" && (
-                          <p
-                            className={cn(
-                              "text-xs",
-                              recommended ? "text-primary-foreground/70" : "text-muted-foreground",
-                            )}>
-                            {t.annualNote.replace("{monthly}", kz(pricing.monthly))}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    {isFree ? (
-                      <Button size="lg" variant="outline" className="w-full" asChild>
-                        <Link to={isAuthenticated ? "/dashboard" : "/auth/signup"}>
-                          {isAuthenticated ? t.goToDashboard : t.startFree}
-                        </Link>
-                      </Button>
-                    ) : (
-                      <Button
-                        size="lg"
-                        className={cn(
-                          "w-full",
-                          recommended &&
-                            "bg-primary-foreground text-primary hover:bg-primary-foreground/90",
-                        )}
-                        asChild>
-                        <a href={upgradeHref}>{t.cta}</a>
-                      </Button>
-                    )}
-
-                    <ul
+                  return (
+                    <section
+                      key={plan.name}
+                      aria-labelledby={`plan-${plan.name}`}
                       className={cn(
-                        "space-y-3 border-t pt-6 text-sm",
-                        recommended ? "border-primary-foreground/20" : "border-border",
+                        "flex flex-col gap-6 rounded-2xl border p-6",
+                        recommended
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "bg-card text-card-foreground",
                       )}>
-                      {planFeatures(plan, t).map((feature) => (
-                        <li
-                          key={feature.label}
-                          className={cn(
-                            "flex items-start gap-3",
-                            !feature.included &&
-                              (recommended ? "text-primary-foreground/60" : "text-muted-foreground"),
-                          )}>
-                          {feature.included ? (
-                            <Check className="mt-0.5 size-4 shrink-0" aria-hidden />
-                          ) : (
-                            <Minus className="mt-0.5 size-4 shrink-0" aria-hidden />
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-3">
+                          <h2 id={`plan-${plan.name}`} className="text-lg font-semibold">
+                            {plan.displayName}
+                          </h2>
+                          <div className="flex items-center gap-2">
+                            {promo && (
+                              <span className="rounded-full bg-chart-2 px-2.5 py-0.5 text-xs font-semibold text-black">
+                                −{promo.percentOff}%
+                              </span>
+                            )}
+                            {recommended && (
+                              <span className="rounded-full border border-primary-foreground/40 px-2.5 py-0.5 text-xs font-medium">
+                                {t.recommended}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <div className="space-y-1">
+                          {promo && base !== null && (
+                            <p className={cn("font-mono text-sm tabular-nums line-through", muted)}>
+                              <span className="sr-only">{t.oldPrice} </span>
+                              {formatPrice(base, currency)}
+                            </p>
                           )}
-                          <span>
-                            {feature.label}
-                            {!feature.included && <span className="sr-only"> ({t.notIncluded})</span>}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                );
-              })}
-            </div>
+                          <p className="font-mono text-3xl font-semibold tracking-tight tabular-nums">
+                            {isFree ? t.free : (priceLabel ?? t.priceOnRequest)}
+                            {!isFree && priceLabel && (
+                              <span className={cn("ml-1 font-sans text-sm font-normal", muted)}>
+                                {cycle === "annual" ? t.perYear : t.perMonth}
+                              </span>
+                            )}
+                          </p>
+                          {!isFree && final !== null && cycle === "annual" && monthlyFinal !== null && (
+                            <p className={cn("text-xs", muted)}>
+                              {t.annualSaving
+                                .replace("{monthly}", formatPrice(Math.round((final / 12) * 100) / 100, currency))
+                                .replace("{saved}", formatPrice(Math.max(0, Math.round((monthlyFinal * 12 - final) * 100) / 100), currency))}
+                            </p>
+                          )}
+                          {promo && (
+                            <p className={cn("text-xs", muted)}>
+                              {promo.name}
+                              {promo.endsAt && ` · ${t.promoUntil.replace("{date}", formattedDate(promo.endsAt))}`}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {isFree ? (
+                        <Button size="lg" variant="outline" className="w-full" asChild>
+                          <Link to={isAuthenticated ? "/dashboard" : "/auth/signup"}>
+                            {isAuthenticated ? t.goToDashboard : t.startFree}
+                          </Link>
+                        </Button>
+                      ) : catalog.onlinePayments ? (
+                        isAuthenticated ? (
+                          <Button
+                            size="lg"
+                            disabled={busyPlan !== null}
+                            onClick={() => void subscribe(plan)}
+                            className={cn(
+                              "w-full",
+                              recommended && "bg-primary-foreground text-primary hover:bg-primary-foreground/90",
+                            )}>
+                            {busyPlan === plan.name && <Spinner />}
+                            {t.subscribe.replace("{plan}", plan.displayName)}
+                          </Button>
+                        ) : (
+                          <Button
+                            size="lg"
+                            className={cn(
+                              "w-full",
+                              recommended && "bg-primary-foreground text-primary hover:bg-primary-foreground/90",
+                            )}
+                            asChild>
+                            <Link to="/auth/signup">{t.signupToSubscribe}</Link>
+                          </Button>
+                        )
+                      ) : (
+                        <Button
+                          size="lg"
+                          className={cn(
+                            "w-full",
+                            recommended && "bg-primary-foreground text-primary hover:bg-primary-foreground/90",
+                          )}
+                          asChild>
+                          <a href={upgradeHref}>{t.cta}</a>
+                        </Button>
+                      )}
+
+                      <ul
+                        className={cn(
+                          "space-y-3 border-t pt-6 text-sm",
+                          recommended ? "border-primary-foreground/20" : "border-border",
+                        )}>
+                        {planFeatures(plan, t).map((feature) => (
+                          <li
+                            key={feature.label}
+                            className={cn(
+                              "flex items-start gap-3",
+                              !feature.included &&
+                                (recommended ? "text-primary-foreground/60" : "text-muted-foreground"),
+                            )}>
+                            {feature.included ? (
+                              <Check className="mt-0.5 size-4 shrink-0" aria-hidden />
+                            ) : (
+                              <Minus className="mt-0.5 size-4 shrink-0" aria-hidden />
+                            )}
+                            <span>
+                              {feature.label}
+                              {!feature.included && <span className="sr-only"> ({t.notIncluded})</span>}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  );
+                })}
+              </div>
+              <p className="text-sm text-muted-foreground">
+                {currency === "USD" ? t.methodsUsd : t.methodsAoa}
+              </p>
+            </>
           )}
         </div>
       </div>

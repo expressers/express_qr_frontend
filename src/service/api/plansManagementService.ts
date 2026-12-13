@@ -19,11 +19,59 @@ export interface Plan {
   maxQrCodes: { STATIC: number; DYNAMIC: number };
   features: PlanFeatures;
   analyticsWindowDays: number;
-  /** Preços em kwanzas; o anual é 12 × o mensal. */
-  pricing?: { currency: "AOA"; monthly: number; annual: number };
+  /** Preços de tabela: kwanzas na raiz (compatibilidade) e cada moeda em `prices`. */
+  pricing?: {
+    currency: "AOA";
+    monthly: number;
+    annual: number;
+    annualSavingsPercent?: number;
+    prices?: Record<PlanCurrency, PriceSet>;
+  };
+  /** Promoção em vigor, se houver. */
+  promotion?: PlanPromotion | null;
+  /** Preços finais (com a promoção aplicada). */
+  finalPrices?: Record<PlanCurrency, PriceSet>;
 }
 
 export type BillingCycle = "monthly" | "annual";
+export type PlanCurrency = "AOA" | "USD";
+
+export interface PriceSet {
+  monthly: number;
+  annual: number;
+}
+
+export interface PlanPromotion {
+  name: string;
+  percentOff: number;
+  /** Vazio = mensal e anual. */
+  cycles: BillingCycle[];
+  endsAt: string | null;
+}
+
+export interface PlansCatalog {
+  plans: Plan[];
+  suggestedCurrency: PlanCurrency;
+  country: string | null;
+  annualSavingsPercent: number;
+  /** Pagamentos online (kursiPay) activos no servidor. */
+  onlinePayments: boolean;
+}
+
+export type PaymentStatus = "PENDING" | "PROCESSING" | "PAID" | "FAILED" | "EXPIRED" | "CANCELED" | "REFUNDED";
+
+export interface PlanPayment {
+  id: string;
+  plan: PlanName;
+  cycle: BillingCycle;
+  currency: PlanCurrency;
+  amount: number;
+  status: PaymentStatus;
+  method: string | null;
+  checkoutUrl: string | null;
+  paidAt: string | null;
+  createdAt: string;
+}
 
 export interface PlanUsage {
   static: number;
@@ -45,9 +93,40 @@ export interface MyPlan {
 
 export const plansManagementService = {
   async getPlans() {
-    const response =
-      await apiClient.get<ApiEnvelope<{ plans: Plan[] }>>("/api/plans");
-    return response.data.data.plans;
+    return (await this.getCatalog()).plans;
+  },
+
+  async getCatalog(): Promise<PlansCatalog> {
+    const response = await apiClient.get<ApiEnvelope<Partial<PlansCatalog> & { plans: Plan[] }>>("/api/plans");
+    const data = response.data.data;
+    return {
+      plans: data.plans,
+      suggestedCurrency: data.suggestedCurrency === "USD" ? "USD" : "AOA",
+      country: data.country ?? null,
+      annualSavingsPercent: data.annualSavingsPercent ?? 0,
+      onlinePayments: Boolean(data.onlinePayments),
+    };
+  },
+
+  /** Cria o pagamento no servidor (o valor é sempre calculado lá) e devolve o link do checkout. */
+  async startCheckout(input: { plan: "PRO" | "PREMIUM"; cycle: BillingCycle; currency: PlanCurrency }) {
+    const response = await apiClient.post<ApiEnvelope<{ paymentId: string; checkoutUrl: string }>>(
+      "/api/billing/checkout",
+      input,
+    );
+    return response.data.data;
+  },
+
+  async getPayment(id: string) {
+    const response = await apiClient.get<ApiEnvelope<{ payment: PlanPayment }>>(
+      `/api/billing/payments/${encodeURIComponent(id)}`,
+    );
+    return response.data.data.payment;
+  },
+
+  async listPayments() {
+    const response = await apiClient.get<ApiEnvelope<{ payments: PlanPayment[] }>>("/api/billing/payments");
+    return response.data.data.payments;
   },
 
   async getMyPlan() {

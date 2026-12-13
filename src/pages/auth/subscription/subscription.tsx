@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Info, Mail } from "lucide-react";
 import { Button, Skeleton } from "@/components";
-import { useGetMeplan, useLang, useUserAccount } from "@/hooks";
+import { useGetMeplan, useLang, usePlanManagement, useUserAccount } from "@/hooks";
+import { PaymentsPanel } from "@/components/billing/paymentsPanel";
 import { buildUpgradeMailto, formatLimit, formattedDate, getErrorMessage } from "@/utils";
 
 function UsageRow({
@@ -56,7 +57,9 @@ function UsageRow({
 }
 
 function Subscription() {
-  const { data, isLoading, error } = useGetMeplan();
+  const { data, isLoading, error, refetch } = useGetMeplan();
+  const { catalog } = usePlanManagement();
+  const online = catalog.onlinePayments;
   const { translations } = useLang();
   const { state } = useUserAccount();
   const t = translations.pages.Subscription;
@@ -130,19 +133,29 @@ function Subscription() {
               <Button variant="secondary" size="lg" className="sm:h-10" asChild>
                 <Link to="/subscriber">{t.planButton}</Link>
               </Button>
-              <Button size="lg" className="sm:h-10" asChild>
-                <a href={upgradeHref}>
-                  <Mail aria-hidden />
-                  {t.upgrade}
-                </a>
-              </Button>
+              {online ? (
+                <Button size="lg" className="sm:h-10" asChild>
+                  <Link to="/subscriber">{t.subscribe}</Link>
+                </Button>
+              ) : (
+                <Button size="lg" className="sm:h-10" asChild>
+                  <a href={upgradeHref}>
+                    <Mail aria-hidden />
+                    {t.upgrade}
+                  </a>
+                </Button>
+              )}
             </div>
           </div>
-          <p className="flex items-start gap-2.5 border-t pt-4 text-sm text-muted-foreground">
-            <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-            {tPlans.manualNotice}
-          </p>
+          {!online && (
+            <p className="flex items-start gap-2.5 border-t pt-4 text-sm text-muted-foreground">
+              <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+              {tPlans.manualNotice}
+            </p>
+          )}
         </section>
+
+        <PaymentsPanel onPaid={() => void refetch()} />
 
         <section aria-labelledby="usage-title" className="rounded-xl border bg-card p-5 sm:p-6">
           <h2 id="usage-title" className="mb-5 text-sm font-semibold">

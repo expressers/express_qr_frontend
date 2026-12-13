@@ -511,7 +511,19 @@
       "annualNote": "Same as {monthly} per month, billed once a year.",
       "heatmap": "Heat map: where your QR codes are scanned",
       "staticLimitOne": "{n} static QR code",
-      "dynamicLimitOne": "{n} dynamic QR code (editable destination)"
+      "dynamicLimitOne": "{n} dynamic QR code (editable destination)",
+      "save": "save {n}%",
+      "currencyLabel": "Currency",
+      "currencyAoa": "Kwanzas",
+      "currencyUsd": "Dollars",
+      "checkoutError": "Could not start the payment. Please try again.",
+      "oldPrice": "Was:",
+      "annualSaving": "Works out at {monthly} a month. Save {saved} a year.",
+      "promoUntil": "until {date}",
+      "subscribe": "Get {plan}",
+      "signupToSubscribe": "Create an account to subscribe",
+      "methodsAoa": "Pay with Multicaixa Express, Multicaixa reference, PayPay or Visa/Mastercard. Secure payment by kursiPay.",
+      "methodsUsd": "Pay by Visa or Mastercard, in US dollars. Secure payment by kursiPay."
     },
     "MyProfile": {
       "title": "My Profile",
@@ -741,7 +753,26 @@
       },
       "currentPlan": "Current plan",
       "usageTitle": "Usage",
-      "ofLimit": "of {limit}"
+      "ofLimit": "of {limit}",
+      "subscribe": "Change plan",
+      "paymentPending": "Waiting for payment confirmation…",
+      "paymentPendingHint": "Finish the payment on the kursiPay page we opened. This page updates by itself.",
+      "paymentPaid": "Payment confirmed. Your {plan} plan is now active.",
+      "paymentFailed": "The payment was not completed ({status}). You can try again.",
+      "continuePayment": "Continue payment",
+      "paymentsTitle": "Payments",
+      "noPayments": "No payments yet.",
+      "statusLabels": {
+        "PENDING": "Unpaid",
+        "PROCESSING": "Processing",
+        "PAID": "Paid",
+        "FAILED": "Declined",
+        "EXPIRED": "Expired",
+        "CANCELED": "Canceled",
+        "REFUNDED": "Refunded"
+      },
+      "cycleMonthly": "monthly",
+      "cycleAnnual": "annual"
     },
     "Statistic": {
       "title": "Statistics",
@@ -863,7 +894,8 @@
       "subtitle": "Users, plans, revenue and audit log.",
       "tabs": {
         "users": "Users",
-        "audit": "Audit"
+        "audit": "Audit",
+        "catalog": "Plans & promotions"
       },
       "roles": {
         "USER": "User",
@@ -971,6 +1003,64 @@
         "cancel": "Cancel",
         "success": "Account deleted.",
         "error": "Could not delete the account."
+      },
+      "catalog": {
+        "plansTitle": "Plans",
+        "plansHint": "Prices, limits and features. Changes apply at once to new payments and limits; people who already paid keep their paid period.",
+        "customized": "Changed in the panel",
+        "defaultValues": "Default values",
+        "reset": "Reset",
+        "resetDone": "Plan reset to its default values.",
+        "name": "Name",
+        "priceAoa": "Monthly price (Kz)",
+        "priceUsd": "Monthly price (US$)",
+        "annualHint": "Annual (10 months): {aoa} · {usd}",
+        "maxStatic": "Static QR codes",
+        "maxDynamic": "Dynamic QR codes",
+        "unlimited": "Unlimited",
+        "historyDays": "Scan history (days)",
+        "features": "Features",
+        "featureLabels": {
+          "analyticsFull": "Full statistics",
+          "customColors": "Custom colours",
+          "customLogo": "Logo in the QR",
+          "heatmap": "Heat map",
+          "prioritySupport": "Priority support"
+        },
+        "save": "Save",
+        "saved": "{plan} updated.",
+        "saveError": "Could not save.",
+        "loadError": "Could not load the plans. Only administrators can change prices.",
+        "promosTitle": "Promotions",
+        "promosHint": "Percentage discount on the price. Shown struck through on the plans page and applied at checkout. If several apply, the biggest discount wins.",
+        "noPromos": "No promotions yet.",
+        "newPromo": "New promotion",
+        "promoName": "Name",
+        "promoNamePlaceholder": "E.g. Black Friday",
+        "percentOff": "Discount (%)",
+        "promoPlans": "Plans",
+        "promoCycles": "Cycles",
+        "promoCyclesHint": "With none ticked, it applies to monthly and annual.",
+        "monthly": "Monthly",
+        "annual": "Annual",
+        "allCycles": "Monthly and annual",
+        "startsAt": "Starts",
+        "startsAtHint": "Empty = starts now.",
+        "endsAt": "Ends",
+        "endsAtHint": "Empty = no end date.",
+        "noEnd": "no end",
+        "createPromo": "Create promotion",
+        "promoCreated": "Promotion created.",
+        "pause": "Pause",
+        "resume": "Resume",
+        "delete": "Delete promotion",
+        "deleteConfirm": "Delete the promotion \"{name}\"?",
+        "promoStates": {
+          "active": "Live",
+          "scheduled": "Scheduled",
+          "ended": "Ended",
+          "paused": "Paused"
+        }
       }
     },
     "About": {
