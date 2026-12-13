@@ -17,6 +17,13 @@ export const config = {
 };
 
 const SLUG = /^[A-Za-z0-9_-]{4,32}$/;
+
+/**
+ * IP do visitante. Enquanto o domínio passa pelo proxy da Cloudflare, a Vercel só vê o IP da
+ * Cloudflare; o original vem em cf-connecting-ip, que a Cloudflare reescreve sempre.
+ */
+const visitorIp = (request: Request): string =>
+  request.headers.get("cf-connecting-ip")?.trim() || ipAddress(request) || "";
 const TIMEOUT_MS = 4000;
 
 const isHttpUrl = (value: unknown): value is string => {
@@ -40,7 +47,7 @@ export default async function middleware(request: Request) {
       headers: {
         accept: "application/json",
         "x-edge-secret": secret,
-        "x-edge-client-ip": ipAddress(request) ?? "",
+        "x-edge-client-ip": visitorIp(request),
         "x-edge-user-agent": request.headers.get("user-agent") ?? "",
         "x-edge-referrer": request.headers.get("referer") ?? "",
       },
