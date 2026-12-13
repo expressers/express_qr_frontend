@@ -10,6 +10,7 @@ import {
   type TransferRequest,
 } from "@/service/api/subscriptionsAdminService";
 import { formatPrice, formattedDate, getErrorMessage } from "@/utils";
+import { Notice } from "@/components/notice";
 
 const EMPTY: BankTransferSettings = { bankName: "", accountHolder: "", iban: "", proofEmail: "", whatsapp: "", extraNote: "" };
 
@@ -161,9 +162,9 @@ function SubscriptionsPanel() {
         </div>
 
         {error ? (
-          <p role="alert" className="text-sm">
+          <Notice tone="error">
             {getErrorMessage(error, translations.errors, t.loadError)}
-          </p>
+          </Notice>
         ) : !rows ? (
           <Skeleton className="h-40 w-full rounded-xl" />
         ) : rows.length === 0 ? (

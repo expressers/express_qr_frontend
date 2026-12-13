@@ -24,7 +24,7 @@ export { useMyStats, useQrCodeStats, useHeatmap } from "./use_analytics";
 export { useResendVerification } from "./use_resendVerification";
 export { useQrcodeOptions } from "./use_qrcodeOptions";
 export { useChangeEmail } from "./use_changeEmail";
-export { useCanManage } from "./use_canManage";
+export { useCanManage, useCanManagePlans } from "./use_canManage";
 export { useAdminQuery, useDebouncedValue } from "./use_adminQuery";
 export { useFormatDate } from "./use_formatDate";
 export { useAccountLanguage } from "./use_accountLanguage";

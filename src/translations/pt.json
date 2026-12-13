@@ -63,12 +63,23 @@
         "settings": "Configurações",
         "subscription": "Subscrição",
         "reports": "Estatística",
-        "admin": "Admin"
+        "admin": "Admin",
+        "adminOverview": "Resumo",
+        "adminClients": "Clientes",
+        "adminTeam": "Equipa",
+        "adminSubscriptions": "Subscrições",
+        "adminPlans": "Planos e promoções",
+        "adminAudit": "Auditoria"
       },
       "menuShort": {
         "myQrcodes": "QR codes",
         "admin": "Admin",
         "settings": "Definições"
+      },
+      "sections": {
+        "main": "Geral",
+        "account": "Conta",
+        "admin": "Administração"
       }
     },
     "CreateQrcode": {
@@ -167,7 +178,15 @@
       "active": "Activo",
       "typeStatic": "Estático",
       "typeDynamic": "Dinâmico",
-      "actions": "Ações de {title}"
+      "actions": "Ações de {title}",
+      "staticLocked": {
+        "title": "Este QR code não pode ser editado",
+        "why": "É um QR code estático: o conteúdo está gravado na própria imagem. As cópias já impressas ou partilhadas mostrariam sempre o conteúdo antigo, por isso não deixamos alterá-lo.",
+        "howTo": "Para um QR code que possa mudar de destino depois de impresso, crie um QR code dinâmico.",
+        "close": "Entendi",
+        "createDynamic": "Criar QR dinâmico",
+        "pageBack": "Voltar aos meus QR codes"
+      }
     },
     "Search": {
       "label": "Pesquisar",
@@ -1107,6 +1126,32 @@
         "extraNote": "Nota adicional no email (opcional)",
         "saveSettings": "Guardar coordenadas",
         "settingsSaved": "Coordenadas guardadas."
+      },
+      "pages": {
+        "overview": {
+          "title": "Resumo",
+          "subtitle": "Números gerais da plataforma e atalhos para cada área."
+        },
+        "clients": {
+          "title": "Clientes",
+          "subtitle": "Contas de clientes: plano, estado e acesso."
+        },
+        "team": {
+          "title": "Equipa",
+          "subtitle": "Membros da equipa e respectivos papéis."
+        },
+        "subscriptions": {
+          "title": "Subscrições",
+          "subtitle": "Pedidos por transferência e coordenadas bancárias."
+        },
+        "plans": {
+          "title": "Planos e promoções",
+          "subtitle": "Preços, limites, funcionalidades e promoções."
+        },
+        "audit": {
+          "title": "Auditoria",
+          "subtitle": "Registo das acções feitas na gestão."
+        }
       }
     },
     "About": {
@@ -1164,6 +1209,7 @@
     "INVALID_CURRENT_PASSWORD": "A senha actual está incorrecta.",
     "FOLDER_NOT_FOUND": "Esta pasta já não existe.",
     "FOLDER_NAME_TAKEN": "Já existe uma pasta com esse nome.",
-    "FOLDER_LIMIT_EXCEEDED": "Atingiu o máximo de pastas."
+    "FOLDER_LIMIT_EXCEEDED": "Atingiu o máximo de pastas.",
+    "STATIC_QR_NOT_EDITABLE": "Os QR codes estáticos não podem ser editados: o conteúdo está gravado na imagem."
   }
 }

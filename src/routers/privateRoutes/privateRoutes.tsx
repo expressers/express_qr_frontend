@@ -9,10 +9,15 @@ import {
   Subscription,
   QrcodeEdit,
   Admin,
+  AdminClients,
+  AdminTeam,
+  AdminSubscriptions,
+  AdminPlans,
+  AdminAudit,
 } from "@/pages";
 import { AppLayoutPrivate, Profilelayaout } from "@/Layout";
 import { Skeleton, LazyBoundary } from "@/components";
-import { ProtectedRoutes, StaffRoute } from "@/guards";
+import { AdminRoute, ProtectedRoutes, StaffRoute } from "@/guards";
 
 // Estatísticas em chunk próprio: o recharts sai do bundle principal.
 const Statistic = React.lazy(() =>
@@ -51,6 +56,13 @@ function PrivateRoute() {
           <Route path="/dashboard/subscription" element={<Subscription />} />
           <Route element={<StaffRoute />}>
             <Route path="/dashboard/admin" element={<Admin />} />
+            <Route path="/dashboard/admin/clients" element={<AdminClients />} />
+            <Route path="/dashboard/admin/team" element={<AdminTeam />} />
+            <Route path="/dashboard/admin/subscriptions" element={<AdminSubscriptions />} />
+            <Route path="/dashboard/admin/audit" element={<AdminAudit />} />
+            <Route element={<AdminRoute />}>
+              <Route path="/dashboard/admin/plans" element={<AdminPlans />} />
+            </Route>
           </Route>
           <Route path="/dashboard/statistic" element={
               <LazyBoundary>

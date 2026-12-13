@@ -1,2 +1,2 @@
 export { ProtectedRoutes } from "./protectedRoute";
-export { StaffRoute, StaffGate } from "./staffRoute";
+export { StaffRoute, StaffGate, AdminRoute } from "./staffRoute";

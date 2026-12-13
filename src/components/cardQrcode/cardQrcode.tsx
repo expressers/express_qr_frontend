@@ -6,6 +6,7 @@ import { Button } from "../ui";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { QrCodeGenerated } from "../qrCodeGenerated";
 import { PreviewQRCode } from "../previewQRCode";
+import { StaticEditDialog } from "./staticEditDialog";
 import { DeleteQrcodeDialog } from "./deleteQrcodeDialog";
 import { QR_ROW_GRID } from "./qrRowGrid";
 import { QrStatusBadge, QrTypeBadge } from "./qrBadges";
@@ -139,20 +140,39 @@ function CardQrcode({
           <IconAction label={t.download} onClick={() => setIsVisibleDialogSaveImg(true)}>
             <Download aria-hidden />
           </IconAction>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                className="size-11 md:size-9"
-                asChild>
-                <Link to={`/dashboard/qrcode-edit/${id}`} aria-label={t.edit}>
-                  <Pencil aria-hidden />
-                </Link>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent sideOffset={6}>{t.edit}</TooltipContent>
-          </Tooltip>
+          {type === "STATIC" ? (
+            // Estático: o botão fica, mas explica porque não se pode editar.
+            <Tooltip>
+              <StaticEditDialog>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    className="size-11 md:size-9"
+                    aria-label={t.edit}>
+                    <Pencil aria-hidden />
+                  </Button>
+                </TooltipTrigger>
+              </StaticEditDialog>
+              <TooltipContent sideOffset={6}>{t.edit}</TooltipContent>
+            </Tooltip>
+          ) : (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  className="size-11 md:size-9"
+                  asChild>
+                  <Link to={`/dashboard/qrcode-edit/${id}`} aria-label={t.edit}>
+                    <Pencil aria-hidden />
+                  </Link>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent sideOffset={6}>{t.edit}</TooltipContent>
+            </Tooltip>
+          )}
           <Tooltip>
             <DeleteQrcodeDialog id={id} title={title} onDeleted={onDeleted}>
               <TooltipTrigger asChild>

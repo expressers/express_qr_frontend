@@ -38,6 +38,10 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
   --color-subtle-foreground: var(--subtle-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -81,6 +85,13 @@
   /* The single functional hue: errors and destructive states only */
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
+
+  /* Azul da marca: só para chamadas à acção que precisam de destaque (ex.: criar conta). */
+  --brand: #0a5cff;
+  --brand-foreground: #ffffff;
+  /* Avisos (âmbar) e confirmações (verde), sempre com ícone e texto, nunca só cor. */
+  --warning: #a15c07;
+  --success: #15803d;
 
   --border: #dedede; /* decorative hairline */
   --input: #8c8c8c; /* control border, 3:1+ (WCAG 1.4.11) */
@@ -138,6 +149,11 @@
 
   --destructive: #f2b8b5;
   --destructive-foreground: #0b0b0b;
+
+  --brand: #2f73ff;
+  --brand-foreground: #ffffff;
+  --warning: #f5c04a;
+  --success: #6fdc8c;
 
   --border: #ffffff1a;
   --input: #6e6e6e;
@@ -463,6 +479,74 @@
   pointer-events: none;
 }
 
+/* "Criar conta" na página inicial: azul da marca, inclina-se de vez em quando, um brilho
+   atravessa-o e um anel pulsa à volta. Uma só chamada por página, por isso pode chamar a atenção. */
+.home-signup-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden; /* o brilho fica dentro do botão; o anel é box-shadow, não é cortado */
+  transform-origin: 50% 60%;
+  animation:
+    signup-cta-in 420ms var(--ease-out) 300ms both,
+    home-cta-nudge 4.8s var(--ease-in-out) 2.2s infinite,
+    home-cta-ring 2.4s ease-out 1.2s infinite;
+}
+.home-signup-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.38) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: signup-cta-sheen 3.6s var(--ease-in-out) 1.6s infinite;
+  pointer-events: none;
+}
+.home-signup-cta svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-signup-cta:hover {
+    animation-play-state: paused;
+  }
+  .home-signup-cta:hover svg {
+    transform: translateX(3px);
+  }
+}
+.home-signup-cta:active {
+  transform: scale(0.97);
+}
+@keyframes home-cta-nudge {
+  0%, 82%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  86% {
+    transform: rotate(-3deg) scale(1.04);
+  }
+  90% {
+    transform: rotate(2.5deg) scale(1.04);
+  }
+  94% {
+    transform: rotate(-1.5deg) scale(1.02);
+  }
+}
+@keyframes home-cta-ring {
+  0% {
+    box-shadow: 0 8px 24px -8px var(--brand), 0 0 0 0 color-mix(in oklab, var(--brand) 35%, transparent);
+  }
+  70%, 100% {
+    box-shadow: 0 8px 24px -8px var(--brand), 0 0 0 12px color-mix(in oklab, var(--brand) 0%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-signup-cta,
+  .home-signup-cta::after {
+    animation: none;
+  }
+  .home-signup-cta::after {
+    display: none;
+  }
+}
+
 /* Chamada para criar conta no gerador anónimo: entra depois do QR e um brilho atravessa o
    botão de vez em quando. Decorativo e raro: só aparece depois de gerar. */
 .signup-cta {
@@ -472,7 +556,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--foreground) 14%, transparent) 50%, transparent 70%);
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
   transform: translateX(-120%);
   animation: signup-cta-sheen 3.6s cubic-bezier(0.77, 0, 0.175, 1) 1s infinite;
   pointer-events: none;

@@ -26,6 +26,7 @@ import { useCreateQrcode, useGetMeplan, useLang } from "@/hooks";
 import { getImageUrl } from "@/config";
 import { getTypeUsage, previewContent } from "@/utils";
 import { isDynamicCapable, summarizeContent } from "@/lib/qr/qrContent";
+import { Notice } from "@/components/notice";
 
 function QrcodeGenerator() {
   const { data: myPlan, isLoading: isLoadingPlan, refetch: refetchPlan } = useGetMeplan();
@@ -186,12 +187,12 @@ function QrcodeGenerator() {
             {/* Guardar fixo acima da barra inferior no telemóvel */}
             <div className="sticky bottom-[calc(var(--mobile-nav-h)+env(safe-area-inset-bottom))] z-(--z-header) -mx-4 flex flex-col gap-2 border-t bg-background px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
               {selectedAtLimit && (
-                <p className="text-sm font-medium" role="status">
+                <Notice tone="warning" className="p-3">
                   {translations.errors.PLAN_LIMIT_EXCEEDED}{" "}
-                  <Link to="/subscriber" className="underline underline-offset-4">
+                  <Link to="/subscriber" className="font-semibold text-foreground underline underline-offset-4">
                     {t.usage.upgrade}
                   </Link>
-                </p>
+                </Notice>
               )}
               <Button
                 type="submit"

@@ -55,9 +55,14 @@ test.describe("admin", () => {
     await mockApi(page, { ...adminRoutes(seen), "GET /api/account/me": meRoute("STAFF") });
 
     await page.goto("/dashboard");
-    await expect(page.getByRole("link", { name: "Admin" }).first()).toBeVisible();
-    await page.getByRole("link", { name: "Admin" }).first().click();
-    await expect(page).toHaveURL(/\/dashboard\/admin/);
+    // Administração é uma secção do painel lateral, com uma página por área.
+    const sidebar = page.getByRole("navigation", { name: "ExpressQR" }).first();
+    await expect(sidebar.getByText("Administração")).toBeVisible();
+    // Planos e promoções é só para ADMIN.
+    await expect(sidebar.getByRole("link", { name: "Planos e promoções" })).toHaveCount(0);
+    await sidebar.getByRole("link", { name: "Clientes" }).click();
+    await expect(page).toHaveURL(/\/dashboard\/admin\/clients$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Clientes" })).toBeVisible();
 
     const table = page.getByRole("table");
     await expect(table.getByText("ana@test.local")).toBeVisible();
@@ -86,8 +91,9 @@ test.describe("admin", () => {
     await page.getByRole("alertdialog").getByRole("button", { name: "Confirmar" }).click();
     await expect.poll(() => seen.status).toEqual([{ status: "ACTIVE" }]);
 
-    // Audit tab.
-    await page.getByRole("tab", { name: "Auditoria" }).click();
+    // Auditoria: página própria.
+    await sidebar.getByRole("link", { name: "Auditoria" }).click();
+    await expect(page).toHaveURL(/\/dashboard\/admin\/audit$/);
     await expect(page.getByRole("cell", { name: "USER_PLAN_CHANGED" })).toBeVisible();
     await expect(page.getByRole("cell", { name: "admin@test.local" })).toBeVisible();
   });
@@ -100,8 +106,19 @@ test.describe("admin", () => {
     await page.goto("/dashboard");
     await expect(page.getByRole("link", { name: "Painel" }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: "Admin" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Clientes" })).toHaveCount(0);
 
-    await page.goto("/dashboard/admin");
+    await page.goto("/dashboard/admin/clients");
     await expect(page).toHaveURL(/\/dashboard$/);
+  });
+
+  test("STAFF opening /dashboard/admin/plans goes back to the admin overview", async ({ page }) => {
+    await loginAs(page);
+    const seen = { search: [], plan: [], status: [] };
+    await mockApi(page, { ...adminRoutes(seen), "GET /api/account/me": meRoute("STAFF") });
+
+    await page.goto("/dashboard/admin/plans");
+    await expect(page).toHaveURL(/\/dashboard\/admin$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Resumo" })).toBeVisible();
   });
 });

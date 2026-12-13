@@ -14,6 +14,7 @@ import {
 } from "@/service/api/catalogService";
 import { formatPrice, formattedDate, getErrorMessage } from "@/utils";
 import { cn } from "@/lib/utils";
+import { Notice } from "@/components/notice";
 
 type FeatureKey = "customColors" | "customLogo" | "heatmap" | "prioritySupport";
 const FEATURES: FeatureKey[] = ["customColors", "customLogo", "heatmap", "prioritySupport"];
@@ -378,9 +379,9 @@ function CatalogPanel() {
 
   if (error) {
     return (
-      <p role="alert" className="text-sm">
+      <Notice tone="error">
         {getErrorMessage(error, translations.errors, t.loadError)}
-      </p>
+      </Notice>
     );
   }
   if (!catalog) return <Skeleton className="h-96 w-full rounded-xl" />;
