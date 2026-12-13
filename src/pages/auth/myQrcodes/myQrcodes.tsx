@@ -1,8 +1,10 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight, QrCode, SearchX, TriangleAlert } from "lucide-react";
+import { ChevronLeft, ChevronRight, FolderCog, QrCode, Search as SearchIcon, SearchX, TriangleAlert, X } from "lucide-react";
 
-import { Button } from "@/components";
+import { Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components";
+import { FolderManager } from "@/components/folders";
+import { CONTENT_TYPE_ICONS } from "@/components/qrContent";
 import {
   CardQrcode,
   QrEmptyState,
@@ -11,28 +13,63 @@ import {
   QrListSkeleton,
 } from "@/components/cardQrcode";
 import { CreateQrcode } from "@/components/createQrcode";
-import { Search } from "@/components/search";
 import { images } from "@/assets";
-import { useGetQrcodes, useLang } from "@/hooks";
+import { useDebouncedValue, useGetQrcodes, useLang } from "@/hooks";
+import { useFolders } from "@/hooks/use_folders";
+import { qrCodeService, type QrListFilters } from "@/service/api";
+import { QR_CONTENT_TYPES, summarizeContent, type QrContentType } from "@/lib/qr/qrContent";
 import { getImageUrl } from "@/config";
 import { cn } from "@/lib/utils";
 
 type StatusFilter = "ACTIVE" | "INACTIVE" | "ALL";
+const ALL = "__all";
 
 const PAGE_SIZE = 6;
 
 function MyQrcodes() {
   const { translations } = useLang();
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
-  // O filtro é aplicado no servidor: a paginação e o total respeitam-no.
-  const isActiveFilter = statusFilter === "ALL" ? undefined : statusFilter === "ACTIVE";
-  const { data, total, isLoading, error, page, setPage, totalPages, hasMore, refetchQrcodes } =
-    useGetQrcodes(PAGE_SIZE, isActiveFilter);
   const t = translations.pages.MyQrcodes;
+  const tf = translations.components.Folders;
+  const tc = translations.components.QrContent;
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
+  const [searchText, setSearchText] = useState("");
+  const search = useDebouncedValue(searchText.trim(), 300);
+  const [contentType, setContentType] = useState<QrContentType | typeof ALL>(ALL);
+  const [folder, setFolder] = useState<string>(ALL);
+  const [tag, setTag] = useState<string>(ALL);
+  const [tags, setTags] = useState<string[]>([]);
+  const [managing, setManaging] = useState(false);
+  const { folders } = useFolders();
 
-  const changeFilter = (filter: StatusFilter) => {
-    setStatusFilter(filter);
+  useEffect(() => {
+    qrCodeService.tags().then(setTags, () => setTags([]));
+  }, []);
+
+  // Os filtros são aplicados no servidor: a paginação e o total respeitam-nos.
+  const filters: QrListFilters = {
+    ...(statusFilter !== "ALL" && { isActive: statusFilter === "ACTIVE" }),
+    ...(search && { search }),
+    ...(contentType !== ALL && { contentType: [contentType] }),
+    ...(folder !== ALL && { folderId: folder }),
+    ...(tag !== ALL && { tag }),
+  };
+  const filtered = Object.keys(filters).length > 0;
+  const { data, total, isLoading, error, page, setPage, totalPages, hasMore, refetchQrcodes } =
+    useGetQrcodes(PAGE_SIZE, filters);
+
+  // Mudar um filtro volta à primeira página.
+  const filterKey = JSON.stringify(filters);
+  useEffect(() => {
     setPage(1);
+  }, [filterKey, setPage]);
+
+  const changeFilter = (filter: StatusFilter) => setStatusFilter(filter);
+  const clearAll = () => {
+    setStatusFilter("ALL");
+    setSearchText("");
+    setContentType(ALL);
+    setFolder(ALL);
+    setTag(ALL);
   };
 
   const items = useMemo(() => {
@@ -40,8 +77,11 @@ function MyQrcodes() {
       id: item.id,
       title: item.title || t.noTitle,
       link:
-        (item.targetUrl ?? item.staticContent)?.replace(/^https?:\/\//, "") ||
-        t.noLink,
+        (summarizeContent(item.contentType, item.contentData) ?? item.targetUrl ?? item.staticContent)?.replace(
+          /^https?:\/\//,
+          "",
+        ) || t.noLink,
+      contentType: item.contentType,
       date: item.createdAt,
       scans: item.scanCount ?? 0,
       type: item.type,
@@ -53,7 +93,7 @@ function MyQrcodes() {
   // `data` é null até ao primeiro pedido terminar: nunca mostrar "vazio" nesse intervalo.
   const isPending = isLoading || data === null;
 
-  const filters: { value: StatusFilter; label: string }[] = [
+  const statusFilters: { value: StatusFilter; label: string }[] = [
     { value: "ALL", label: t.all },
     { value: "ACTIVE", label: t.active },
     { value: "INACTIVE", label: t.inactive },
@@ -85,14 +125,29 @@ function MyQrcodes() {
         </Button>
       </header>
 
-      {/* Barra de ferramentas: pesquisa + filtro de estado (no servidor) */}
+      {/* Barra de ferramentas: pesquisa, filtros e pastas (tudo no servidor) */}
+      <div className="space-y-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Search variant="field" className="sm:max-w-sm sm:flex-1" />
+        <div className="relative sm:max-w-sm sm:flex-1">
+          <label htmlFor="qr-search" className="sr-only">
+            {t.search}
+          </label>
+          <SearchIcon aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            id="qr-search"
+            type="search"
+            value={searchText}
+            placeholder={t.searchPlaceholder}
+            autoComplete="off"
+            className="pl-9"
+            onChange={(event) => setSearchText(event.target.value)}
+          />
+        </div>
         <div
           role="group"
           aria-label={t.filter}
           className="inline-flex w-full rounded-full border bg-card p-1 sm:w-auto">
-          {filters.map((filter) => {
+          {statusFilters.map((filter) => {
             const selected = statusFilter === filter.value;
             return (
               <button
@@ -113,6 +168,78 @@ function MyQrcodes() {
         </div>
       </div>
 
+      <div className="flex flex-wrap items-center gap-2">
+        <Select value={contentType} onValueChange={(value) => setContentType(value as QrContentType | typeof ALL)}>
+          <SelectTrigger aria-label={t.filterType} className="w-full sm:w-48">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ALL}>{t.allTypes}</SelectItem>
+            {QR_CONTENT_TYPES.map((type) => {
+              const Icon = CONTENT_TYPE_ICONS[type];
+              return (
+                <SelectItem key={type} value={type}>
+                  <Icon aria-hidden className="size-4" />
+                  {tc.types[type].label}
+                </SelectItem>
+              );
+            })}
+          </SelectContent>
+        </Select>
+
+        <Select value={folder} onValueChange={setFolder}>
+          <SelectTrigger aria-label={tf.label} className="w-full min-w-0 sm:w-48">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ALL}>{tf.all}</SelectItem>
+            <SelectItem value="none">{tf.unfiled}</SelectItem>
+            {folders?.map((f) => (
+              <SelectItem key={f.id} value={f.id}>
+                {f.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        {tags.length > 0 && (
+          <Select value={tag} onValueChange={setTag}>
+            <SelectTrigger aria-label={t.filterTag} className="w-full min-w-0 sm:w-40">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL}>{t.allTags}</SelectItem>
+              {tags.map((value) => (
+                <SelectItem key={value} value={value}>
+                  {value}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+
+        <Button type="button" variant="ghost" onClick={() => setManaging(true)}>
+          <FolderCog aria-hidden />
+          {tf.manage}
+        </Button>
+        {filtered && (
+          <Button type="button" variant="ghost" onClick={clearAll}>
+            <X aria-hidden />
+            {t.clearAll}
+          </Button>
+        )}
+      </div>
+      </div>
+
+      <FolderManager
+        open={managing}
+        onOpenChange={setManaging}
+        onDeleted={(id) => {
+          if (folder === id) setFolder(ALL);
+          else refetchQrcodes();
+        }}
+      />
+
       {isPending && !error ? (
         <QrListSkeleton count={PAGE_SIZE} />
       ) : error ? (
@@ -126,13 +253,13 @@ function MyQrcodes() {
             </Button>
           }
         />
-      ) : items.length === 0 && statusFilter !== "ALL" ? (
+      ) : items.length === 0 && filtered ? (
         <QrEmptyState
           icon={SearchX}
           title={t.noQrFiltered}
           action={
-            <Button variant="outline" onClick={() => changeFilter("ALL")}>
-              {t.clearFilter}
+            <Button variant="outline" onClick={clearAll}>
+              {t.clearAll}
             </Button>
           }
         />

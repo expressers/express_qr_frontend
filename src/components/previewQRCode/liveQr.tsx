@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo } from "react";
 
 import { cn } from "@/lib/utils";
-import type { QrColors } from "@/utils/contrast";
+import { renderQrSvg } from "@/lib/qr/qrRender";
+import type { QrDesign } from "@/lib/qr/QrDesign";
 
 interface LiveQrProps {
   content: string;
-  colors: QrColors;
+  design: QrDesign;
   alt: string;
   className?: string;
   /** Chamado quando o conteúdo não cabe num QR (ex.: texto demasiado longo). */
@@ -13,42 +14,25 @@ interface LiveQrProps {
 }
 
 /**
- * QR desenhado no browser enquanto o utilizador escreve. É só uma
- * pré-visualização: a imagem do servidor continua a ser a fonte de verdade.
- * A biblioteca carrega à parte para não pesar no resto da aplicação.
+ * QR desenhado no browser enquanto o utilizador escreve, com o mesmo renderer
+ * SVG do servidor: formas, gradiente, logótipo e moldura aparecem como no ficheiro final.
  */
-function LiveQr({ content, colors, alt, className, onFailedChange }: LiveQrProps) {
-  const [src, setSrc] = useState<string | null>(null);
-  const { dark, light } = colors;
+function LiveQr({ content, design, alt, className, onFailedChange }: LiveQrProps) {
+  const src = useMemo(() => {
+    try {
+      const { svg } = renderQrSvg(content, design, { size: 480 });
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    } catch {
+      return null;
+    }
+  }, [content, design]);
 
   useEffect(() => {
-    let cancelled = false;
-    import("qrcode")
-      .then(({ default: QRCode }) =>
-        QRCode.toDataURL(content, {
-          margin: 2,
-          width: 480,
-          errorCorrectionLevel: "M",
-          color: { dark, light },
-        }),
-      )
-      .then((url) => {
-        if (cancelled) return;
-        setSrc(url);
-        onFailedChange?.(false);
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setSrc(null);
-        onFailedChange?.(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [content, dark, light, onFailedChange]);
+    onFailedChange?.(src === null);
+  }, [src, onFailedChange]);
 
   if (!src) return <div aria-hidden className={cn("size-full", className)} />;
-  return <img src={src} alt={alt} className={cn("size-full object-contain", className)} />;
+  return <img src={src} alt={alt} draggable={false} className={cn("size-full object-contain", className)} />;
 }
 
 export { LiveQr };

@@ -30,7 +30,7 @@ test("PLAN_LIMIT_EXCEEDED is surfaced in the UI without breaking the page", asyn
   await page.goto("/dashboard/qrcode-generator");
   // Default type is STATIC; the title and the URL are both required by the form.
   await page.getByLabel(/^título|^title/i).fill("Promo");
-  await page.getByLabel(/url de destino|destination url/i).fill("https://example.com");
+  await page.getByLabel(/^endereço|^address/i).fill("https://example.com");
   await page.locator("button[type=submit]").first().click();
 
   // Limit message (toast and inline) and the upgrade CTA, which is a link to /subscriber.
