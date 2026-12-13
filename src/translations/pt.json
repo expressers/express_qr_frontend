@@ -759,7 +759,16 @@
       "chartLabel": "Gráfico de leituras por dia",
       "loadingMore": "A carregar...",
       "byCountry": "Por país",
-      "noCountry": "Ainda sem leituras com país conhecido."
+      "noCountry": "Ainda sem leituras com país conhecido.",
+      "heatmapTitle": "Mapa de calor",
+      "heatmapDesc": "Onde os seus QR codes são lidos. A localização é aproximada, ao nível da cidade.",
+      "heatmapLabel": "Mapa de calor das leituras",
+      "heatmapEmpty": "Ainda não há leituras com localização neste período.",
+      "heatmapUnlocated": "{n} leituras antigas sem localização precisa (só o país).",
+      "byRegion": "Por região",
+      "byCity": "Por cidade",
+      "heatmapLocked": "O mapa de calor mostra onde os seus QR codes são lidos, por cidade e região. Está incluído nos planos Pro e Premium.",
+      "heatmapLockedCta": "Ver planos"
     },
     "Settings": {
       "profileDesc": "Os seus dados de conta.",

@@ -432,3 +432,35 @@
   0% { transform: translateX(-100%); }
   100% { transform: translateX(300%); }
 }
+
+/* Mapa de calor: mapa base em cinzentos, a acompanhar a paleta da app. */
+.expressqr-heatmap .expressqr-tiles {
+  filter: grayscale(1) contrast(0.9) brightness(1.05);
+}
+.dark .expressqr-heatmap .expressqr-tiles {
+  filter: grayscale(1) invert(1) contrast(0.85) brightness(0.9);
+}
+.expressqr-heatmap.leaflet-container {
+  background: var(--muted);
+  font-family: inherit;
+  z-index: 0;
+}
+.expressqr-heatmap .leaflet-control-attribution {
+  background: color-mix(in oklab, var(--card) 85%, transparent);
+  color: var(--muted-foreground);
+}
+.expressqr-heatmap .leaflet-control-attribution a {
+  color: inherit;
+  text-decoration: underline;
+}
+.expressqr-heatmap .leaflet-tooltip {
+  border-radius: 8px;
+  border-color: var(--border);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 12px;
+}
+.expressqr-heat-pane {
+  filter: blur(14px);
+  pointer-events: none;
+}

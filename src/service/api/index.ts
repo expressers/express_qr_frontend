@@ -43,6 +43,9 @@ export {
   type DailyPoint,
   type FieldCount,
   type AnalyticsBreakdown,
+  type Heatmap,
+  type HeatmapPoint,
+  type HeatmapRank,
 } from "./analyticsService";
 export {
   adminService,
