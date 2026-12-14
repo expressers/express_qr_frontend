@@ -1034,11 +1034,12 @@
         "paying": "Paying customers",
         "payingDetail": "{pro} Pro · {premium} Premium",
         "revenue": "Estimated monthly revenue",
-        "revenueDetail": "Active plans × monthly price",
+        "revenueDetail": "Active paid plans × monthly price. Free trials don’t count.",
         "qrCodes": "QR codes",
         "qrDetail": "{static} static · {dynamic} dynamic",
         "scans": "Scans (7 days)",
-        "scansDetail": "{n} in total"
+        "scansDetail": "{n} in total",
+        "trialsDetail": "{n} on a free trial"
       },
       "deleteDialog": {
         "title": "Delete {email}'s account?",
