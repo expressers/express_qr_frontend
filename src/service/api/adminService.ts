@@ -32,7 +32,13 @@ export interface AdminUser {
 
 export interface AdminOverview {
   users: { total: number; newLast7Days: number; newLast30Days: number; byStatus: Record<string, number> };
-  plans: { effective: Record<string, number> };
+  plans: {
+    effective: Record<string, number>;
+    /** Subscrições pagas (sem testes grátis). */
+    paying?: { PRO: number; PREMIUM: number };
+    /** Testes grátis activos. */
+    trials?: { PRO: number; PREMIUM: number };
+  };
   qrCodes: { total: number; byType: Record<string, number> };
   scans: { total: number; last7Days: number };
   revenue: { currency: string; monthlyEstimate: number };
