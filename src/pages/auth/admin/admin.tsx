@@ -39,11 +39,12 @@ function Admin() {
   return (
     <AdminPage section="overview">
       <OverviewTiles />
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {/* minmax(0,1fr) e min-w-0: o texto cortado com "…" não pode alargar a coluna no telemóvel. */}
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {links.map((item) => {
           const key = item.url.split("/").pop() as Exclude<AdminSection, "overview">;
           return (
-            <li key={item.url}>
+            <li key={item.url} className="min-w-0">
               <Link
                 to={item.url}
                 className="group flex items-center gap-3 rounded-xl border bg-card p-4 transition-colors duration-(--dur-fast) hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2">

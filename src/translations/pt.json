@@ -52,7 +52,8 @@
         "home": "Início",
         "about": "Sobre",
         "pricing": "Planos"
-      }
+      },
+      "logout": "Terminar sessão"
     },
     "SidebarAppPrivate": {
       "brand": "ExpressQR",

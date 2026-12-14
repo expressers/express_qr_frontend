@@ -190,6 +190,9 @@
 
   body {
     @apply bg-background text-foreground;
+    /* Rede de segurança: nada empurra a página para o lado no telemóvel. "clip" (e não
+       "hidden") não cria um contentor de scroll, por isso os cabeçalhos sticky continuam a funcionar. */
+    overflow-x: clip;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;

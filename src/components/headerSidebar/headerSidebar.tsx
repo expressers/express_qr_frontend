@@ -62,20 +62,21 @@ function HeaderSidebar() {
             ? "md:w-[calc(100%-16rem)] w-full"
             : "md:w-[calc(100%-3rem)] w-full"
         }`}>
-        <div className="flex h-16 md:h-[4.5rem] items-center justify-between gap-3 px-4 md:px-8">
-          <div className="flex items-center gap-2">
+        <div className="flex h-16 md:h-[4.5rem] items-center justify-between gap-2 px-4 sm:gap-3 md:px-8">
+          <div className="flex min-w-0 items-center gap-2">
           {/* No telemóvel a sidebar é um Sheet: este é o único gatilho visível. */}
           <SidebarTrigger className="md:hidden size-11" aria-label={t.openMenu} />
           {myPlan && (
             <Link
               to="/dashboard/subscription"
-              className="rounded-full border border-input px-3 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+              // Em ecrãs muito estreitos (< 360 px) o plano sai do topo: está em Subscrição.
+              className="truncate rounded-full border border-input px-3 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground max-[359px]:hidden">
               {myPlan.plan.displayName}
             </Link>
           )}
           </div>
 
-          <div className="flex items-center gap-2 md:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:gap-3">
             <Search />
             <ToggleTheme />
             <ToggleLang />
@@ -111,7 +112,7 @@ function HeaderSidebar() {
                         {state.user_name ? state.user_name : BRAND_NAME}
                       </span>
                       <span className="text-sm text-center font-medium block ">
-                        {state.user_email ? state.user_email : "qr@bic8.co"}
+                        {state.user_email ?? ""}
                       </span>
                     </div>
                   </div>
@@ -124,7 +125,7 @@ function HeaderSidebar() {
                     }}
                     onTouchEnd={() => setHover(false)}
                     onClick={handleLogout}>
-                    <span>Logout </span>
+                    <span>{t.logout}</span>
                     <LogOut />
                   </Button>
                 </div>
