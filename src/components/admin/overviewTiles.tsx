@@ -11,15 +11,22 @@ function OverviewTiles() {
   const t = translations.pages.Admin.overview;
   const { data, isLoading } = useAdminQuery(() => adminService.overview(), "overview");
 
+  const paying = data?.plans.paying ?? {
+    PRO: data?.plans.effective.PRO ?? 0,
+    PREMIUM: data?.plans.effective.PREMIUM ?? 0,
+  };
+  const trials = (data?.plans.trials?.PRO ?? 0) + (data?.plans.trials?.PREMIUM ?? 0);
+
   const tiles = data
     ? [
         { label: t.users, value: num(data.users.total), detail: t.newUsers.replace("{n}", num(data.users.newLast30Days)) },
         {
+          // Testes grátis não são clientes pagantes: aparecem só no detalhe.
           label: t.paying,
-          value: num((data.plans.effective.PRO ?? 0) + (data.plans.effective.PREMIUM ?? 0)),
-          detail: t.payingDetail
-            .replace("{pro}", num(data.plans.effective.PRO ?? 0))
-            .replace("{premium}", num(data.plans.effective.PREMIUM ?? 0)),
+          value: num(paying.PRO + paying.PREMIUM),
+          detail:
+            t.payingDetail.replace("{pro}", num(paying.PRO)).replace("{premium}", num(paying.PREMIUM)) +
+            (trials > 0 ? ` · ${t.trialsDetail.replace("{n}", num(trials))}` : ""),
         },
         { label: t.revenue, value: kz(data.revenue?.monthlyEstimate ?? 0), detail: t.revenueDetail },
         {

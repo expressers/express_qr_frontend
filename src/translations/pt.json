@@ -1034,11 +1034,12 @@
         "paying": "Clientes pagantes",
         "payingDetail": "{pro} Pro · {premium} Premium",
         "revenue": "Receita mensal estimada",
-        "revenueDetail": "Planos activos × preço mensal",
+        "revenueDetail": "Planos pagos activos × preço mensal. Testes grátis não contam.",
         "qrCodes": "Códigos QR",
         "qrDetail": "{static} estáticos · {dynamic} dinâmicos",
         "scans": "Leituras (7 dias)",
-        "scansDetail": "{n} no total"
+        "scansDetail": "{n} no total",
+        "trialsDetail": "{n} em teste grátis"
       },
       "deleteDialog": {
         "title": "Eliminar a conta de {email}?",
