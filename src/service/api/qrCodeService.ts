@@ -82,12 +82,23 @@ export interface QrListFilters {
   contentType?: QrContentType[];
   /** Id da pasta, ou `none` para os QR fora de pastas. */
   folderId?: string;
+  /** QR em qualquer pasta deste projecto. */
+  projectId?: string;
   tag?: string;
 }
 
 export interface Folder {
   id: string;
   name: string;
+  qrCount: number;
+  /** Projecto da pasta; null = pasta solta. */
+  projectId?: string | null;
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  folderCount: number;
   qrCount: number;
 }
 
@@ -183,17 +194,45 @@ export const folderService = {
     return response.data.data.folders;
   },
 
-  async create(name: string) {
-    const response = await apiClient.post<ApiEnvelope<{ folder: Folder }>>("/api/folders", { name });
+  async create(name: string, projectId: string | null = null) {
+    const response = await apiClient.post<ApiEnvelope<{ folder: Folder }>>("/api/folders", projectId ? { name, projectId } : { name });
     return response.data.data.folder;
   },
 
   async rename(id: string, name: string) {
-    const response = await apiClient.patch<ApiEnvelope<{ folder: Folder }>>(`/api/folders/${encodeURIComponent(id)}`, { name });
+    return folderService.update(id, { name });
+  },
+
+  /** Muda o nome e/ou o projecto (null tira a pasta do projecto). */
+  async update(id: string, changes: { name?: string; projectId?: string | null }) {
+    const response = await apiClient.patch<ApiEnvelope<{ folder: Folder }>>(`/api/folders/${encodeURIComponent(id)}`, changes);
     return response.data.data.folder;
   },
 
   async remove(id: string) {
     await apiClient.delete(`/api/folders/${encodeURIComponent(id)}`);
+  },
+};
+
+/** Projectos (planos pagos): agrupam pastas. */
+export const projectService = {
+  async list() {
+    const response = await apiClient.get<ApiEnvelope<{ projects: Project[] }>>("/api/projects");
+    return response.data.data.projects;
+  },
+
+  async create(name: string) {
+    const response = await apiClient.post<ApiEnvelope<{ project: Project }>>("/api/projects", { name });
+    return response.data.data.project;
+  },
+
+  async rename(id: string, name: string) {
+    const response = await apiClient.patch<ApiEnvelope<{ project: Project }>>(`/api/projects/${encodeURIComponent(id)}`, { name });
+    return response.data.data.project;
+  },
+
+  /** Apaga o projecto; as pastas passam a pastas soltas e os códigos QR ficam onde estão. */
+  async remove(id: string) {
+    await apiClient.delete(`/api/projects/${encodeURIComponent(id)}`);
   },
 };

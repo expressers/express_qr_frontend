@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, FolderCog, QrCode, Search as SearchIcon, SearchX, TriangleAlert, X } from "lucide-react";
 
 import { Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components";
@@ -16,6 +16,7 @@ import { CreateQrcode } from "@/components/createQrcode";
 import { images } from "@/assets";
 import { useDebouncedValue, useGetQrcodes, useLang, useQrPermissions } from "@/hooks";
 import { useFolders } from "@/hooks/use_folders";
+import { useProjects } from "@/hooks/use_projects";
 import { qrCodeService, type QrListFilters } from "@/service/api";
 import { QR_CONTENT_TYPES, summarizeContent, type QrContentType } from "@/lib/qr/qrContent";
 import { getImageUrl } from "@/config";
@@ -36,11 +37,38 @@ function MyQrcodes() {
   const [searchText, setSearchText] = useState("");
   const search = useDebouncedValue(searchText.trim(), 300);
   const [contentType, setContentType] = useState<QrContentType | typeof ALL>(ALL);
-  const [folder, setFolder] = useState<string>(ALL);
+  // Projecto e pasta podem vir no link (ex.: a partir da página de um projecto).
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [project, setProjectState] = useState<string>(() => searchParams.get("project") ?? ALL);
+  const [folder, setFolderState] = useState<string>(() => searchParams.get("folder") ?? ALL);
+  const tp = translations.pages.Projects;
   const [tag, setTag] = useState<string>(ALL);
   const [tags, setTags] = useState<string[]>([]);
   const [managing, setManaging] = useState(false);
   const { folders } = useFolders();
+  const { projects } = useProjects();
+
+  /** Mantém o link em sintonia com os filtros de projecto e pasta (para partilhar ou voltar atrás). */
+  const syncParams = (next: { project?: string; folder?: string }) => {
+    const params = new URLSearchParams(searchParams);
+    for (const [key, value] of Object.entries(next)) {
+      if (value === undefined) continue;
+      if (value === ALL) params.delete(key);
+      else params.set(key, value);
+    }
+    setSearchParams(params, { replace: true });
+  };
+  const setProject = (value: string) => {
+    setProjectState(value);
+    setFolderState(ALL);
+    syncParams({ project: value, folder: ALL });
+  };
+  const setFolder = (value: string) => {
+    setFolderState(value);
+    syncParams({ folder: value });
+  };
+  // Com um projecto escolhido, a lista de pastas mostra só as dele.
+  const visibleFolders = project === ALL ? folders : folders?.filter((f) => f.projectId === project);
 
   useEffect(() => {
     qrCodeService.tags().then(setTags, () => setTags([]));
@@ -52,6 +80,7 @@ function MyQrcodes() {
     ...(search && { search }),
     ...(contentType !== ALL && { contentType: [contentType] }),
     ...(folder !== ALL && { folderId: folder }),
+    ...(folder === ALL && project !== ALL && { projectId: project }),
     ...(tag !== ALL && { tag }),
   };
   const filtered = Object.keys(filters).length > 0;
@@ -69,7 +98,9 @@ function MyQrcodes() {
     setStatusFilter("ALL");
     setSearchText("");
     setContentType(ALL);
-    setFolder(ALL);
+    setProjectState(ALL);
+    setFolderState(ALL);
+    syncParams({ project: ALL, folder: ALL });
     setTag(ALL);
   };
 
@@ -190,14 +221,30 @@ function MyQrcodes() {
           </SelectContent>
         </Select>
 
+        {projects && projects.length > 0 && (
+          <Select value={project} onValueChange={setProject}>
+            <SelectTrigger aria-label={tp.label} className="w-full min-w-0 sm:w-48">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL}>{tp.all}</SelectItem>
+              {projects.map((p) => (
+                <SelectItem key={p.id} value={p.id}>
+                  {p.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+
         <Select value={folder} onValueChange={setFolder}>
           <SelectTrigger aria-label={tf.label} className="w-full min-w-0 sm:w-48">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={ALL}>{tf.all}</SelectItem>
-            <SelectItem value="none">{tf.unfiled}</SelectItem>
-            {folders?.map((f) => (
+            {project === ALL && <SelectItem value="none">{tf.unfiled}</SelectItem>}
+            {visibleFolders?.map((f) => (
               <SelectItem key={f.id} value={f.id}>
                 {f.name}
               </SelectItem>

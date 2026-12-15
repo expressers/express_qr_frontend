@@ -35,7 +35,7 @@ test("PLAN_LIMIT_EXCEEDED is surfaced in the UI without breaking the page", asyn
 
   // Limit message (toast and inline) and the upgrade CTA, which is a link to /subscriber.
   await expect(page.getByText(/limite|limit/i).first()).toBeVisible();
-  const upgrade = page.getByRole("link", { name: /upgrade|plano|subscri|pro/i }).first();
+  const upgrade = page.getByRole("main").getByRole("link", { name: /upgrade|plano|subscri|\bpro\b/i }).first();
   await expect(upgrade).toBeVisible();
   await expect(upgrade).toHaveAttribute("href", /subscri/);
   expect(errors).toEqual([]);
