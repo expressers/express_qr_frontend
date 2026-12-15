@@ -14,7 +14,7 @@ import {
 } from "@/components/cardQrcode";
 import { CreateQrcode } from "@/components/createQrcode";
 import { images } from "@/assets";
-import { useDebouncedValue, useGetQrcodes, useLang } from "@/hooks";
+import { useDebouncedValue, useGetQrcodes, useLang, useQrPermissions } from "@/hooks";
 import { useFolders } from "@/hooks/use_folders";
 import { qrCodeService, type QrListFilters } from "@/service/api";
 import { QR_CONTENT_TYPES, summarizeContent, type QrContentType } from "@/lib/qr/qrContent";
@@ -28,6 +28,7 @@ const PAGE_SIZE = 6;
 
 function MyQrcodes() {
   const { translations } = useLang();
+  const permissionsFor = useQrPermissions();
   const t = translations.pages.MyQrcodes;
   const tf = translations.components.Folders;
   const tc = translations.components.QrContent;
@@ -87,9 +88,10 @@ function MyQrcodes() {
       type: item.type,
       isActive: item.isActive,
       locked: item.locked === true,
+      ...permissionsFor(item),
       image: getImageUrl(item.imageUrl ?? undefined) || images.qrCode.qr_code1,
     }));
-  }, [data, t]);
+  }, [data, t, permissionsFor]);
 
   // `data` é null até ao primeiro pedido terminar: nunca mostrar "vazio" nesse intervalo.
   const isPending = isLoading || data === null;

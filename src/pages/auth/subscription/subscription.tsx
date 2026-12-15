@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Info, Mail } from "lucide-react";
 import { Button, Skeleton } from "@/components";
-import { useGetMeplan, useLang, usePlanManagement, useUserAccount } from "@/hooks";
+import { useGetMeplan, useLang, useOrganization, usePlanManagement, useUserAccount } from "@/hooks";
 import { PaymentsPanel } from "@/components/billing/paymentsPanel";
 import { buildUpgradeMailto, formatLimit, formattedDate, getErrorMessage } from "@/utils";
 import { Notice } from "@/components/notice";
@@ -61,6 +61,9 @@ function Subscription() {
   const { data, isLoading, error, refetch } = useGetMeplan();
   const { catalog } = usePlanManagement();
   const online = catalog.onlinePayments || catalog.transferPayments;
+  // Conta empresa: o plano é do dono; os outros membros só o vêem.
+  const { organization, role: orgRole } = useOrganization();
+  const planByOwner = Boolean(organization) && orgRole !== "OWNER";
   const { translations } = useLang();
   const { state } = useUserAccount();
   const t = translations.pages.Subscription;
@@ -130,6 +133,9 @@ function Subscription() {
                 </dd>
               </div>
             </dl>
+            {planByOwner ? (
+              <Notice tone="info">{t.companyPlan.replace("{company}", organization?.name ?? "")}</Notice>
+            ) : (
             <div className="flex flex-col gap-2 sm:flex-row">
               <Button variant="secondary" size="lg" className="sm:h-10" asChild>
                 <Link to="/subscriber">{t.planButton}</Link>
@@ -147,6 +153,7 @@ function Subscription() {
                 </Button>
               )}
             </div>
+            )}
           </div>
           {!online && (
             <p className="flex items-start gap-2.5 border-t pt-4 text-sm text-muted-foreground">
@@ -156,7 +163,7 @@ function Subscription() {
           )}
         </section>
 
-        <PaymentsPanel onPaid={() => void refetch()} />
+        {!planByOwner && <PaymentsPanel onPaid={() => void refetch()} />}
 
         <section aria-labelledby="usage-title" className="rounded-xl border bg-card p-5 sm:p-6">
           <h2 id="usage-title" className="mb-5 text-sm font-semibold">

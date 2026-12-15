@@ -1,6 +1,7 @@
 import {
   ChartColumnIncreasing,
   CreditCard,
+  Building2,
   Gauge,
   LayoutDashboard,
   QrCode,
@@ -21,6 +22,8 @@ export interface NavItem {
   match?: RegExp;
   /** Só ADMIN. */
   adminOnly?: boolean;
+  /** Só contas empresa. */
+  companyOnly?: boolean;
 }
 
 export interface NavSection {
@@ -48,6 +51,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     key: "account",
     items: [
+      { key: "company", url: "/dashboard/company", icon: Building2, companyOnly: true },
       { key: "subscription", url: "/dashboard/subscription", icon: CreditCard },
       { key: "settings", url: "/dashboard/settings", icon: Settings, match: /^\/dashboard\/profile/ },
     ],

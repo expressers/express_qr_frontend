@@ -68,6 +68,7 @@ function PlanEditor({ plan, onSaved }: { plan: CatalogPlan; onSaved: (catalog: C
     maxStatic: plan.maxQrCodes.STATIC,
     maxDynamic: plan.maxQrCodes.DYNAMIC,
     analyticsWindowDays: plan.analyticsWindowDays,
+    maxMembers: plan.maxMembers ?? 1,
     analyticsFull: plan.features.analytics === "full",
     features: Object.fromEntries(FEATURES.map((k) => [k, Boolean(plan.features[k])])) as Record<FeatureKey, boolean>,
   });
@@ -82,6 +83,7 @@ function PlanEditor({ plan, onSaved }: { plan: CatalogPlan; onSaved: (catalog: C
       maxStatic: form.maxStatic,
       maxDynamic: form.maxDynamic,
       analyticsWindowDays: form.analyticsWindowDays,
+      ...(plan.name === "BUSINESS" ? { maxMembers: form.maxMembers } : {}),
       features: { ...form.features, analytics: form.analyticsFull ? "full" : "basic" },
     };
     if (!isFree) {
@@ -191,6 +193,16 @@ function PlanEditor({ plan, onSaved }: { plan: CatalogPlan; onSaved: (catalog: C
         unlimitedLabel={t.unlimited}
       />
 
+      {plan.name === "BUSINESS" && (
+        <LimitField
+          id={id("members")}
+          label={t.maxMembers}
+          value={form.maxMembers}
+          onChange={(v) => setForm({ ...form, maxMembers: v })}
+          unlimitedLabel={t.unlimited}
+        />
+      )}
+
       <div className="space-y-2">
         <Label htmlFor={id("days")}>{t.historyDays}</Label>
         <Input
@@ -295,10 +307,10 @@ function PromotionForm({ onCreated }: { onCreated: () => void }) {
       </div>
       <fieldset className="space-y-2">
         <legend className="mb-1 text-sm font-medium">{t.promoPlans}</legend>
-        {(["PRO", "PREMIUM"] as const).map((p) => (
+        {(["PRO", "PREMIUM", "BUSINESS"] as const).map((p) => (
           <label key={p} className="flex items-center gap-2 text-sm">
             <Checkbox checked={draft.plans.includes(p)} onCheckedChange={() => setDraft({ ...draft, plans: toggle(draft.plans, p) })} />
-            {p === "PRO" ? "Pro" : "Premium"}
+            {p === "PRO" ? "Pro" : p === "PREMIUM" ? "Premium" : t.businessName}
           </label>
         ))}
       </fieldset>

@@ -32,6 +32,9 @@ export interface QrCode {
   contentData?: Record<string, unknown> | null;
   folderId?: string | null;
   scanCount: number;
+  /** Dono (numa empresa, o dono da empresa) e quem o criou. */
+  ownerId?: string;
+  createdById?: string | null;
   /** Acima do limite do plano actual: guardado, mas bloqueado (sem imagem). */
   locked?: boolean;
   createdAt: string;

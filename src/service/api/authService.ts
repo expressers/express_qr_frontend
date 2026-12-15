@@ -24,11 +24,12 @@ export const authService = {
   },
 
   /** Troca o access token da Google por uma sessão da API (validado no servidor). */
-  async loginWithGoogle(googleAccessToken: string) {
+  /** `account` só conta quando o login cria a conta (registo com a Google). */
+  async loginWithGoogle(googleAccessToken: string, account?: { accountType: "PERSONAL" | "BUSINESS"; companyName?: string }) {
     clearSession();
     const response = await apiClient.post<SessionResponse>(
       "/api/sessions/google",
-      { accessToken: googleAccessToken, locale: localStorage.getItem("lang") === "en" ? "en" : "pt" },
+      { accessToken: googleAccessToken, locale: localStorage.getItem("lang") === "en" ? "en" : "pt", ...account },
     );
     this.storeToken(response.data.data.accessToken);
     return response.data.data;

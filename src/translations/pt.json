@@ -70,7 +70,8 @@
         "adminTeam": "Equipa",
         "adminSubscriptions": "Subscrições",
         "adminPlans": "Planos e promoções",
-        "adminAudit": "Auditoria"
+        "adminAudit": "Auditoria",
+        "company": "Empresa"
       },
       "menuShort": {
         "myQrcodes": "Códigos QR",
@@ -195,7 +196,14 @@
         "howTo": "Para o desbloquear, subscreva um plano com mais códigos QR ou apague códigos QR mais antigos para libertar espaço.",
         "close": "Fechar",
         "plans": "Ver planos"
-      }
+      },
+      "notYours": {
+        "title": "Este código QR é de outro membro",
+        "body": "Na conta empresa, cada membro altera e apaga só os códigos QR que criou. O dono e os administradores podem alterar todos.",
+        "close": "Entendi"
+      },
+      "createdBy": "Criado por {name}",
+      "createdByYou": "Criado por si"
     },
     "Search": {
       "label": "Pesquisar",
@@ -503,10 +511,18 @@
         "passwordLetter": "A senha deve conter pelo menos uma letra",
         "passwordSpecial": "A senha deve conter pelo menos um caractere especial",
         "confpasswordRequired": "Confirme a senha",
-        "passwordMatch": "As senhas devem ser iguais."
+        "passwordMatch": "As senhas devem ser iguais.",
+        "companyRequired": "Indique o nome da empresa."
       },
       "toastSuccess": "Conta criada. Confirme o seu email para continuar.",
-      "toastError": "Não foi possível criar a conta."
+      "toastError": "Não foi possível criar a conta.",
+      "accountType": "Tipo de conta",
+      "personal": "Pessoal",
+      "personalHint": "Só para si",
+      "business": "Empresa",
+      "businessHint": "Para a sua equipa",
+      "companyName": "Nome da empresa",
+      "companyPlaceholder": "Ex.: Expressers"
     },
     "Subscriber": {
       "title": "Planos",
@@ -552,7 +568,11 @@
       "signupToSubscribe": "Criar conta para assinar",
       "methodsAoa": "Pague com Multicaixa Express, referência Multicaixa, PayPay ou cartão Visa/Mastercard. Pagamento seguro com kursiPay.",
       "methodsUsd": "Pague com cartão Visa ou Mastercard, em dólares. Pagamento seguro com kursiPay.",
-      "requestSent": "Pedido registado."
+      "requestSent": "Pedido registado.",
+      "members": "Até {n} pessoas na mesma conta",
+      "membersUnlimited": "Pessoas ilimitadas na mesma conta",
+      "thousandsSeparator": ".",
+      "signupBusiness": "Criar conta empresa"
     },
     "MyProfile": {
       "title": "Meu perfil",
@@ -801,7 +821,8 @@
         "REFUNDED": "Reembolsado"
       },
       "cycleMonthly": "mensal",
-      "cycleAnnual": "anual"
+      "cycleAnnual": "anual",
+      "companyPlan": "O plano é gerido pelo dono da {company}. Fale com ele para mudar de plano."
     },
     "Statistic": {
       "title": "Estatísticas",
@@ -949,7 +970,8 @@
         "FREE": "Free",
         "PRO": "Pro",
         "PREMIUM": "Premium",
-        "INTERNAL": "Equipa"
+        "INTERNAL": "Equipa",
+        "BUSINESS": "Empresa"
       },
       "common": {
         "loadError": "Não foi possível carregar os dados.",
@@ -1040,7 +1062,8 @@
         "qrDetail": "{static} estáticos · {dynamic} dinâmicos",
         "scans": "Leituras (7 dias)",
         "scansDetail": "{n} no total",
-        "trialsDetail": "{n} em teste grátis"
+        "trialsDetail": "{n} em teste grátis",
+        "businessDetail": "{n} Empresa"
       },
       "deleteDialog": {
         "title": "Eliminar a conta de {email}?",
@@ -1107,7 +1130,9 @@
           "scheduled": "Agendada",
           "ended": "Terminada",
           "paused": "Pausada"
-        }
+        },
+        "maxMembers": "Pessoas por conta",
+        "businessName": "Empresa"
       },
       "roleDialog": {
         "title": "Alterar papel",
@@ -1185,7 +1210,7 @@
       },
       "plans": {
         "title": "Planos",
-        "body": "Existem os planos Free, Pro e Premium. Os limites e as funcionalidades de cada um, como as cores personalizadas e as estatísticas completas, estão na página de planos. Ainda não há pagamentos online: o upgrade é activado manualmente pela nossa equipa.",
+        "body": "Existem os planos Free, Pro, Premium e Empresa. Os limites e as funcionalidades de cada um, como as cores personalizadas, as estatísticas completas e as equipas com vários membros, estão na página de planos.",
         "link": "Ver planos"
       },
       "privacy": {
@@ -1197,6 +1222,73 @@
         "retentionUnknown": "Os prazos de cada plano estão na página de planos."
       },
       "cta": "Criar conta"
+    },
+    "Company": {
+      "eyebrow": "Conta empresa",
+      "subtitle": "Todos os membros partilham os códigos QR, as pastas e as estatísticas da empresa.",
+      "createTitle": "Criar conta empresa",
+      "createSubtitle": "Junte a sua equipa: todos trabalham nos mesmos códigos QR, com o plano da empresa.",
+      "name": "Nome da empresa",
+      "namePlaceholder": "Ex.: Expressers",
+      "createButton": "Criar empresa",
+      "created": "Empresa criada.",
+      "roles": {
+        "OWNER": "Dono",
+        "ADMIN": "Administrador",
+        "MEMBER": "Membro"
+      },
+      "seatsTitle": "Lugares",
+      "seatsUnlimited": "{used} pessoas · ilimitado",
+      "planNeededTitle": "Precisa do plano Empresa para convidar pessoas",
+      "planNeededOwner": "O plano actual é só para uma pessoa. Com o plano Empresa pode juntar até 10 pessoas.",
+      "planNeededAdmin": "Peça ao dono da empresa para activar o plano Empresa.",
+      "seePlans": "Ver planos",
+      "inviteTitle": "Convidar pessoas",
+      "inviteEmail": "Email",
+      "inviteRole": "Papel",
+      "inviteButton": "Enviar convite",
+      "inviteSent": "Convite enviado para {email}.",
+      "seatsFull": "Todos os lugares do plano estão ocupados (membros e convites pendentes).",
+      "rolesHelp": "Administradores convidam e removem membros e gerem todos os códigos QR. Membros criam códigos QR e vêem os da equipa, mas só alteram os que criaram.",
+      "membersTitle": "Membros",
+      "joined": "Desde {date}",
+      "memberActions": "Acções para {name}",
+      "makeAdmin": "Tornar administrador",
+      "makeMember": "Tornar membro",
+      "roleChanged": "Papel actualizado.",
+      "remove": "Remover da empresa",
+      "removed": "Membro removido.",
+      "pendingTitle": "Convites pendentes",
+      "expires": "expira a {date}",
+      "cancelInvite": "Cancelar",
+      "inviteCanceled": "Convite cancelado.",
+      "leave": "Sair da empresa",
+      "left": "Saiu da empresa.",
+      "leaveTitle": "Sair da empresa?",
+      "leaveBody": "Deixa de ver os códigos QR da empresa. Os que criou ficam na empresa.",
+      "removeTitle": "Remover {name}?",
+      "removeBody": "Esta pessoa deixa de ver os códigos QR da empresa. Os que criou ficam na empresa.",
+      "cancel": "Cancelar",
+      "error": "Não foi possível concluir a acção."
+    },
+    "Invite": {
+      "loading": "A abrir o convite…",
+      "invalidTitle": "Convite inválido ou expirado",
+      "invalidBody": "Peça a quem o convidou para enviar um novo convite.",
+      "home": "Ir para o início",
+      "title": "Junte-se à {company}",
+      "body": "Foi convidado como {role} para a conta empresa no ExpressQR. O convite foi enviado para {email}.",
+      "roles": {
+        "OWNER": "dono",
+        "ADMIN": "administrador",
+        "MEMBER": "membro"
+      },
+      "accept": "Entrar na {company}",
+      "joined": "Bem-vindo à {company}!",
+      "error": "Não foi possível aceitar o convite.",
+      "needAccount": "Entre ou crie conta com {email} para aceitar.",
+      "signup": "Criar conta",
+      "signin": "Entrar"
     }
   },
   "errors": {
@@ -1232,6 +1324,16 @@
     "STATIC_QR_NOT_EDITABLE": "Os códigos QR estáticos não podem ser editados: o conteúdo está gravado na imagem.",
     "TRIAL_NOT_AVAILABLE": "Este cliente já tem um plano pago activo.",
     "TRIAL_ALREADY_USED": "Este cliente já teve um teste grátis.",
-    "QR_LOCKED": "Este código QR está bloqueado: passa o limite do seu plano."
+    "QR_LOCKED": "Este código QR está bloqueado: passa o limite do seu plano.",
+    "ORG_PLAN_REQUIRED": "Precisa do plano Empresa para convidar pessoas.",
+    "ORG_SEATS_FULL": "Todos os lugares do plano estão ocupados.",
+    "ORG_FORBIDDEN": "Não tem permissão para esta acção na empresa.",
+    "ORG_ALREADY_MEMBER": "Esta pessoa já faz parte da empresa.",
+    "ORG_OTHER_COMPANY": "Esta pessoa já pertence a outra empresa.",
+    "ORG_OWNER_ROLE": "O dono da empresa não pode ser alterado nem removido.",
+    "ORG_NOT_FOUND": "Esta conta não é uma conta empresa.",
+    "ORG_BILLING_OWNER_ONLY": "Só o dono da empresa pode mudar o plano.",
+    "INVITE_INVALID": "Convite inválido ou expirado.",
+    "INVITE_EMAIL_MISMATCH": "Este convite foi enviado para outro email. Entre com a conta desse email."
   }
 }

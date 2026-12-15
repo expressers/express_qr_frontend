@@ -11,11 +11,12 @@ function OverviewTiles() {
   const t = translations.pages.Admin.overview;
   const { data, isLoading } = useAdminQuery(() => adminService.overview(), "overview");
 
-  const paying = data?.plans.paying ?? {
-    PRO: data?.plans.effective.PRO ?? 0,
-    PREMIUM: data?.plans.effective.PREMIUM ?? 0,
+  const paying = {
+    PRO: data?.plans.paying?.PRO ?? data?.plans.effective.PRO ?? 0,
+    PREMIUM: data?.plans.paying?.PREMIUM ?? data?.plans.effective.PREMIUM ?? 0,
+    BUSINESS: data?.plans.paying?.BUSINESS ?? data?.plans.effective.BUSINESS ?? 0,
   };
-  const trials = (data?.plans.trials?.PRO ?? 0) + (data?.plans.trials?.PREMIUM ?? 0);
+  const trials = (data?.plans.trials?.PRO ?? 0) + (data?.plans.trials?.PREMIUM ?? 0) + (data?.plans.trials?.BUSINESS ?? 0);
 
   const tiles = data
     ? [
@@ -23,9 +24,10 @@ function OverviewTiles() {
         {
           // Testes grátis não são clientes pagantes: aparecem só no detalhe.
           label: t.paying,
-          value: num(paying.PRO + paying.PREMIUM),
+          value: num(paying.PRO + paying.PREMIUM + paying.BUSINESS),
           detail:
             t.payingDetail.replace("{pro}", num(paying.PRO)).replace("{premium}", num(paying.PREMIUM)) +
+            (paying.BUSINESS > 0 ? ` · ${t.businessDetail.replace("{n}", num(paying.BUSINESS))}` : "") +
             (trials > 0 ? ` · ${t.trialsDetail.replace("{n}", num(trials))}` : ""),
         },
         { label: t.revenue, value: kz(data.revenue?.monthlyEstimate ?? 0), detail: t.revenueDetail },

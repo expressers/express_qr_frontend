@@ -12,7 +12,7 @@ import {
   useSidebar,
 } from "../ui";
 import { Link, useLocation } from "react-router-dom";
-import { useCanManage, useCanManagePlans, useLang } from "@/hooks";
+import { useCanManage, useCanManagePlans, useLang, useOrganization } from "@/hooks";
 import { BrandMark } from "../brandMark/brandMark";
 import { BRAND_NAME } from "../brandMark/brand";
 import { NAV_SECTIONS, isNavActive } from "./navSections";
@@ -24,10 +24,11 @@ function SidebarAppPrivate() {
   const t = translations.components.SidebarAppPrivate;
   const isStaff = useCanManage();
   const isAdmin = useCanManagePlans();
+  const { isCompany } = useOrganization();
 
   const sections = NAV_SECTIONS.filter((section) => !section.staffOnly || isStaff).map((section) => ({
     ...section,
-    items: section.items.filter((item) => !item.adminOnly || isAdmin),
+    items: section.items.filter((item) => (!item.adminOnly || isAdmin) && (!item.companyOnly || isCompany)),
   }));
 
   return (

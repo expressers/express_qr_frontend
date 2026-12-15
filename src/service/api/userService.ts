@@ -6,6 +6,9 @@ interface RegisterInput {
   lastName: string;
   email: string;
   password: string;
+  /** Conta pessoal (omissão) ou empresa, com o nome da empresa. */
+  accountType?: "PERSONAL" | "BUSINESS";
+  companyName?: string;
 }
 
 export interface UserMe {
