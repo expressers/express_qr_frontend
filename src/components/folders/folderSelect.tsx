@@ -1,10 +1,11 @@
 import { useId, useState } from "react";
 import { FolderCog } from "lucide-react";
 
-import { Button, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui";
+import { Button, Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "../ui";
 import { FolderManager } from "./folderManager";
 import { useLang } from "@/hooks";
 import { useFolders } from "@/hooks/use_folders";
+import { useProjects } from "@/hooks/use_projects";
 
 const NONE = "__none";
 
@@ -18,6 +19,13 @@ function FolderSelect({ value, onChange }: FolderSelectProps) {
   const { translations } = useLang();
   const t = translations.components.Folders;
   const { folders } = useFolders();
+  const { projects } = useProjects();
+  const tp = translations.pages.Projects;
+  // Pastas agrupadas por projecto; as soltas primeiro, como antes.
+  const loose = folders?.filter((f) => !f.projectId) ?? [];
+  const groups = (projects ?? [])
+    .map((project) => ({ project, items: folders?.filter((f) => f.projectId === project.id) ?? [] }))
+    .filter((group) => group.items.length > 0);
   const id = useId();
   const [managing, setManaging] = useState(false);
 
@@ -33,11 +41,36 @@ function FolderSelect({ value, onChange }: FolderSelectProps) {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={NONE}>{t.none}</SelectItem>
-            {folders?.map((folder) => (
-              <SelectItem key={folder.id} value={folder.id}>
-                {folder.name}
-              </SelectItem>
-            ))}
+            {groups.length > 0 ? (
+              <>
+                {loose.length > 0 && (
+                  <SelectGroup>
+                    <SelectLabel>{tp.loose}</SelectLabel>
+                    {loose.map((folder) => (
+                      <SelectItem key={folder.id} value={folder.id}>
+                        {folder.name}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                )}
+                {groups.map(({ project, items }) => (
+                  <SelectGroup key={project.id}>
+                    <SelectLabel>{project.name}</SelectLabel>
+                    {items.map((folder) => (
+                      <SelectItem key={folder.id} value={folder.id}>
+                        {folder.name}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                ))}
+              </>
+            ) : (
+              folders?.map((folder) => (
+                <SelectItem key={folder.id} value={folder.id}>
+                  {folder.name}
+                </SelectItem>
+              ))
+            )}
           </SelectContent>
         </Select>
         <Button type="button" variant="outline" onClick={() => setManaging(true)} className="shrink-0">

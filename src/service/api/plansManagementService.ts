@@ -8,6 +8,8 @@ export interface PlanFeatures {
   analytics?: "basic" | "full";
   /** Mapa de calor das leituras (Pro e Premium). */
   heatmap?: boolean;
+  /** Projectos que agrupam pastas (planos pagos). */
+  projects?: boolean;
   [feature: string]: unknown;
 }
 

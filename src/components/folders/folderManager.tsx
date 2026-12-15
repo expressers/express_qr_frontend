@@ -14,6 +14,7 @@ import {
 } from "../ui";
 import { useLang } from "@/hooks";
 import { useFolders } from "@/hooks/use_folders";
+import { useProjects } from "@/hooks/use_projects";
 import { getErrorCode, getErrorMessage } from "@/utils";
 
 const MAX_NAME = 60;
@@ -32,6 +33,8 @@ function FolderManager({ open, onOpenChange, onDeleted, onCreated }: FolderManag
   const { translations } = useLang();
   const t = translations.components.Folders;
   const { folders, isLoading, create, rename, remove } = useFolders();
+  const { projects } = useProjects();
+  const projectName = (id?: string | null) => (id ? projects?.find((p) => p.id === id)?.name : undefined);
   const base = useId();
   const [name, setName] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
@@ -158,9 +161,14 @@ function FolderManager({ open, onOpenChange, onDeleted, onCreated }: FolderManag
                     </div>
                   ) : (
                     <>
-                      <span className="min-w-0 flex-1 truncate text-sm font-medium">{folder.name}</span>
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium">
+                        {folder.name}
+                        {projectName(folder.projectId) && (
+                          <span className="ml-2 text-xs font-normal text-muted-foreground">{projectName(folder.projectId)}</span>
+                        )}
+                      </span>
                       <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                        {t.count.replace("{count}", String(folder.qrCount))}
+                        {(folder.qrCount === 1 ? t.countOne : t.count).replace("{count}", String(folder.qrCount))}
                       </span>
                       <Button
                         size="icon-sm"

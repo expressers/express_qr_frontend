@@ -40,6 +40,11 @@ async function load(force = false) {
   }
 }
 
+/** Volta a pedir as pastas (ex.: depois de apagar um projecto, as pastas mudam de sítio). */
+export function reloadFolders() {
+  return load(true);
+}
+
 /** Limpa a store (logout). */
 export function resetFolders() {
   folders = null;
@@ -61,8 +66,8 @@ function useFolders() {
 
   const refetch = useCallback(() => load(true), []);
 
-  const create = useCallback(async (name: string) => {
-    const folder = await folderService.create(name.trim());
+  const create = useCallback(async (name: string, projectId: string | null = null) => {
+    const folder = await folderService.create(name.trim(), projectId);
     folders = [...(folders ?? []), { ...folder, qrCount: folder.qrCount ?? 0 }].sort((a, b) => a.name.localeCompare(b.name));
     update();
     return folder;
@@ -75,13 +80,21 @@ function useFolders() {
     return folder;
   }, []);
 
+  /** Põe a pasta noutro projecto (ou tira-a, com null). */
+  const move = useCallback(async (id: string, projectId: string | null) => {
+    const folder = await folderService.update(id, { projectId });
+    folders = (folders ?? []).map((f) => (f.id === id ? { ...f, projectId: folder.projectId ?? null } : f));
+    update();
+    return folder;
+  }, []);
+
   const remove = useCallback(async (id: string) => {
     await folderService.remove(id);
     folders = (folders ?? []).filter((f) => f.id !== id);
     update();
   }, []);
 
-  return { folders: state.folders, isLoading: state.loading, failed: state.failed, refetch, create, rename, remove };
+  return { folders: state.folders, isLoading: state.loading, failed: state.failed, refetch, create, rename, move, remove };
 }
 
 export { useFolders };
