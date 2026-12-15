@@ -85,7 +85,7 @@ function QrcodeGenerator() {
 
       <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_23rem] xl:gap-12">
         <Form {...form}>
-          <form noValidate className="w-full max-w-2xl space-y-8" onSubmit={form.handleSubmit(onSubmit)}>
+          <form id="qr-generator-form" noValidate className="w-full max-w-2xl space-y-8" onSubmit={form.handleSubmit(onSubmit)}>
             <div className="space-y-5" data-qr-content>
               <div className="space-y-2.5">
                 <span id="qr-content-type" className="block text-sm leading-none font-medium select-none">
@@ -184,8 +184,8 @@ function QrcodeGenerator() {
               access={isLoadingPlan ? "loading" : canCustomize ? "enabled" : "locked"}
             />
 
-            {/* Guardar fixo acima da barra inferior no telemóvel */}
-            <div className="sticky bottom-[calc(var(--mobile-nav-h)+env(safe-area-inset-bottom))] z-(--z-header) -mx-4 flex flex-col gap-2 border-t bg-background px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
+            {/* Guardar fixo acima da barra inferior no telemóvel; no computador largo fica debaixo da caixa do código QR. */}
+            <div className="sticky bottom-[calc(var(--mobile-nav-h)+env(safe-area-inset-bottom))] z-(--z-header) -mx-4 flex flex-col gap-2 border-t bg-background px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0 xl:hidden">
               {selectedAtLimit && (
                 <Notice tone="warning" className="p-3">
                   {translations.errors.PLAN_LIMIT_EXCEEDED}{" "}
@@ -231,6 +231,27 @@ function QrcodeGenerator() {
               ) : undefined
             }
           />
+          {!showResult && (
+            <div className="mt-4 hidden flex-col gap-2 xl:flex">
+              {selectedAtLimit && (
+                <Notice tone="warning" className="p-3">
+                  {translations.errors.PLAN_LIMIT_EXCEEDED}{" "}
+                  <Link to="/subscriber" className="font-semibold text-foreground underline underline-offset-4">
+                    {t.usage.upgrade}
+                  </Link>
+                </Notice>
+              )}
+              <Button
+                type="submit"
+                form="qr-generator-form"
+                size="lg"
+                className="w-full"
+                disabled={isLoading || selectedAtLimit || !designValid}>
+                {isLoading && <Spinner />}
+                {t.button.generate}
+              </Button>
+            </div>
+          )}
         </aside>
       </div>
     </div>
