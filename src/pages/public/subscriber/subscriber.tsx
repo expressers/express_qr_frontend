@@ -30,6 +30,11 @@ function readStoredCurrency(): PlanCurrency | null {
   }
 }
 
+/** 1000 → "1.000" em português, "1,000" em inglês. */
+function groupThousands(n: number, separator = ".") {
+  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+}
+
 /** Lista de características de um plano, derivada só dos dados da API. */
 function planFeatures(plan: Plan, t: Record<string, string>): Feature[] {
   const { STATIC, DYNAMIC } = plan.maxQrCodes;
@@ -38,14 +43,14 @@ function planFeatures(plan: Plan, t: Record<string, string>): Feature[] {
       label:
         STATIC === -1
           ? t.unlimitedStatic
-          : (STATIC === 1 ? t.staticLimitOne : t.staticLimit).replace("{n}", String(STATIC)),
+          : (STATIC === 1 ? t.staticLimitOne : t.staticLimit).replace("{n}", groupThousands(STATIC, t.thousandsSeparator)),
       included: true,
     },
     {
       label:
         DYNAMIC === -1
           ? t.unlimitedDynamic
-          : (DYNAMIC === 1 ? t.dynamicLimitOne : t.dynamicLimit).replace("{n}", String(DYNAMIC)),
+          : (DYNAMIC === 1 ? t.dynamicLimitOne : t.dynamicLimit).replace("{n}", groupThousands(DYNAMIC, t.thousandsSeparator)),
       included: true,
     },
     {
@@ -53,6 +58,10 @@ function planFeatures(plan: Plan, t: Record<string, string>): Feature[] {
       included: true,
     },
     { label: t.windowDays.replace("{n}", String(plan.analyticsWindowDays)), included: true },
+    // Plano Empresa: pessoas na mesma conta.
+    ...(plan.maxMembers && plan.maxMembers !== 1
+      ? [{ label: plan.maxMembers === -1 ? t.membersUnlimited : t.members.replace("{n}", String(plan.maxMembers)), included: true }]
+      : []),
     { label: t.customColors, included: Boolean(plan.features.customColors) },
     { label: t.heatmap, included: Boolean(plan.features.heatmap) },
   ];
@@ -100,7 +109,7 @@ function Subscriber() {
   }
 
   async function subscribe(plan: Plan) {
-    if (plan.name !== "PRO" && plan.name !== "PREMIUM") return;
+    if (plan.name !== "PRO" && plan.name !== "PREMIUM" && plan.name !== "BUSINESS") return;
     // Transferência: só regista o pedido; as instruções seguem por email.
     if (!catalog.onlinePayments) {
       try {
@@ -149,7 +158,7 @@ function Subscriber() {
   return (
     <React.Fragment>
       <div className="min-h-dvh w-full">
-        <div className="mx-auto max-w-6xl space-y-10 px-4 pb-24 pt-28 md:pt-36">
+        <div className="mx-auto max-w-7xl space-y-10 px-4 pb-24 pt-28 md:pt-36">
           <header className="max-w-2xl space-y-3">
             <h1 className="text-[2.25rem] font-semibold leading-[1.1] tracking-[-0.03em] text-balance md:text-5xl">
               {t.title}
@@ -218,7 +227,7 @@ function Subscriber() {
           )}
 
           {isLoading ? (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
               {Array.from({ length: 3 }).map((_, index) => (
                 <Skeleton key={index} className="h-[26rem] rounded-2xl" />
               ))}
@@ -229,7 +238,7 @@ function Subscriber() {
             </Notice>
           ) : (
             <>
-              <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-3">
+              <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 xl:grid-cols-4">
                 {plans.map((plan) => {
                   const isFree = plan.name === "FREE";
                   const recommended = plan.name === "PRO";
@@ -330,7 +339,9 @@ function Subscriber() {
                               recommended && "bg-primary-foreground text-primary hover:bg-primary-foreground/90",
                             )}
                             asChild>
-                            <Link to="/auth/signup">{t.signupToSubscribe}</Link>
+                            <Link to={plan.name === "BUSINESS" ? "/auth/signup?type=business" : "/auth/signup"}>
+                              {plan.name === "BUSINESS" ? t.signupBusiness : t.signupToSubscribe}
+                            </Link>
                           </Button>
                         )
                       ) : (

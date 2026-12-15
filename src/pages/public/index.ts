@@ -12,3 +12,4 @@ export { About } from "./about";
 export { Privacy, Terms } from "./legal/legal";
 export { Construction } from "./construction";
 export { Redirect } from "./redirect";
+export { Invite } from "./invite";

@@ -1,7 +1,7 @@
 import apiClient from "./apiClient";
 import type { ApiEnvelope } from "./qrCodeService";
 
-export type ManagedPlan = "FREE" | "PRO" | "PREMIUM";
+export type ManagedPlan = "FREE" | "PRO" | "PREMIUM" | "BUSINESS";
 export type ManagedStatus = "ACTIVE" | "INACTIVE" | "SUSPENDED";
 export type PlanPeriodDays = 30 | 90 | 365;
 
@@ -35,9 +35,9 @@ export interface AdminOverview {
   plans: {
     effective: Record<string, number>;
     /** Subscrições pagas (sem testes grátis). */
-    paying?: { PRO: number; PREMIUM: number };
+    paying?: { PRO: number; PREMIUM: number; BUSINESS?: number };
     /** Testes grátis activos. */
-    trials?: { PRO: number; PREMIUM: number };
+    trials?: { PRO: number; PREMIUM: number; BUSINESS?: number };
   };
   qrCodes: { total: number; byType: Record<string, number> };
   scans: { total: number; last7Days: number };

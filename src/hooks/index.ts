@@ -28,3 +28,5 @@ export { useCanManage, useCanManagePlans } from "./use_canManage";
 export { useAdminQuery, useDebouncedValue } from "./use_adminQuery";
 export { useFormatDate } from "./use_formatDate";
 export { useAccountLanguage } from "./use_accountLanguage";
+export { useOrganization } from "./use_organization";
+export { useQrPermissions } from "./use_qrPermissions";

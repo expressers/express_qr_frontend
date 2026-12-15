@@ -22,7 +22,7 @@ import {
 } from "@/service/api";
 import { getErrorMessage } from "@/utils";
 
-const PLANS: ManagedPlan[] = ["FREE", "PRO", "PREMIUM"];
+const PLANS: ManagedPlan[] = ["FREE", "PRO", "PREMIUM", "BUSINESS"];
 const PERIODS: PlanPeriodDays[] = [30, 90, 365];
 
 function Segmented<T extends string | number>({

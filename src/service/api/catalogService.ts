@@ -2,7 +2,7 @@ import apiClient from "./apiClient";
 import type { ApiEnvelope } from "./qrCodeService";
 import type { BillingCycle, Plan } from "./plansManagementService";
 
-export type EditablePlanName = "FREE" | "PRO" | "PREMIUM";
+export type EditablePlanName = "FREE" | "PRO" | "PREMIUM" | "BUSINESS";
 
 export interface CatalogPlan extends Plan {
   /** Tem alterações feitas no painel. */
@@ -14,6 +14,7 @@ export interface CatalogPlan extends Plan {
     maxStatic: number;
     maxDynamic: number;
     analyticsWindowDays: number;
+    maxMembers?: number;
   };
 }
 
@@ -21,7 +22,7 @@ export interface CatalogPromotion {
   id: string;
   name: string;
   percentOff: number;
-  plans: Array<"PRO" | "PREMIUM">;
+  plans: Array<"PRO" | "PREMIUM" | "BUSINESS">;
   cycles: BillingCycle[];
   startsAt: string;
   endsAt: string | null;
@@ -40,6 +41,8 @@ export interface PlanChanges {
   maxStatic?: number;
   maxDynamic?: number;
   analyticsWindowDays?: number;
+  /** Só o plano Empresa (-1 = ilimitado). */
+  maxMembers?: number;
   features?: {
     customColors?: boolean;
     customLogo?: boolean;
@@ -52,7 +55,7 @@ export interface PlanChanges {
 export interface PromotionDraft {
   name: string;
   percentOff: number;
-  plans: Array<"PRO" | "PREMIUM">;
+  plans: Array<"PRO" | "PREMIUM" | "BUSINESS">;
   cycles: BillingCycle[];
   startsAt?: string | null;
   endsAt?: string | null;

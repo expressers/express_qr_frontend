@@ -34,7 +34,7 @@ import { getErrorMessage } from "@/utils";
 const ALL = "ALL";
 const ROLES = ["USER", "STAFF", "ADMIN"];
 const STATUSES = ["ACTIVE", "INACTIVE", "SUSPENDED", "PENDING_VERIFICATION"];
-const PLANS = ["FREE", "PRO", "PREMIUM"];
+const PLANS = ["FREE", "PRO", "PREMIUM", "BUSINESS"];
 const MANAGED_STATUSES: ManagedStatus[] = ["ACTIVE", "INACTIVE", "SUSPENDED"];
 const PAGE_SIZE = 20;
 

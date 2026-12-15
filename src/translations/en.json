@@ -70,7 +70,8 @@
         "adminTeam": "Team",
         "adminSubscriptions": "Subscriptions",
         "adminPlans": "Plans and promotions",
-        "adminAudit": "Audit log"
+        "adminAudit": "Audit log",
+        "company": "Company"
       },
       "menuShort": {
         "myQrcodes": "QR codes",
@@ -195,7 +196,14 @@
         "howTo": "To unlock it, subscribe to a plan with more QR codes or delete older QR codes to free up space.",
         "close": "Close",
         "plans": "See plans"
-      }
+      },
+      "notYours": {
+        "title": "This QR code belongs to another member",
+        "body": "In a company account, each member only changes and deletes the QR codes they created. The owner and admins can change all of them.",
+        "close": "Got it"
+      },
+      "createdBy": "Created by {name}",
+      "createdByYou": "Created by you"
     },
     "Search": {
       "label": "Search",
@@ -503,10 +511,18 @@
         "passwordLetter": "Password must include at least one letter",
         "passwordSpecial": "Password must include at least one special character",
         "confpasswordRequired": "Confirm your password",
-        "passwordMatch": "Passwords must match."
+        "passwordMatch": "Passwords must match.",
+        "companyRequired": "Enter the company name."
       },
       "toastSuccess": "Account created. Confirm your email to continue.",
-      "toastError": "Could not create the account."
+      "toastError": "Could not create the account.",
+      "accountType": "Account type",
+      "personal": "Personal",
+      "personalHint": "Just for you",
+      "business": "Company",
+      "businessHint": "For your team",
+      "companyName": "Company name",
+      "companyPlaceholder": "E.g. Expressers"
     },
     "Subscriber": {
       "title": "Plans",
@@ -552,7 +568,11 @@
       "signupToSubscribe": "Create an account to subscribe",
       "methodsAoa": "Pay with Multicaixa Express, Multicaixa reference, PayPay or Visa/Mastercard. Secure payment by kursiPay.",
       "methodsUsd": "Pay by Visa or Mastercard, in US dollars. Secure payment by kursiPay.",
-      "requestSent": "Request received."
+      "requestSent": "Request received.",
+      "members": "Up to {n} people in one account",
+      "membersUnlimited": "Unlimited people in one account",
+      "thousandsSeparator": ",",
+      "signupBusiness": "Create a company account"
     },
     "MyProfile": {
       "title": "My Profile",
@@ -801,7 +821,8 @@
         "REFUNDED": "Refunded"
       },
       "cycleMonthly": "monthly",
-      "cycleAnnual": "annual"
+      "cycleAnnual": "annual",
+      "companyPlan": "The plan is managed by the {company} owner. Talk to them to change plans."
     },
     "Statistic": {
       "title": "Statistics",
@@ -949,7 +970,8 @@
         "FREE": "Free",
         "PRO": "Pro",
         "PREMIUM": "Premium",
-        "INTERNAL": "Team"
+        "INTERNAL": "Team",
+        "BUSINESS": "Company"
       },
       "common": {
         "loadError": "Could not load the data.",
@@ -1040,7 +1062,8 @@
         "qrDetail": "{static} static · {dynamic} dynamic",
         "scans": "Scans (7 days)",
         "scansDetail": "{n} in total",
-        "trialsDetail": "{n} on a free trial"
+        "trialsDetail": "{n} on a free trial",
+        "businessDetail": "{n} Company"
       },
       "deleteDialog": {
         "title": "Delete {email}'s account?",
@@ -1107,7 +1130,9 @@
           "scheduled": "Scheduled",
           "ended": "Ended",
           "paused": "Paused"
-        }
+        },
+        "maxMembers": "People per account",
+        "businessName": "Company"
       },
       "roleDialog": {
         "title": "Change role",
@@ -1185,7 +1210,7 @@
       },
       "plans": {
         "title": "Plans",
-        "body": "There are Free, Pro and Premium plans. The limits and features of each, such as custom colours and full analytics, are on the plans page. There are no online payments yet: upgrades are activated manually by our team.",
+        "body": "There are Free, Pro, Premium and Company plans. The limits and features of each, such as custom colours, full analytics and teams with several members, are on the plans page.",
         "link": "See plans"
       },
       "privacy": {
@@ -1197,6 +1222,73 @@
         "retentionUnknown": "Each plan's period is on the plans page."
       },
       "cta": "Create account"
+    },
+    "Company": {
+      "eyebrow": "Company account",
+      "subtitle": "Every member shares the company’s QR codes, folders and statistics.",
+      "createTitle": "Create a company account",
+      "createSubtitle": "Bring your team together: everyone works on the same QR codes, on the company plan.",
+      "name": "Company name",
+      "namePlaceholder": "E.g. Expressers",
+      "createButton": "Create company",
+      "created": "Company created.",
+      "roles": {
+        "OWNER": "Owner",
+        "ADMIN": "Admin",
+        "MEMBER": "Member"
+      },
+      "seatsTitle": "Seats",
+      "seatsUnlimited": "{used} people · unlimited",
+      "planNeededTitle": "You need the Company plan to invite people",
+      "planNeededOwner": "The current plan is for one person. With the Company plan you can bring up to 10 people.",
+      "planNeededAdmin": "Ask the company owner to activate the Company plan.",
+      "seePlans": "See plans",
+      "inviteTitle": "Invite people",
+      "inviteEmail": "Email",
+      "inviteRole": "Role",
+      "inviteButton": "Send invite",
+      "inviteSent": "Invite sent to {email}.",
+      "seatsFull": "All plan seats are taken (members and pending invites).",
+      "rolesHelp": "Admins invite and remove members and manage every QR code. Members create QR codes and see the team’s, but only change the ones they created.",
+      "membersTitle": "Members",
+      "joined": "Since {date}",
+      "memberActions": "Actions for {name}",
+      "makeAdmin": "Make admin",
+      "makeMember": "Make member",
+      "roleChanged": "Role updated.",
+      "remove": "Remove from company",
+      "removed": "Member removed.",
+      "pendingTitle": "Pending invites",
+      "expires": "expires on {date}",
+      "cancelInvite": "Cancel",
+      "inviteCanceled": "Invite cancelled.",
+      "leave": "Leave company",
+      "left": "You left the company.",
+      "leaveTitle": "Leave the company?",
+      "leaveBody": "You will no longer see the company’s QR codes. The ones you created stay with the company.",
+      "removeTitle": "Remove {name}?",
+      "removeBody": "This person will no longer see the company’s QR codes. The ones they created stay with the company.",
+      "cancel": "Cancel",
+      "error": "Could not complete the action."
+    },
+    "Invite": {
+      "loading": "Opening the invite…",
+      "invalidTitle": "Invalid or expired invite",
+      "invalidBody": "Ask the person who invited you to send a new invite.",
+      "home": "Go to home",
+      "title": "Join {company}",
+      "body": "You were invited as {role} to the company account on ExpressQR. The invite was sent to {email}.",
+      "roles": {
+        "OWNER": "owner",
+        "ADMIN": "admin",
+        "MEMBER": "member"
+      },
+      "accept": "Join {company}",
+      "joined": "Welcome to {company}!",
+      "error": "Could not accept the invite.",
+      "needAccount": "Sign in or create an account with {email} to accept.",
+      "signup": "Create account",
+      "signin": "Sign in"
     }
   },
   "errors": {
@@ -1232,6 +1324,16 @@
     "STATIC_QR_NOT_EDITABLE": "Static QR codes can’t be edited: their content is stored in the image.",
     "TRIAL_NOT_AVAILABLE": "This customer already has an active paid plan.",
     "TRIAL_ALREADY_USED": "This customer already had a free trial.",
-    "QR_LOCKED": "This QR code is locked: it is over your plan limit."
+    "QR_LOCKED": "This QR code is locked: it is over your plan limit.",
+    "ORG_PLAN_REQUIRED": "You need the Company plan to invite people.",
+    "ORG_SEATS_FULL": "All plan seats are taken.",
+    "ORG_FORBIDDEN": "You don’t have permission for this in the company.",
+    "ORG_ALREADY_MEMBER": "This person is already in the company.",
+    "ORG_OTHER_COMPANY": "This person already belongs to another company.",
+    "ORG_OWNER_ROLE": "The company owner can’t be changed or removed.",
+    "ORG_NOT_FOUND": "This is not a company account.",
+    "ORG_BILLING_OWNER_ONLY": "Only the company owner can change the plan.",
+    "INVITE_INVALID": "Invalid or expired invite.",
+    "INVITE_EMAIL_MISMATCH": "This invite was sent to another email. Sign in with that email’s account."
   }
 }

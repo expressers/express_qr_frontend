@@ -9,6 +9,7 @@ import {
   Subscription,
   QrcodeEdit,
   Admin,
+  Company,
   AdminClients,
   AdminTeam,
   AdminSubscriptions,
@@ -54,6 +55,7 @@ function PrivateRoute() {
           />
           <Route path="/dashboard/qrcode-edit/:id" element={<QrcodeEdit />} />
           <Route path="/dashboard/subscription" element={<Subscription />} />
+          <Route path="/dashboard/company" element={<Company />} />
           <Route element={<StaffRoute />}>
             <Route path="/dashboard/admin" element={<Admin />} />
             <Route path="/dashboard/admin/clients" element={<AdminClients />} />
