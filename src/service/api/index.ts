@@ -28,6 +28,8 @@ export {
 export {
   qrCodeService,
   folderService,
+  projectService,
+  type Project,
   type Folder,
   type QrListFilters,
   type QrContentType,

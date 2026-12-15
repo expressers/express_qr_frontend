@@ -1,6 +1,7 @@
 import {
   ChartColumnIncreasing,
   CreditCard,
+  FolderKanban,
   Building2,
   Gauge,
   LayoutDashboard,
@@ -45,6 +46,7 @@ export const NAV_SECTIONS: NavSection[] = [
         icon: QrCode,
         match: /^\/dashboard\/qrcode-(edit|generator)/,
       },
+      { key: "projects", url: "/dashboard/projects", icon: FolderKanban, match: /^\/dashboard\/projects\// },
       { key: "reports", url: "/dashboard/statistic", icon: ChartColumnIncreasing },
     ],
   },
