@@ -16,8 +16,8 @@ import { formatPrice, formattedDate, getErrorMessage } from "@/utils";
 import { cn } from "@/lib/utils";
 import { Notice } from "@/components/notice";
 
-type FeatureKey = "customColors" | "customLogo" | "heatmap" | "projects" | "prioritySupport";
-const FEATURES: FeatureKey[] = ["customColors", "customLogo", "heatmap", "projects", "prioritySupport"];
+type FeatureKey = "customColors" | "customLogo" | "heatmap" | "projects" | "forms" | "prioritySupport";
+const FEATURES: FeatureKey[] = ["customColors", "customLogo", "heatmap", "projects", "forms", "prioritySupport"];
 
 /** Campo numérico com opção "ilimitado" (-1). */
 function LimitField({

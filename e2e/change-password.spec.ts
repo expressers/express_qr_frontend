@@ -14,7 +14,7 @@ test("wrong current password shows an error and keeps the session", async ({ pag
   const passwords = page.locator("input[type=password]");
   await passwords.nth(0).fill("Wrong-password1!");
   await passwords.nth(1).fill("Brand-new-pass1!");
-  await page.locator("button[type=submit]").click();
+  await page.locator("button[type=submit]:visible").click();
 
   await expect(page.locator("[data-sonner-toast]").first()).toBeVisible();
   await expect(page).toHaveURL(/\/dashboard\/profile\/updatepassword/);

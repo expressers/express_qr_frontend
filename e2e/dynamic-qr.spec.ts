@@ -22,7 +22,7 @@ test("authenticated user sees a dynamic QR in the list and the edit page loads i
   const url = page.locator("input[value='https://promo.test']");
   await expect(url).toBeVisible();
   await url.fill("https://changed.test");
-  await page.locator("button[type=submit]").first().click();
+  await page.locator("button[type=submit]:visible").first().click();
   await expect.poll(() => patched?.content).toEqual({ url: "https://changed.test" });
   expect(patched?.contentType).toBe("URL");
 });

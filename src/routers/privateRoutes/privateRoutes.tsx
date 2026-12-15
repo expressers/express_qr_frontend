@@ -12,6 +12,8 @@ import {
   Company,
   Projects,
   ProjectDetail,
+  Forms,
+  FormEditor,
   AdminClients,
   AdminTeam,
   AdminSubscriptions,
@@ -60,6 +62,8 @@ function PrivateRoute() {
           <Route path="/dashboard/company" element={<Company />} />
           <Route path="/dashboard/projects" element={<Projects />} />
           <Route path="/dashboard/projects/:id" element={<ProjectDetail />} />
+          <Route path="/dashboard/forms" element={<Forms />} />
+          <Route path="/dashboard/forms/:id" element={<FormEditor />} />
           <Route element={<StaffRoute />}>
             <Route path="/dashboard/admin" element={<Admin />} />
             <Route path="/dashboard/admin/clients" element={<AdminClients />} />

@@ -10,6 +10,8 @@ export interface PlanFeatures {
   heatmap?: boolean;
   /** Projectos que agrupam pastas (planos pagos). */
   projects?: boolean;
+  /** Criador de formulários (Pro, Premium e Empresa). */
+  forms?: boolean;
   [feature: string]: unknown;
 }
 

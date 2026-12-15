@@ -31,7 +31,7 @@ test("PLAN_LIMIT_EXCEEDED is surfaced in the UI without breaking the page", asyn
   // Default type is STATIC; the title and the URL are both required by the form.
   await page.getByLabel(/^título|^title/i).fill("Promo");
   await page.getByLabel(/^endereço|^address/i).fill("https://example.com");
-  await page.locator("button[type=submit]").first().click();
+  await page.locator("button[type=submit]:visible").first().click();
 
   // Limit message (toast and inline) and the upgrade CTA, which is a link to /subscriber.
   await expect(page.getByText(/limite|limit/i).first()).toBeVisible();

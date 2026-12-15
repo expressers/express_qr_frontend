@@ -101,7 +101,7 @@ test.describe("session revocation", () => {
     const passwords = page.locator("input[type=password]");
     await passwords.nth(0).fill("Old-password1!");
     await passwords.nth(1).fill("Brand-new-pass1!");
-    await page.locator("button[type=submit]").click();
+    await page.locator("button[type=submit]:visible").click();
 
     await expect(page).toHaveURL(/\/auth\/signin\?reason=password-changed/);
     await expect(page.getByTestId("signin-notice")).toContainText("Senha alterada");

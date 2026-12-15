@@ -108,7 +108,7 @@ function QrcodeEditForm({ qrcode }: { qrcode: QrCode }) {
   return (
     <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_23rem] xl:gap-12">
       <Form {...form}>
-        <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="w-full max-w-2xl space-y-6">
+        <form id="qr-edit-form" noValidate onSubmit={form.handleSubmit(onSubmit)} className="w-full max-w-2xl space-y-6">
           {/* Tipo: só leitura */}
           <div className="flex items-start gap-3 rounded-xl border bg-muted/50 p-4">
             <Lock size={16} aria-hidden className="mt-0.5 shrink-0 text-muted-foreground" />
@@ -224,7 +224,7 @@ function QrcodeEditForm({ qrcode }: { qrcode: QrCode }) {
           />
 
           {/* Guardar fixo acima da barra inferior no telemóvel */}
-          <div className="sticky bottom-[calc(var(--mobile-nav-h)+env(safe-area-inset-bottom))] z-(--z-header) -mx-4 flex items-center gap-3 border-t bg-background px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
+          <div className="sticky bottom-[calc(var(--mobile-nav-h)+env(safe-area-inset-bottom))] z-(--z-header) -mx-4 flex items-center gap-3 border-t bg-background px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0 xl:hidden">
             <Button
               type="submit"
               size="lg"
@@ -281,6 +281,21 @@ function QrcodeEditForm({ qrcode }: { qrcode: QrCode }) {
             </>
           }
         />
+        {/* No computador largo, Guardar fica logo debaixo da caixa do código QR (sempre à vista). */}
+        <div className="mt-4 hidden items-center gap-3 xl:flex">
+          <Button
+            type="submit"
+            form="qr-edit-form"
+            size="lg"
+            className="flex-1"
+            disabled={isLoading || (designChanged && !designValid)}>
+            {isLoading && <Spinner />}
+            {t.save}
+          </Button>
+          <Button type="button" variant="ghost" size="lg" asChild>
+            <Link to="/dashboard/my-qrcodes">{t.cancel}</Link>
+          </Button>
+        </div>
       </aside>
     </div>
   );
