@@ -15,14 +15,14 @@ test.describe("auth", () => {
     const passwords = page.locator("input[type=password]");
     await passwords.nth(0).fill("Password123!");
     await passwords.nth(1).fill("Password123!"); // "Confirmar Senha"
-    await page.locator("button[type=submit]").click();
+    await page.locator("button[type=submit]:visible").click();
     await expect(page).toHaveURL(/signup/);
     await expect(page.locator("[data-sonner-toast], [role=alert], [role=status]").first()).toBeVisible();
   });
 
   test("registration validates empty required fields client-side", async ({ page }) => {
     await page.goto("/auth/signup");
-    await page.locator("button[type=submit]").click();
+    await page.locator("button[type=submit]:visible").click();
     await expect(page).toHaveURL(/signup/);
   });
 
@@ -34,7 +34,7 @@ test.describe("auth", () => {
     await page.goto("/auth/signin");
     await page.locator("input[type=email]").fill("ana@test.local");
     await page.locator("input[type=password]").fill("password123");
-    await page.locator("button[type=submit]").first().click();
+    await page.locator("button[type=submit]:visible").first().click();
     await expect(page).toHaveURL(/\/dashboard/);
     expect(await page.evaluate(() => localStorage.getItem("auth_token"))).toBeTruthy();
   });
@@ -46,7 +46,7 @@ test.describe("auth", () => {
     await page.goto("/auth/signin");
     await page.locator("input[type=email]").fill("ana@test.local");
     await page.locator("input[type=password]").fill("password123");
-    await page.locator("button[type=submit]").first().click();
+    await page.locator("button[type=submit]:visible").first().click();
     // EMAIL_NOT_VERIFIED sends the user to the verification screen (e-mail kept in router state).
     await expect(page).toHaveURL(/\/auth\/verify-account/);
   });
@@ -58,7 +58,7 @@ test.describe("auth", () => {
     await page.goto("/auth/signin");
     await page.locator("input[type=email]").fill("ana@test.local");
     await page.locator("input[type=password]").fill("wrong-password");
-    await page.locator("button[type=submit]").first().click();
+    await page.locator("button[type=submit]:visible").first().click();
     await expect(page).toHaveURL(/\/auth\/signin/);
     await expect(page.locator("[data-sonner-toast]").first()).toBeVisible();
   });

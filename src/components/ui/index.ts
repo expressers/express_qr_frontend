@@ -25,3 +25,4 @@ export * from "./pagination";
 export * from "./table";
 export * from "./drawer";
 export * from "./tooltip";
+export * from "./switch";
