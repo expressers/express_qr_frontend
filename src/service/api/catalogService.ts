@@ -48,6 +48,7 @@ export interface PlanChanges {
     customLogo?: boolean;
     heatmap?: boolean;
     projects?: boolean;
+    forms?: boolean;
     prioritySupport?: boolean;
     analytics?: "basic" | "full";
   };

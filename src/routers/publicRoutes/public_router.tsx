@@ -12,6 +12,7 @@ import {
   Construction,
   Redirect,
   Invite,
+  FormFill,
   Privacy,
   Terms,
 } from "@/pages";
@@ -48,6 +49,7 @@ function PublicRouter() {
       <Route path="/confirm-email" element={<ConfirmEmail />} />
       <Route path="/r/:slug" element={<Redirect />} />
       <Route path="/invite/:token" element={<Invite />} />
+      <Route path="/f/:slug" element={<FormFill />} />
       <Route path="/construction" element={<Construction/>} />
     </React.Fragment>
   );

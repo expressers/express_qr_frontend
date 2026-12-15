@@ -65,6 +65,7 @@ function planFeatures(plan: Plan, t: Record<string, string>): Feature[] {
     { label: t.customColors, included: Boolean(plan.features.customColors) },
     { label: t.heatmap, included: Boolean(plan.features.heatmap) },
     { label: t.projects, included: Boolean(plan.features.projects) },
+    { label: t.forms, included: Boolean(plan.features.forms) },
   ];
 }
 
