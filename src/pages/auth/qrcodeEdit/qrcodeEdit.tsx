@@ -24,7 +24,7 @@ import { ContentFields, ContentTypePicker } from "@/components/qrContent";
 import { QrDesignPanel } from "@/components/qrDesign";
 import { FolderSelect } from "@/components/folders";
 import { DYNAMIC_CONTENT_TYPES, QR_CONTENT_TYPES } from "@/lib/qr/qrContent";
-import { useEditQrcode, useGetMeplan, useGetQrcode, useLang } from "@/hooks";
+import { useEditQrcode, useGetMeplan, useGetQrcode, useLang, useQrPermissions } from "@/hooks";
 import type { QrCode } from "@/service/api";
 import { getImageUrl } from "@/config";
 import { getErrorMessage, previewContent } from "@/utils";
@@ -309,6 +309,7 @@ function QrcodeEdit() {
   const { data, isLoading, error } = useGetQrcode(id);
   const { translations } = useLang();
   const t = translations.pages.QrcodeEdit;
+  const permissionsFor = useQrPermissions();
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -336,6 +337,18 @@ function QrcodeEdit() {
             </Button>
           }
         />
+      ) : !permissionsFor(data).canModify ? (
+        <Notice
+          tone="warning"
+          className="max-w-2xl"
+          title={translations.components.CardQrcode.notYours.title}
+          action={
+            <Button variant="outline" asChild>
+              <Link to="/dashboard/my-qrcodes">{translations.components.CardQrcode.staticLocked.pageBack}</Link>
+            </Button>
+          }>
+          {translations.components.CardQrcode.notYours.body}
+        </Notice>
       ) : data.locked ? (
         <Notice
           tone="error"

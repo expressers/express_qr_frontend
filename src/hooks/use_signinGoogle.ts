@@ -6,7 +6,8 @@ import { getErrorMessage } from "@/utils";
 import { useLang } from "./use_Lang";
 import { useLoadingPage } from "./use_loadingPage";
 
-function useSigninGoogle() {
+/** `getAccount`: tipo de conta escolhido no registo (só usado se o login criar a conta). */
+function useSigninGoogle(getAccount?: () => { accountType: "PERSONAL" | "BUSINESS"; companyName?: string } | undefined) {
   const navigate = useNavigate();
   const { translations } = useLang();
   const t = translations.pages.SignIn;
@@ -14,7 +15,7 @@ function useSigninGoogle() {
 
   async function handleGoogleLogin(accessToken: string) {
     try {
-      await authService.loginWithGoogle(accessToken);
+      await authService.loginWithGoogle(accessToken, getAccount?.());
       navigate("/dashboard", { replace: true });
       toast.success(t.toastSuccess);
       setIsVisible(true);

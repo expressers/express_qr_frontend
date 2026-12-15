@@ -1,7 +1,7 @@
 import apiClient from "./apiClient";
 import type { ApiEnvelope } from "./qrCodeService";
 
-export type PlanName = "FREE" | "PRO" | "PREMIUM" | "INTERNAL";
+export type PlanName = "FREE" | "PRO" | "PREMIUM" | "INTERNAL" | "BUSINESS";
 
 export interface PlanFeatures {
   customColors?: boolean;
@@ -19,6 +19,8 @@ export interface Plan {
   maxQrCodes: { STATIC: number; DYNAMIC: number };
   features: PlanFeatures;
   analyticsWindowDays: number;
+  /** Pessoas na conta (1 = individual; -1 = ilimitado). Só o plano Empresa tem mais de 1. */
+  maxMembers?: number;
   /** Preços de tabela: kwanzas na raiz (compatibilidade) e cada moeda em `prices`. */
   pricing?: {
     currency: "AOA";
@@ -112,7 +114,7 @@ export const plansManagementService = {
   },
 
   /** Cria o pagamento no servidor (o valor é sempre calculado lá) e devolve o link do checkout. */
-  async startCheckout(input: { plan: "PRO" | "PREMIUM"; cycle: BillingCycle; currency: PlanCurrency }) {
+  async startCheckout(input: { plan: "PRO" | "PREMIUM" | "BUSINESS"; cycle: BillingCycle; currency: PlanCurrency }) {
     const response = await apiClient.post<
       ApiEnvelope<{ mode: "online" | "transfer"; paymentId: string; checkoutUrl?: string }>
     >(

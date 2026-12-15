@@ -9,7 +9,7 @@ import {
   QrListSkeleton,
 } from "@/components/cardQrcode";
 import { CreateQrcode, PlanUsageCard } from "@/components/createQrcode";
-import { useGetMeplan, useGetQrcodes, useLang, useUserGetMe } from "@/hooks";
+import { useGetMeplan, useGetQrcodes, useLang, useQrPermissions, useUserGetMe } from "@/hooks";
 import { images } from "@/assets";
 import { getImageUrl } from "@/config";
 
@@ -17,6 +17,7 @@ function Dashboard() {
   const { data, total, isLoading, error, refetchQrcodes } = useGetQrcodes();
   const { data: myPlan, isLoading: isLoadingPlan, refetch: refetchPlan } = useGetMeplan();
   const { translations } = useLang();
+  const permissionsFor = useQrPermissions();
   useUserGetMe();
   const t = translations.pages.dashboard;
 
@@ -34,6 +35,7 @@ function Dashboard() {
     type: item.type,
     isActive: item.isActive,
     locked: item.locked === true,
+    ...permissionsFor(item),
     image: getImageUrl(item.imageUrl ?? undefined) || images.qrCode.qr_code1,
   }));
 

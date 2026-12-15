@@ -1,5 +1,6 @@
-import React from "react";
-import { Outlet } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Outlet, useNavigate } from "react-router-dom";
+import { PENDING_INVITE_KEY } from "@/service/api";
 import {
   MobileSidebar,
   SidebarProvider,
@@ -12,6 +13,13 @@ import { useUserGetMe } from "@/hooks";
 function AppLayoutPrivate() {
   // Mantém papel e permissões da conta actuais (menu Admin, guardas) em toda a área privada.
   useUserGetMe();
+  const navigate = useNavigate();
+
+  // Convite aberto antes de entrar ou de criar conta: volta a ele depois da sessão iniciada.
+  useEffect(() => {
+    const token = localStorage.getItem(PENDING_INVITE_KEY);
+    if (token) navigate(`/invite/${token}`, { replace: true });
+  }, [navigate]);
 
   return (
     <React.Fragment>

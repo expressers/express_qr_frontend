@@ -8,6 +8,7 @@ import { QrCodeGenerated } from "../qrCodeGenerated";
 import { PreviewQRCode } from "../previewQRCode";
 import { StaticEditDialog } from "./staticEditDialog";
 import { LockedQrDialog } from "./lockedQrDialog";
+import { NotYoursDialog } from "./notYoursDialog";
 import { DeleteQrcodeDialog } from "./deleteQrcodeDialog";
 import { QR_ROW_GRID } from "./qrRowGrid";
 import { QrStatusBadge, QrTypeBadge } from "./qrBadges";
@@ -29,6 +30,10 @@ interface CardQrcodeProps {
   isActive?: boolean;
   /** Acima do limite do plano: só se pode apagar. */
   locked?: boolean;
+  /** Conta empresa: false quando o código é de outro membro (vê, mas não altera nem apaga). */
+  canModify?: boolean;
+  /** Conta empresa: quem o criou (mostrado por baixo do título). */
+  createdByLabel?: string | null;
   /** Tipo de conteúdo (ícone antes do resumo). */
   contentType?: QrContentType | null;
   /** Posição na lista, para a entrada em cascata. */
@@ -82,6 +87,8 @@ function CardQrcode({
   type,
   isActive = true,
   locked = false,
+  canModify = true,
+  createdByLabel = null,
   contentType,
   index = 0,
   onDeleted,
@@ -92,6 +99,8 @@ function CardQrcode({
   const [isOpenDialog, setIsOpenDialog] = useState(false);
   const [isLockedOpen, setIsLockedOpen] = useState(false);
   const showLocked = () => setIsLockedOpen(true);
+  const [isNotYoursOpen, setIsNotYoursOpen] = useState(false);
+  const showNotYours = () => setIsNotYoursOpen(true);
   const dateFormatted = useMemo(() => formattedDate(date), [date]);
 
   return (
@@ -121,6 +130,7 @@ function CardQrcode({
           {contentType && <ContentIcon type={contentType} label={translations.components.QrContent.types[contentType].label} />}
           <span className="truncate font-mono">{link}</span>
         </p>
+        {createdByLabel && <p className="truncate text-xs text-muted-foreground">{createdByLabel}</p>}
       </div>
 
       <span className="hidden whitespace-nowrap text-sm text-muted-foreground tabular-nums xl:block">
@@ -163,6 +173,10 @@ function CardQrcode({
             <IconAction label={t.edit} onClick={showLocked}>
               <Pencil aria-hidden />
             </IconAction>
+          ) : !canModify ? (
+            <IconAction label={t.edit} onClick={showNotYours}>
+              <Pencil aria-hidden />
+            </IconAction>
           ) : type === "STATIC" ? (
             // Estático: o botão fica, mas explica porque não se pode editar.
             <Tooltip>
@@ -196,6 +210,7 @@ function CardQrcode({
               <TooltipContent sideOffset={6}>{t.edit}</TooltipContent>
             </Tooltip>
           )}
+          {canModify ? (
           <Tooltip>
             <DeleteQrcodeDialog id={id} title={title} onDeleted={onDeleted}>
               <TooltipTrigger asChild>
@@ -211,10 +226,16 @@ function CardQrcode({
             </DeleteQrcodeDialog>
             <TooltipContent sideOffset={6}>{t.delete}</TooltipContent>
           </Tooltip>
+          ) : (
+            <IconAction label={t.delete} onClick={showNotYours}>
+              <Trash2 aria-hidden />
+            </IconAction>
+          )}
         </div>
       </div>
 
       <LockedQrDialog open={isLockedOpen} onOpenChange={setIsLockedOpen} />
+      <NotYoursDialog open={isNotYoursOpen} onOpenChange={setIsNotYoursOpen} />
       <PreviewQRCode
         title={title}
         image={image}
