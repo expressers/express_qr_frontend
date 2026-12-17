@@ -1,5 +1,5 @@
 /**
- * Google Analytics 4, carregado só em produção (qr.expressers.ao) e só quando
+ * Google Analytics 4, carregado só em produção (exqr.io) e só quando
  * VITE_GA_MEASUREMENT_ID está definido. Sem script inline: a CSP continua sem hashes novos.
  * As páginas vistas são enviadas à mão a cada mudança de rota (SPA).
  */
@@ -13,7 +13,7 @@ declare global {
 }
 
 const MEASUREMENT_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID ?? "").trim();
-const PRODUCTION_HOSTS = new Set(["qr.expressers.ao", "www.qr.expressers.ao"]);
+const PRODUCTION_HOSTS = new Set(["exqr.io", "www.exqr.io"]);
 
 let started = false;
 
