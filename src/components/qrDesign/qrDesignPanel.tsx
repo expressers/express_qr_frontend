@@ -35,7 +35,7 @@ interface QrDesignPanelProps {
 
 const MAX_LOGO_BYTES = 512 * 1024;
 const LOGO_TYPES = ["image/png", "image/jpeg", "image/webp"];
-const SAMPLE = "https://qr.expressers.ao";
+const SAMPLE = "https://exqr.io";
 
 /** Miniatura SVG real (mesmo renderer da pré-visualização), em cinzento-escuro sobre transparente. */
 function Thumb({ design }: { design: QrDesign }) {

@@ -8,4 +8,4 @@ Disallow: /verify-email
 Disallow: /confirm-email
 Disallow: /reset-password
 
-Sitemap: https://qr.expressers.ao/sitemap.xml
+Sitemap: https://exqr.io/sitemap.xml

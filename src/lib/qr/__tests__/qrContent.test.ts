@@ -64,7 +64,7 @@ describe("design por plano", () => {
   });
 
   it("a pré-visualização desenha a moldura abaixo do QR", () => {
-    const { width, height, svg } = renderQrSvg("https://qr.expressers.ao", designForPlan(rich, false));
+    const { width, height, svg } = renderQrSvg("https://exqr.io", designForPlan(rich, false));
     expect(height).toBeGreaterThan(width);
     expect(svg).toContain("LEIA-ME");
   });
