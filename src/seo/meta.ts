@@ -3,7 +3,7 @@
  * borda da Vercel (middleware.ts), que os injeta no HTML para robôs que não correm
  * JavaScript: pré-visualizações do WhatsApp, Facebook, LinkedIn, X, Telegram, Slack.
  */
-export const SITE_URL = "https://qr.expressers.ao";
+export const SITE_URL = "https://exqr.io";
 export const SITE_NAME = "ExpressQR";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
